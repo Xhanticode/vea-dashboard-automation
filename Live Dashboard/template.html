@@ -1,0 +1,582 @@
+<title>VEA Group Dashboard</title>
+<style>
+  :root{
+    color-scheme: light;
+    --page:        #f9f9f7;
+    --surface:     #fcfcfb;
+    --surface-2:   #f2f1ed;
+    --text-1:      #0b0b0b;
+    --text-2:      #52514e;
+    --text-3:      #898781;
+    --grid:        #e1e0d9;
+    --axis:        #c3c2b7;
+    --border:      rgba(11,11,11,0.10);
+    --border-2:    rgba(11,11,11,0.18);
+    --series-1:    #2a78d6;
+    --series-1-soft: #cde2fb;
+    --good:        #006300;
+    --bad:         #d03b3b;
+    --brand-navy:  #00263e;
+    --brand-blue:  #027dbf;
+    --chip-bg:     #ffffff;
+    --shadow:      0 1px 2px rgba(11,11,11,0.04), 0 4px 16px rgba(11,11,11,0.04);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:where(:not([data-theme="light"])){
+      color-scheme: dark;
+      --page:        #0d0d0d;
+      --surface:     #1a1a19;
+      --surface-2:   #232322;
+      --text-1:      #ffffff;
+      --text-2:      #c3c2b7;
+      --text-3:      #898781;
+      --grid:        #2c2c2a;
+      --axis:        #383835;
+      --border:      rgba(255,255,255,0.10);
+      --border-2:    rgba(255,255,255,0.16);
+      --series-1:    #3987e5;
+      --series-1-soft: #1c355c;
+      --good:        #0ca30c;
+      --bad:         #e66767;
+      --brand-navy:  #12395a;
+      --brand-blue:  #3aa6e6;
+      --chip-bg:     #232322;
+      --shadow:      0 1px 2px rgba(0,0,0,0.3), 0 4px 20px rgba(0,0,0,0.3);
+    }
+  }
+  :root[data-theme="dark"]{
+    color-scheme: dark;
+    --page:        #0d0d0d;
+    --surface:     #1a1a19;
+    --surface-2:   #232322;
+    --text-1:      #ffffff;
+    --text-2:      #c3c2b7;
+    --text-3:      #898781;
+    --grid:        #2c2c2a;
+    --axis:        #383835;
+    --border:      rgba(255,255,255,0.10);
+    --border-2:    rgba(255,255,255,0.16);
+    --series-1:    #3987e5;
+    --series-1-soft: #1c355c;
+    --good:        #0ca30c;
+    --bad:         #e66767;
+    --brand-navy:  #12395a;
+    --brand-blue:  #3aa6e6;
+    --chip-bg:     #232322;
+    --shadow:      0 1px 2px rgba(0,0,0,0.3), 0 4px 20px rgba(0,0,0,0.3);
+  }
+
+  *{ box-sizing:border-box; }
+  @media (prefers-reduced-motion: reduce){ *{ transition:none !important; } }
+  body{ background:var(--page); color:var(--text-1); font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  .wrap{ max-width:1280px; margin:0 auto; padding:28px 24px 64px; }
+  a{ color:inherit; }
+
+  /* ---------- header ---------- */
+  header.top{ display:flex; align-items:flex-start; justify-content:space-between; gap:20px; flex-wrap:wrap; margin-bottom:22px; }
+  .brandmark{ display:flex; align-items:center; gap:12px; }
+  .brandmark .logo{ width:40px;height:40px;border-radius:10px; background:linear-gradient(135deg,var(--brand-navy),var(--brand-blue)); flex:none; }
+  header.top h1{ font-size:20px; margin:0 0 2px; letter-spacing:-0.01em; }
+  header.top .sub{ color:var(--text-2); font-size:12.5px; }
+  .meta-right{ text-align:right; font-size:12px; color:var(--text-3); }
+  .meta-right .period{ color:var(--text-1); font-size:13px; font-weight:600; margin-bottom:2px; }
+  .pulse{ display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--good);margin-right:6px;box-shadow:0 0 0 3px color-mix(in srgb, var(--good) 20%, transparent); }
+
+  /* ---------- controls ---------- */
+  .controls{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:20px; }
+  .search{ flex:1 1 220px; max-width:320px; position:relative; }
+  .search input{ width:100%; padding:8px 12px 8px 32px; border-radius:8px; border:1px solid var(--border-2); background:var(--surface); color:var(--text-1); font-size:13px; }
+  .search input:focus{ outline:2px solid var(--series-1); outline-offset:-1px; }
+  .search svg{ position:absolute; left:9px; top:9px; opacity:.5; }
+  .chips{ display:flex; gap:6px; flex-wrap:wrap; }
+  .chip{ padding:6px 12px; border-radius:999px; border:1px solid var(--border-2); background:var(--chip-bg); color:var(--text-2); font-size:12.5px; cursor:pointer; user-select:none; transition:background .12s,color .12s,border-color .12s; }
+  .chip:hover{ border-color:var(--series-1); }
+  .chip.active{ background:var(--text-1); color:var(--page); border-color:var(--text-1); }
+
+  /* ---------- stat tiles ---------- */
+  .tiles{ display:grid; grid-template-columns:repeat(6,1fr); gap:10px; margin-bottom:22px; }
+  @media (max-width:1000px){ .tiles{ grid-template-columns:repeat(3,1fr); } }
+  @media (max-width:560px){ .tiles{ grid-template-columns:repeat(2,1fr); } }
+  .tile{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px 14px 12px; box-shadow:var(--shadow); }
+  .tile .label{ font-size:11px; color:var(--text-3); text-transform:uppercase; letter-spacing:.04em; margin-bottom:6px; }
+  .tile .value{ font-size:21px; font-weight:650; letter-spacing:-0.01em; }
+  .tile .delta{ font-size:11.5px; margin-top:4px; color:var(--text-3); }
+  .delta.up{ color:var(--good); } .delta.down{ color:var(--bad); }
+
+  /* ---------- charts ---------- */
+  .charts{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:26px; }
+  @media (max-width:880px){ .charts{ grid-template-columns:1fr; } }
+  .card{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px 18px 14px; box-shadow:var(--shadow); }
+  .card-head{ display:flex; align-items:baseline; justify-content:space-between; margin-bottom:10px; gap:8px; }
+  .card-head h3{ font-size:13px; margin:0; font-weight:650; }
+  .card-head .hint{ font-size:11px; color:var(--text-3); }
+  .toggle-table{ font-size:11px; color:var(--text-2); background:none; border:1px solid var(--border-2); border-radius:6px; padding:3px 8px; cursor:pointer; }
+  .toggle-table:hover{ border-color:var(--series-1); color:var(--series-1); }
+  .bar-row{ display:flex; align-items:center; gap:8px; height:26px; }
+  .bar-row .bl{ width:150px; flex:none; font-size:12px; color:var(--text-2); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .bar-track{ flex:1; background:var(--surface-2); border-radius:4px; height:14px; position:relative; }
+  .bar-fill{ height:14px; border-radius:4px; background:var(--series-1); min-width:3px; }
+  .bar-val{ font-size:11.5px; color:var(--text-2); width:74px; text-align:right; flex:none; font-variant-numeric:tabular-nums; }
+  .chart-table{ width:100%; border-collapse:collapse; font-size:12px; }
+  .chart-table td{ padding:4px 6px; border-bottom:1px solid var(--grid); }
+  svg.linechart{ width:100%; height:180px; overflow:visible; }
+  .dot{ fill:var(--series-1); }
+  .tooltip{ position:fixed; pointer-events:none; background:var(--text-1); color:var(--page); font-size:11.5px; padding:5px 9px; border-radius:6px; z-index:50; opacity:0; transition:opacity .08s; white-space:nowrap; box-shadow:var(--shadow); }
+  .tooltip.show{ opacity:1; }
+
+  /* ---------- table ---------- */
+  .table-card{ background:var(--surface); border:1px solid var(--border); border-radius:12px; overflow:hidden; box-shadow:var(--shadow); margin-bottom:28px; }
+  .table-card .card-head{ padding:16px 18px 0; }
+  .scroller{ overflow-x:auto; }
+  table.main{ width:100%; border-collapse:collapse; min-width:920px; }
+  table.main thead th{ position:sticky; top:0; background:var(--surface); text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.03em; color:var(--text-3); padding:10px 12px; border-bottom:1px solid var(--border-2); cursor:pointer; white-space:nowrap; }
+  table.main thead th:hover{ color:var(--text-1); }
+  table.main thead th.num{ text-align:right; }
+  table.main tbody td{ padding:10px 12px; border-bottom:1px solid var(--grid); font-size:12.5px; vertical-align:middle; }
+  table.main tbody td.num{ text-align:right; font-variant-numeric:tabular-nums; }
+  table.main tbody tr.brand-row{ cursor:pointer; }
+  table.main tbody tr.brand-row:hover{ background:var(--surface-2); }
+  .swatch{ width:9px;height:9px;border-radius:3px;display:inline-block;margin-right:8px;border:1px solid var(--border-2); }
+  .name-cell{ display:flex; align-items:center; font-weight:560; }
+  .cat-tag{ font-size:10.5px; color:var(--text-3); }
+  .na{ color:var(--text-3); }
+  .badges{ display:flex; gap:4px; flex-wrap:wrap; }
+  .badge{ font-size:10px; padding:2px 6px; border-radius:5px; border:1px solid var(--border-2); color:var(--text-3); }
+  .badge.on{ color:var(--text-1); border-color:var(--border-2); background:var(--surface-2); }
+  .caret{ display:inline-block; transition:transform .12s; color:var(--text-3); margin-right:6px; font-size:10px; }
+  tr.brand-row.open .caret{ transform:rotate(90deg); }
+  tr.detail-row td{ padding:0; border-bottom:1px solid var(--border-2); }
+  .detail{ padding:14px 20px 20px 34px; background:var(--surface-2); display:none; }
+  tr.detail-row.open .detail{ display:block; }
+  .detail-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; }
+  .detail-block h4{ font-size:11px; text-transform:uppercase; letter-spacing:.03em; color:var(--text-3); margin:0 0 8px; }
+  .detail-block dl{ margin:0; display:grid; grid-template-columns:1fr auto; gap:4px 10px; font-size:12px; }
+  .detail-block dt{ color:var(--text-2); }
+  .detail-block dd{ margin:0; font-variant-numeric:tabular-nums; text-align:right; }
+  .branch-list{ margin-top:4px; font-size:11.5px; color:var(--text-2); }
+  .branch-list li{ display:flex; justify-content:space-between; padding:2px 0; border-bottom:1px dashed var(--grid); }
+
+  /* ---------- roadmap ---------- */
+  .roadmap{ margin-top:8px; }
+  .roadmap h2{ font-size:15px; margin:0 0 3px; }
+  .roadmap .sub{ color:var(--text-2); font-size:12.5px; margin-bottom:14px; }
+  .road-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  @media (max-width:760px){ .road-grid{ grid-template-columns:1fr; } }
+  .road-card{ background:var(--surface); border:1px dashed var(--border-2); border-radius:12px; padding:16px; }
+  .road-card .step{ font-size:11px; color:var(--series-1); font-weight:650; letter-spacing:.03em; text-transform:uppercase; margin-bottom:6px; }
+  .road-card h4{ margin:0 0 6px; font-size:14px; }
+  .road-card p{ margin:0; font-size:12.5px; color:var(--text-2); }
+  .planned{ display:inline-block; margin-top:10px; font-size:10.5px; padding:2px 8px; border-radius:999px; background:var(--surface-2); color:var(--text-3); border:1px solid var(--border-2); }
+
+  footer.note{ margin-top:30px; font-size:11.5px; color:var(--text-3); text-align:center; }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brandmark">
+      <div class="logo"></div>
+      <div>
+        <h1>VEA Group — Live Marketing Dashboard</h1>
+        <div class="sub">Paid, organic &amp; web performance across the full brand portfolio</div>
+      </div>
+    </div>
+    <div class="meta-right">
+      <div class="period" id="periodLabel"></div>
+      <div><span class="pulse"></span>refreshed <span id="genAt"></span></div>
+    </div>
+  </header>
+
+  <div class="controls">
+    <div class="search">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="searchBox" type="text" placeholder="Search brands…" />
+    </div>
+    <div class="chips" id="categoryChips"></div>
+  </div>
+
+  <section class="tiles" id="tiles"></section>
+
+  <section class="charts">
+    <div class="card">
+      <div class="card-head">
+        <h3>Ad spend leaders — this month</h3>
+        <button class="toggle-table" data-target="spendChart">Table view</button>
+      </div>
+      <div class="hint" style="margin-bottom:8px;">Google Ads + Meta Ads + LinkedIn Ads, combined · ZAR</div>
+      <div id="spendChart"></div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h3>LinkedIn follower growth leaders</h3>
+        <button class="toggle-table" data-target="growthChart">Table view</button>
+      </div>
+      <div class="hint" style="margin-bottom:8px;">Net new followers this month</div>
+      <div id="growthChart"></div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h3>Channel coverage</h3>
+        <button class="toggle-table" data-target="coverageChart">Table view</button>
+      </div>
+      <div class="hint" style="margin-bottom:8px;">Brands with an active, connected account per channel (of 29)</div>
+      <div id="coverageChart"></div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h3>Titan Secure SA — website sessions, 2026</h3>
+        <button class="toggle-table" data-target="sessionsChart">Table view</button>
+      </div>
+      <div class="hint" style="margin-bottom:8px;">Only brand with a full-year trend on file · GA4</div>
+      <div id="sessionsChart"></div>
+    </div>
+  </section>
+
+  <section class="table-card">
+    <div class="card-head">
+      <h3>All brands — <span id="brandCount"></span></h3>
+      <span class="hint">Click a row for the full channel breakdown</span>
+    </div>
+    <div class="scroller">
+      <table class="main" id="mainTable">
+        <thead>
+          <tr>
+            <th data-k="key">Brand</th>
+            <th data-k="category">Category</th>
+            <th class="num" data-k="li_impr">LinkedIn impr.</th>
+            <th class="num" data-k="li_foll">LinkedIn followers</th>
+            <th class="num" data-k="ga4_sess">Sessions</th>
+            <th class="num" data-k="spend">Ad spend</th>
+            <th class="num" data-k="results">Results</th>
+            <th>Channels</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="roadmap">
+    <h2>Coming next — plan, schedule &amp; report in one place</h2>
+    <div class="sub">This dashboard is Phase 1: a live read of what already ran. Phase 2 turns it into the turnkey control centre for the whole portfolio.</div>
+    <div class="road-grid">
+      <div class="road-card">
+        <div class="step">Plan</div>
+        <h4>Cross-brand content &amp; campaign calendar</h4>
+        <p>One planning surface for Meta, Google and LinkedIn per brand — briefs, budgets and creative in one place instead of 29 separate trackers.</p>
+        <span class="planned">Planned</span>
+      </div>
+      <div class="road-card">
+        <div class="step">Schedule</div>
+        <h4>Native publishing &amp; ad scheduling</h4>
+        <p>Push approved posts and campaigns straight to Meta, Google and LinkedIn on schedule, with the same account map this dashboard already reads.</p>
+        <span class="planned">Planned</span>
+      </div>
+      <div class="road-card">
+        <div class="step">Report</div>
+        <h4>This dashboard, live</h4>
+        <p>Swap the monthly data refresh for direct API pulls so every tile and chart above updates in real time, no manual export.</p>
+        <span class="planned">Planned</span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="note">Source: VEA Digital Metrics pipeline (native Meta/GA4/Google Ads + Windsor.ai LinkedIn) · Figures in ZAR (R) unless noted · Rebuild monthly with <code>build_dashboard.py</code></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script id="dashboard-data" type="application/json">/*__DASHBOARD_DATA__*/</script>
+<script>
+(function(){
+  const DATA = JSON.parse(document.getElementById('dashboard-data').textContent);
+  const tooltip = document.getElementById('tooltip');
+
+  const fmtNum = n => n==null ? '—' : Math.round(n).toLocaleString('en-ZA');
+  const fmtMoney = n => n==null ? '—' : 'R' + Math.round(n).toLocaleString('en-ZA');
+  const fmtPct = (cur, prior) => {
+    if(prior==null || prior===0 || cur==null) return null;
+    return (cur-prior)/prior*100;
+  };
+  const deltaHTML = (cur, prior, goodUp=true) => {
+    const p = fmtPct(cur, prior);
+    if(p==null) return '<span class="delta">—</span>';
+    const up = p>=0;
+    const cls = goodUp ? (up?'up':'down') : '';
+    const arrow = up ? '▲' : '▼';
+    return `<span class="delta ${cls}">${arrow} ${Math.abs(p).toFixed(1)}% vs ${DATA.prior.split(' ')[0]}</span>`;
+  };
+
+  document.getElementById('periodLabel').textContent = DATA.period + ' (vs ' + DATA.prior + ')';
+  document.getElementById('genAt').textContent = DATA.generated_at;
+  document.getElementById('brandCount').textContent = DATA.brands.length + ' brands';
+
+  // ---------------- stat tiles ----------------
+  const T = DATA.totals;
+  const tiles = [
+    {label:'Brands tracked', value: DATA.brands.length, delta:''},
+    {label:'Ad spend (all channels)', value: fmtMoney(T.spend_cur), cur:T.spend_cur, prior:T.spend_prior, goodUp:null},
+    {label:'Paid results (leads/conv.)', value: fmtNum(T.results_cur), cur:T.results_cur, prior:T.results_prior, goodUp:true},
+    {label:'LinkedIn followers (portfolio)', value: fmtNum(T.li_foll_cur), delta:`+${fmtNum(T.li_gain_cur)} this month`},
+    {label:'LinkedIn impressions', value: fmtNum(T.li_impr_cur), cur:T.li_impr_cur, prior:T.li_impr_prior, goodUp:true},
+    {label:'GA4 sessions', value: fmtNum(T.ga4_sess_cur), cur:T.ga4_sess_cur, prior:T.ga4_sess_prior, goodUp:true},
+  ];
+  document.getElementById('tiles').innerHTML = tiles.map(t=>{
+    let deltaEl;
+    if(t.delta!==undefined){
+      deltaEl = `<div class="delta">${t.delta}</div>`;
+    } else if(t.goodUp===null){
+      // neutral (no good/bad color) — e.g. spend, where "more" isn't inherently good
+      const p = fmtPct(t.cur,t.prior);
+      deltaEl = p==null ? '<div class="delta">—</div>' : `<div class="delta">${p>=0?'▲':'▼'} ${Math.abs(p).toFixed(1)}% vs ${DATA.prior.split(' ')[0]}</div>`;
+    } else {
+      deltaEl = `<div>${deltaHTML(t.cur, t.prior, t.goodUp)}</div>`;
+    }
+    return `<div class="tile"><div class="label">${t.label}</div><div class="value">${t.value}</div>${deltaEl}</div>`;
+  }).join('');
+
+  // ---------------- category chips ----------------
+  const cats = Array.from(new Set(DATA.brands.map(b=>b.category))).sort();
+  let activeCats = new Set(cats);
+  let searchTerm = '';
+  const chipsEl = document.getElementById('categoryChips');
+  function renderChips(){
+    chipsEl.innerHTML = ['All', ...cats].map(c=>{
+      const on = c==='All' ? activeCats.size===cats.length : activeCats.has(c);
+      return `<button class="chip ${on?'active':''}" data-c="${c}">${c}</button>`;
+    }).join('');
+  }
+  chipsEl.addEventListener('click', e=>{
+    const btn = e.target.closest('.chip'); if(!btn) return;
+    const c = btn.dataset.c;
+    if(c==='All'){ activeCats = new Set(cats); }
+    else{
+      if(activeCats.has(c) && activeCats.size===1){ activeCats = new Set(cats); }
+      else if(activeCats.size===cats.length){ activeCats = new Set([c]); }
+      else if(activeCats.has(c)){ activeCats.delete(c); }
+      else { activeCats.add(c); }
+    }
+    renderChips(); renderTable();
+  });
+  renderChips();
+  document.getElementById('searchBox').addEventListener('input', e=>{ searchTerm = e.target.value.toLowerCase(); renderTable(); });
+
+  // ---------------- helper: tooltip ----------------
+  function showTip(evt, html){
+    tooltip.innerHTML = html; tooltip.classList.add('show');
+    moveTip(evt);
+  }
+  function moveTip(evt){
+    tooltip.style.left = (evt.clientX + 14) + 'px';
+    tooltip.style.top = (evt.clientY + 14) + 'px';
+  }
+  function hideTip(){ tooltip.classList.remove('show'); }
+
+  // ---------------- bar chart renderer ----------------
+  function renderBars(containerId, rows, opts){
+    opts = opts||{};
+    const max = Math.max(...rows.map(r=>r.v), 1);
+    const el = document.getElementById(containerId);
+    el.innerHTML = rows.map(r=>{
+      const pct = Math.max(r.v/max*100, 1.5);
+      return `<div class="bar-row" data-label="${r.label}" data-val="${r.v}">
+        <div class="bl" title="${r.label}">${r.label}</div>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+        <div class="bar-val">${opts.fmt ? opts.fmt(r.v) : fmtNum(r.v)}</div>
+      </div>`;
+    }).join('');
+    el.querySelectorAll('.bar-row').forEach(row=>{
+      row.addEventListener('mousemove', e=>{
+        showTip(e, `<b>${row.dataset.label}</b><br>${opts.fmt ? opts.fmt(+row.dataset.val) : fmtNum(+row.dataset.val)}`);
+      });
+      row.addEventListener('mouseleave', hideTip);
+    });
+    // table twin
+    el.dataset.tableHtml = '<table class="chart-table">' + rows.map(r=>
+      `<tr><td>${r.label}</td><td style="text-align:right">${opts.fmt ? opts.fmt(r.v) : fmtNum(r.v)}</td></tr>`).join('') + '</table>';
+  }
+
+  const spendRows = DATA.spend_leaders.map(([k,v])=>({label:k, v}));
+  renderBars('spendChart', spendRows, {fmt: fmtMoney});
+  const growthRows = DATA.growth_leaders.map(([k,v])=>({label:k, v}));
+  renderBars('growthChart', growthRows, {fmt: fmtNum});
+
+  const covRows = [
+    {label:'LinkedIn organic', v:T.n_li},
+    {label:'GA4', v:T.n_ga4},
+    {label:'Meta organic', v:T.n_mo},
+    {label:'Google Ads', v:T.n_google},
+    {label:'Meta Ads', v:T.n_meta_ads},
+    {label:'LinkedIn Ads', v:T.n_li_ads},
+  ].sort((a,b)=>b.v-a.v);
+  renderBars('coverageChart', covRows, {fmt: v=>v+' brands'});
+
+  // ---------------- line chart: Titan Secure SA sessions ----------------
+  (function(){
+    const titan = DATA.brands.find(b=>b.key==='Titan Secure SA');
+    const series = (titan && titan.sessions_2026) || [];
+    const el = document.getElementById('sessionsChart');
+    if(!series.length){ el.innerHTML = '<div class="hint">No trend on file.</div>'; return; }
+    const W=560,H=160,PAD=28;
+    const max = Math.max(...series.map(d=>d[1]))*1.12;
+    const min = 0;
+    const x = i => PAD + i*((W-PAD*2)/(series.length-1));
+    const y = v => H-24 - (v-min)/(max-min||1)*(H-44);
+    const pts = series.map((d,i)=>[x(i), y(d[1])]);
+    const path = pts.map((p,i)=> (i===0?'M':'L')+p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+    const gridY = [0,0.25,0.5,0.75,1].map(f=> H-24-f*(H-44));
+    let svg = `<svg class="linechart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">`;
+    gridY.forEach(gy=> svg += `<line x1="${PAD}" x2="${W-6}" y1="${gy}" y2="${gy}" stroke="var(--grid)" stroke-width="1"/>`);
+    svg += `<path d="${path}" fill="none" stroke="var(--series-1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    pts.forEach((p,i)=> svg += `<circle class="dot" cx="${p[0]}" cy="${p[1]}" r="4" data-i="${i}"/>`);
+    series.forEach((d,i)=> svg += `<text x="${x(i)}" y="${H-6}" font-size="9" fill="var(--text-3)" text-anchor="middle">${d[0]}</text>`);
+    svg += `</svg>`;
+    el.innerHTML = svg;
+    el.dataset.tableHtml = '<table class="chart-table">' + series.map(d=>`<tr><td>${d[0]} 2026</td><td style="text-align:right">${fmtNum(d[1])}</td></tr>`).join('') + '</table>';
+    el.querySelectorAll('.dot').forEach(dot=>{
+      dot.addEventListener('mousemove', e=>{
+        const i = +dot.dataset.i;
+        showTip(e, `<b>${series[i][0]} 2026</b><br>${fmtNum(series[i][1])} sessions`);
+      });
+      dot.addEventListener('mouseleave', hideTip);
+    });
+  })();
+
+  document.body.addEventListener('mousemove', e=>{ if(tooltip.classList.contains('show')) moveTip(e); });
+
+  // table-view toggles for chart cards
+  document.querySelectorAll('.toggle-table').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const el = document.getElementById(btn.dataset.target);
+      const asTable = btn.textContent==='Table view';
+      if(asTable){ el.dataset.chartHtml = el.innerHTML; el.innerHTML = el.dataset.tableHtml; btn.textContent='Chart view'; }
+      else{ el.innerHTML = el.dataset.chartHtml; btn.textContent='Table view'; }
+    });
+  });
+
+  // ---------------- main table ----------------
+  function channelBadges(b){
+    const chans = [
+      ['Google', b.google], ['Meta Ads', b.meta], ['LI Ads', b.li_ads],
+      ['LI Organic', b.li], ['GA4', b.ga4], ['Meta Organic', b.mo],
+    ];
+    return '<div class="badges">' + chans.map(([label,d])=>
+      `<span class="badge ${d?'on':''}">${label}</span>`).join('') + '</div>';
+  }
+
+  function detailBlock(title, rows){
+    if(!rows) return '';
+    return `<div class="detail-block"><h4>${title}</h4><dl>${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></div>`;
+  }
+
+  function renderDetail(b){
+    const blocks = [];
+    if(b.google){
+      const c=b.google.cur||{};
+      blocks.push(detailBlock('Google Ads', [
+        ['Impressions', fmtNum(c.imp)], ['Clicks', fmtNum(c.clk)], ['Cost', fmtMoney(c.cost)],
+        ['Conversions', fmtNum(c.conv)], ['All conversions', fmtNum(c.allconv)], ['Calls', fmtNum(c.calls)],
+      ]));
+    }
+    if(b.meta){
+      const c=b.meta.cur||{};
+      blocks.push(detailBlock('Meta Ads', [
+        ['Impressions', fmtNum(c.imp)], ['Reach', fmtNum(c.reach)], ['Clicks', fmtNum(c.clk)],
+        ['Spend', fmtMoney(c.spend)], ['Leads', fmtNum(c.leads)], ['Link clicks', fmtNum(c.linkclk)], ['Frequency', c.freq==null?'—':c.freq.toFixed(2)],
+      ]));
+    }
+    if(b.li_ads){
+      const c=b.li_ads.cur||{};
+      blocks.push(detailBlock('LinkedIn Ads', [
+        ['Impressions', fmtNum(c.imp)], ['Clicks', fmtNum(c.clk)], ['Spend', fmtMoney(c.spend)],
+        ['Conversions', fmtNum(c.conv)], ['Likes', fmtNum(c.likes)],
+      ]));
+    }
+    if(b.li){
+      const c=b.li.cur||{};
+      blocks.push(detailBlock('LinkedIn Organic', [
+        ['Impressions', fmtNum(c.imp)], ['Clicks', fmtNum(c.clk)], ['Engagements', fmtNum(c.eng)],
+        ['Likes', fmtNum(c.likes)], ['Followers', fmtNum(c.foll)], ['Net new', '+'+fmtNum(c.gain)],
+      ]));
+    }
+    if(b.ga4){
+      const c=b.ga4.cur||{};
+      blocks.push(detailBlock('GA4 (Website)', [
+        ['Sessions', fmtNum(c.sess)], ['Active users', fmtNum(c.users)], ['Page views', fmtNum(c.pv)],
+        ['Engaged sessions', fmtNum(c.eng)], ['Key events', fmtNum(c.conv)], ['Avg engagement', c.dur==null?'—':c.dur.toFixed(0)+'s'],
+      ]));
+    }
+    if(b.mo){
+      const c=b.mo.cur||{};
+      blocks.push(detailBlock('Meta Organic', [
+        ['FB followers', fmtNum(c.fb_foll)], ['FB net new', '+'+fmtNum(c.fb_gain)], ['FB engagements', fmtNum(c.fb_eng)],
+        ['IG followers', fmtNum(c.ig_foll)], ['IG reach', fmtNum(c.ig_reach)], ['IG interactions', fmtNum(c.ig_int)],
+      ]));
+    }
+    let branchHtml = '';
+    if(b.mo_branches && b.mo_branches.length){
+      branchHtml = `<div class="detail-block" style="grid-column:1/-1"><h4>Branch pages</h4><ul class="branch-list">${
+        b.mo_branches.map(br=>`<li><span>${br.name}</span><span>${fmtNum(br.fb_foll)} followers · ${fmtNum(br.fb_eng)} eng.</span></li>`).join('')
+      }</ul></div>`;
+    }
+    if(!blocks.length && !branchHtml) return '<div class="detail"><div class="hint">No connected channels reported this month.</div></div>';
+    return `<div class="detail"><div class="detail-grid">${blocks.join('')}${branchHtml}</div></div>`;
+  }
+
+  let sortKey = 'spend', sortDir = -1;
+  function rowMetrics(b){
+    const spend = (b.google && b.google.cur && b.google.cur.cost || 0) + (b.meta && b.meta.cur && b.meta.cur.spend || 0) + (b.li_ads && b.li_ads.cur && b.li_ads.cur.spend || 0);
+    const results = (b.google && b.google.cur && b.google.cur.allconv || 0) + (b.meta && b.meta.cur && b.meta.cur.leads || 0) + (b.li_ads && b.li_ads.cur && b.li_ads.cur.conv || 0);
+    return {
+      li_impr: b.li && b.li.cur ? b.li.cur.imp : null,
+      li_impr_prior: b.li && b.li.prior ? b.li.prior.imp : null,
+      li_foll: b.li && b.li.cur ? b.li.cur.foll : null,
+      ga4_sess: b.ga4 && b.ga4.cur ? b.ga4.cur.sess : null,
+      ga4_sess_prior: b.ga4 && b.ga4.prior ? b.ga4.prior.sess : null,
+      spend, results,
+    };
+  }
+
+  function renderTable(){
+    let rows = DATA.brands.filter(b => activeCats.has(b.category) && b.key.toLowerCase().includes(searchTerm));
+    rows = rows.map(b=>Object.assign({}, b, {_m: rowMetrics(b)}));
+    rows.sort((a,b)=>{
+      let av, bv;
+      if(sortKey==='key' || sortKey==='category'){ av=a[sortKey]; bv=b[sortKey]; return sortDir*av.localeCompare(bv); }
+      av = a._m[sortKey]; bv = b._m[sortKey];
+      av = av==null?-Infinity:av; bv = bv==null?-Infinity:bv;
+      return sortDir*(av-bv);
+    });
+    document.getElementById('tableBody').innerHTML = rows.map((b,i)=>{
+      const m = b._m;
+      const swatch = b.color ? `<span class="swatch" style="background:${b.color}"></span>` : `<span class="swatch" style="background:var(--surface-2)"></span>`;
+      return `
+      <tr class="brand-row" data-idx="${i}">
+        <td><div class="name-cell"><span class="caret">▸</span>${swatch}${b.key}</div></td>
+        <td class="cat-tag">${b.category}</td>
+        <td class="num">${m.li_impr==null?'<span class="na">Not active</span>':fmtNum(m.li_impr)}</td>
+        <td class="num">${m.li_foll==null?'<span class="na">—</span>':fmtNum(m.li_foll)}</td>
+        <td class="num">${m.ga4_sess==null?'<span class="na">Not active</span>':fmtNum(m.ga4_sess)}</td>
+        <td class="num">${m.spend>0?fmtMoney(m.spend):'<span class="na">Not active</span>'}</td>
+        <td class="num">${m.spend>0?fmtNum(m.results):'<span class="na">—</span>'}</td>
+        <td>${channelBadges(b)}</td>
+      </tr>
+      <tr class="detail-row" data-idx="${i}"><td colspan="8">${renderDetail(b)}</td></tr>`;
+    }).join('');
+    document.querySelectorAll('#tableBody tr.brand-row').forEach(tr=>{
+      tr.addEventListener('click', ()=>{
+        tr.classList.toggle('open');
+        document.querySelector(`tr.detail-row[data-idx="${tr.dataset.idx}"]`).classList.toggle('open');
+      });
+    });
+  }
+  document.querySelectorAll('table.main thead th[data-k]').forEach(th=>{
+    th.addEventListener('click', ()=>{
+      const k = th.dataset.k;
+      if(sortKey===k) sortDir *= -1; else { sortKey=k; sortDir = (k==='key'||k==='category') ? 1 : -1; }
+      renderTable();
+    });
+  });
+
+  renderTable();
+})();
+</script>
