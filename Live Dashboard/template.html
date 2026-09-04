@@ -624,8 +624,24 @@
     };
   }
 
+  function clearAllFilters(){
+    activeCats = new Set(cats); renderChips();
+    activeBrands = new Set(allBrandKeys); renderBrandList(); renderBrandLabel();
+    searchTerm = ''; document.getElementById('searchBox').value = '';
+    renderTable();
+  }
+
   function renderTable(){
     let rows = DATA.brands.filter(b => activeCats.has(b.category) && activeBrands.has(b.key) && b.key.toLowerCase().includes(searchTerm));
+    document.getElementById('brandCount').textContent = rows.length===DATA.brands.length ? `${DATA.brands.length} brands` : `${rows.length} of ${DATA.brands.length} brands`;
+    if(rows.length===0){
+      document.getElementById('tableBody').innerHTML = `<tr><td colspan="8" style="padding:32px 20px; text-align:center;">
+        <div style="color:var(--text-2); margin-bottom:10px;">No brands match the category, brand and search filters combined.</div>
+        <button type="button" id="clearFiltersBtn" style="font-size:12px; padding:6px 14px; border-radius:8px; border:1px solid var(--border-2); background:var(--surface-2); color:var(--text-1); cursor:pointer;">Clear all filters</button>
+      </td></tr>`;
+      document.getElementById('clearFiltersBtn').addEventListener('click', clearAllFilters);
+      return;
+    }
     rows = rows.map(b=>Object.assign({}, b, {_m: rowMetrics(b)}));
     rows.sort((a,b)=>{
       let av, bv;
