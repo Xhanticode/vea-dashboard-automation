@@ -9,19 +9,19 @@ BRANDS = {
   "meta": None,
   "li": {
    "jul": {
-    "imp": 3315,
-    "clk": 159,
-    "eng": 383,
-    "likes": 216,
-    "foll": 124,
-    "gain": 24
+    "imp": 3678,
+    "clk": 184,
+    "eng": 428,
+    "likes": 236,
+    "foll": 131,
+    "gain": 25
    },
    "jun": {
     "imp": 2693,
     "clk": 70,
     "eng": 282,
     "likes": 212,
-    "foll": 100,
+    "foll": 106,
     "gain": 39
    }
   },
@@ -193,7 +193,7 @@ BRANDS = {
   "meta": None,
   "li": {
    "jul": {
-    "imp": 726,
+    "imp": 729,
     "clk": 15,
     "eng": 77,
     "likes": 62,
@@ -304,19 +304,19 @@ BRANDS = {
   },
   "li": {
    "jul": {
-    "imp": 3086,
-    "clk": 127,
-    "eng": 314,
-    "likes": 186,
+    "imp": 3191,
+    "clk": 131,
+    "eng": 327,
+    "likes": 195,
     "foll": 1711,
-    "gain": 64
+    "gain": 66
    },
    "jun": {
     "imp": 4832,
     "clk": 353,
     "eng": 614,
     "likes": 256,
-    "foll": 1647,
+    "foll": 1645,
     "gain": 191
    }
   },
@@ -381,10 +381,10 @@ BRANDS = {
   "google": None,
   "meta": {
    "jul": {
-    "imp": 105471,
+    "imp": 105483,
     "reach": 61160,
     "clk": 6214,
-    "spend": 1646.41,
+    "spend": 1646.53,
     "leads": 7,
     "linkclk": 791,
     "freq": 1.725
@@ -401,11 +401,11 @@ BRANDS = {
   },
   "li": {
    "jul": {
-    "imp": 1497,
+    "imp": 1573,
     "clk": 39,
-    "eng": 111,
-    "likes": 69,
-    "foll": 1278,
+    "eng": 113,
+    "likes": 71,
+    "foll": 1283,
     "gain": 28
    },
    "jun": {
@@ -413,7 +413,7 @@ BRANDS = {
     "clk": 85,
     "eng": 214,
     "likes": 128,
-    "foll": 1250,
+    "foll": 1255,
     "gain": 218
    }
   },
@@ -462,10 +462,10 @@ BRANDS = {
   "meta": None,
   "li": {
    "jul": {
-    "imp": 1156,
-    "clk": 59,
-    "eng": 180,
-    "likes": 121,
+    "imp": 1223,
+    "clk": 60,
+    "eng": 188,
+    "likes": 128,
     "foll": 71,
     "gain": 5
    },
@@ -544,11 +544,11 @@ BRANDS = {
   "meta": None,
   "li": {
    "jul": {
-    "imp": 2003,
-    "clk": 62,
-    "eng": 327,
-    "likes": 264,
-    "foll": 1405,
+    "imp": 2051,
+    "clk": 65,
+    "eng": 332,
+    "likes": 266,
+    "foll": 1406,
     "gain": 5
    },
    "jun": {
@@ -556,7 +556,7 @@ BRANDS = {
     "clk": 83,
     "eng": 446,
     "likes": 363,
-    "foll": 1400,
+    "foll": 1401,
     "gain": 15
    }
   },
@@ -606,12 +606,12 @@ BRANDS = {
   "google": None,
   "meta": {
    "jul": {
-    "imp": 430931,
+    "imp": 431027,
     "reach": 204074,
-    "clk": 18355,
+    "clk": 18356,
     "spend": 7923.77,
     "leads": 341,
-    "linkclk": 11876,
+    "linkclk": 11877,
     "freq": 2.112
    },
    "jun": {
@@ -673,12 +673,12 @@ BRANDS = {
   },
   "meta": {
    "jul": {
-    "imp": 1055934,
+    "imp": 1055990,
     "reach": 297313,
-    "clk": 33519,
-    "spend": 50568.71,
+    "clk": 33521,
+    "spend": 50574.73,
     "leads": 771,
-    "linkclk": 21867,
+    "linkclk": 21868,
     "freq": 3.552
    },
    "jun": {
@@ -693,19 +693,19 @@ BRANDS = {
   },
   "li": {
    "jul": {
-    "imp": 2629,
-    "clk": 84,
-    "eng": 233,
-    "likes": 148,
-    "foll": 3193,
-    "gain": 17
+    "imp": 2713,
+    "clk": 85,
+    "eng": 235,
+    "likes": 149,
+    "foll": 3192,
+    "gain": 19
    },
    "jun": {
     "imp": 3231,
     "clk": 146,
     "eng": 186,
     "likes": 40,
-    "foll": 3176,
+    "foll": 3173,
     "gain": 37
    }
   },
@@ -770,10 +770,10 @@ BRANDS = {
   "meta": None,
   "li": {
    "jul": {
-    "imp": 1082,
+    "imp": 1111,
     "clk": 25,
-    "eng": 110,
-    "likes": 85,
+    "eng": 117,
+    "likes": 92,
     "foll": 132,
     "gain": 5
    },
@@ -833,11 +833,11 @@ BRANDS = {
   "meta": None,
   "li": {
    "jul": {
-    "imp": 451,
+    "imp": 455,
     "clk": 11,
     "eng": 71,
     "likes": 60,
-    "foll": 13,
+    "foll": 14,
     "gain": 5
    },
    "jun": {
@@ -845,7 +845,7 @@ BRANDS = {
     "clk": 7,
     "eng": 41,
     "likes": 34,
-    "foll": 8,
+    "foll": 9,
     "gain": 3
    }
   },
@@ -879,19 +879,19 @@ BRANDS = {
   "meta": None,
   "li": {
    "jul": {
-    "imp": 1708,
+    "imp": 1749,
     "clk": 53,
-    "eng": 208,
-    "likes": 155,
-    "foll": 232,
-    "gain": 14
+    "eng": 209,
+    "likes": 156,
+    "foll": 234,
+    "gain": 15
    },
    "jun": {
     "imp": 2773,
     "clk": 115,
     "eng": 252,
     "likes": 134,
-    "foll": 218,
+    "foll": 219,
     "gain": 23
    }
   },
@@ -923,19 +923,19 @@ BRANDS = {
   "meta": None,
   "li": {
    "jul": {
-    "imp": 4395,
-    "clk": 740,
-    "eng": 1061,
-    "likes": 318,
-    "foll": 1375,
-    "gain": 40
+    "imp": 4696,
+    "clk": 759,
+    "eng": 1110,
+    "likes": 347,
+    "foll": 1430,
+    "gain": 41
    },
    "jun": {
     "imp": 6779,
     "clk": 301,
     "eng": 736,
     "likes": 435,
-    "foll": 1335,
+    "foll": 1389,
     "gain": 52
    }
   },
@@ -986,11 +986,11 @@ BRANDS = {
   "meta": None,
   "li": {
    "jul": {
-    "imp": 2287,
+    "imp": 2307,
     "clk": 72,
-    "eng": 188,
-    "likes": 114,
-    "foll": 649,
+    "eng": 191,
+    "likes": 117,
+    "foll": 650,
     "gain": 21
    },
    "jun": {
@@ -998,7 +998,7 @@ BRANDS = {
     "clk": 61,
     "eng": 228,
     "likes": 163,
-    "foll": 628,
+    "foll": 629,
     "gain": 21
    }
   },
@@ -1049,7 +1049,7 @@ BRANDS = {
   "meta": None,
   "li": {
    "jul": {
-    "imp": 747,
+    "imp": 753,
     "clk": 23,
     "eng": 122,
     "likes": 99,
@@ -1098,14 +1098,14 @@ BRANDS = {
     "eng": 0,
     "likes": 0,
     "foll": 15,
-    "gain": 4
+    "gain": 5
    },
    "jun": {
     "imp": 0,
     "clk": 0,
     "eng": 0,
     "likes": 0,
-    "foll": 11,
+    "foll": 10,
     "gain": 2
    }
   },
@@ -1120,7 +1120,7 @@ BRANDS = {
   "meta": None,
   "li": {
    "jul": {
-    "imp": 784,
+    "imp": 786,
     "clk": 46,
     "eng": 64,
     "likes": 18,
@@ -1147,9 +1147,9 @@ BRANDS = {
   "meta": None,
   "li": {
    "jul": {
-    "imp": 298,
-    "clk": 11,
-    "eng": 19,
+    "imp": 307,
+    "clk": 12,
+    "eng": 20,
     "likes": 7,
     "foll": 159,
     "gain": 6
@@ -1191,11 +1191,11 @@ BRANDS = {
   "meta": None,
   "li": {
    "jul": {
-    "imp": 1240,
-    "clk": 22,
-    "eng": 227,
-    "likes": 205,
-    "foll": 398,
+    "imp": 1292,
+    "clk": 25,
+    "eng": 235,
+    "likes": 210,
+    "foll": 403,
     "gain": 22
    },
    "jun": {
@@ -1203,7 +1203,7 @@ BRANDS = {
     "clk": 15,
     "eng": 197,
     "likes": 182,
-    "foll": 376,
+    "foll": 381,
     "gain": 15
    }
   },
@@ -1254,19 +1254,19 @@ BRANDS = {
   "meta": None,
   "li": {
    "jul": {
-    "imp": 19911,
-    "clk": 2592,
-    "eng": 3728,
-    "likes": 1136,
-    "foll": 18495,
-    "gain": 662
+    "imp": 21445,
+    "clk": 2684,
+    "eng": 3887,
+    "likes": 1203,
+    "foll": 18576,
+    "gain": 688
    },
    "jun": {
     "imp": 19547,
     "clk": 622,
     "eng": 1754,
     "likes": 1125,
-    "foll": 17833,
+    "foll": 17888,
     "gain": 127
    }
   },
@@ -1300,7 +1300,7 @@ BRANDS = {
   "meta": None,
   "li": {
    "jul": {
-    "imp": 518,
+    "imp": 531,
     "clk": 18,
     "eng": 28,
     "likes": 9,
@@ -1344,7 +1344,7 @@ BRANDS = {
   "meta": None,
   "li": {
    "jul": {
-    "imp": 438,
+    "imp": 440,
     "clk": 10,
     "eng": 26,
     "likes": 16,
@@ -1407,11 +1407,11 @@ BRANDS = {
   "meta": None,
   "li": {
    "jul": {
-    "imp": 1492,
+    "imp": 1537,
     "clk": 89,
-    "eng": 238,
-    "likes": 147,
-    "foll": 394,
+    "eng": 239,
+    "likes": 148,
+    "foll": 396,
     "gain": 25
    },
    "jun": {
@@ -1419,7 +1419,7 @@ BRANDS = {
     "clk": 34,
     "eng": 150,
     "likes": 116,
-    "foll": 369,
+    "foll": 371,
     "gain": 39
    }
   },
@@ -1465,7 +1465,7 @@ BRANDS = {
    "jul": {
     "imp": 169434,
     "clk": 2062,
-    "spend": 10362.64,
+    "spend": 10362.63,
     "conv": 0,
     "likes": 201
    },
@@ -1497,26 +1497,26 @@ BRANDS = {
     "reach": 195054,
     "clk": 21546,
     "spend": 2198.8,
-    "leads": 0,
+    "leads": 1,
     "linkclk": 10006,
     "freq": 2.302
    }
   },
   "li": {
    "jul": {
-    "imp": 10211,
-    "clk": 2917,
-    "eng": 3469,
-    "likes": 547,
-    "foll": 4263,
-    "gain": 497
+    "imp": 10748,
+    "clk": 2956,
+    "eng": 3533,
+    "likes": 572,
+    "foll": 4302,
+    "gain": 513
    },
    "jun": {
     "imp": 7517,
     "clk": 222,
     "eng": 675,
     "likes": 448,
-    "foll": 3766,
+    "foll": 3789,
     "gain": 374
    }
   },
@@ -1560,10 +1560,10 @@ BRANDS = {
   },
   "li_ads": {
    "jul": {
-    "imp": 537834,
+    "imp": 537798,
     "clk": 3685,
-    "spend": 9956.08,
-    "conv": 67,
+    "spend": 9955.61,
+    "conv": 64,
     "likes": 99
    },
    "jun": {
@@ -1581,12 +1581,12 @@ BRANDS = {
   "google": None,
   "meta": {
    "jul": {
-    "imp": 222960,
+    "imp": 222990,
     "reach": 123008,
-    "clk": 14089,
-    "spend": 5997.7,
+    "clk": 14092,
+    "spend": 5998.73,
     "leads": 340,
-    "linkclk": 4409,
+    "linkclk": 4410,
     "freq": 1.813
    },
    "jun": {
@@ -1601,19 +1601,19 @@ BRANDS = {
   },
   "li": {
    "jul": {
-    "imp": 399,
-    "clk": 3,
-    "eng": 25,
-    "likes": 22,
+    "imp": 429,
+    "clk": 5,
+    "eng": 29,
+    "likes": 24,
     "foll": 39,
-    "gain": 10
+    "gain": 11
    },
    "jun": {
     "imp": 116,
     "clk": 3,
     "eng": 11,
     "likes": 8,
-    "foll": 29,
+    "foll": 28,
     "gain": 1
    }
   },
@@ -1655,7 +1655,22 @@ BRANDS = {
     "ig_int": 287
    }
   },
-  "li_ads": None,
+  "li_ads": {
+   "jul": {
+    "imp": 616864,
+    "clk": 833,
+    "spend": 4939.77,
+    "conv": 0,
+    "likes": 11
+   },
+   "jun": {
+    "imp": 0,
+    "clk": 0,
+    "spend": 0.0,
+    "conv": 0,
+    "likes": 0
+   }
+  },
   "mo_branches": None,
   "sessions_2026": None
  },
@@ -1664,19 +1679,19 @@ BRANDS = {
   "meta": None,
   "li": {
    "jul": {
-    "imp": 1863,
+    "imp": 1876,
     "clk": 65,
     "eng": 114,
     "likes": 47,
-    "foll": 4997,
-    "gain": 69
+    "foll": 5002,
+    "gain": 70
    },
    "jun": {
     "imp": 3725,
     "clk": 89,
     "eng": 156,
     "likes": 63,
-    "foll": 4928,
+    "foll": 4932,
     "gain": 82
    }
   },
@@ -1708,7 +1723,7 @@ BRANDS = {
   "meta": None,
   "li": {
    "jul": {
-    "imp": 304,
+    "imp": 308,
     "clk": 21,
     "eng": 26,
     "likes": 5,
