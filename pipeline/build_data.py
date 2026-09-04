@@ -54,103 +54,123 @@ LI_JUL = r'''{"result":[{"account_name":"VEA Group","account_analytics_impressio
 # LinkedIn organic — PRIOR month (July 2026).
 LI_JUN = r'''{"result":[{"account_name":"Apex Underwriters","account_analytics_impression_count":2693,"account_analytics_click_count":70,"account_analytics_total_engagements":282,"account_analytics_like_count":212,"followers_gain_organic":39},{"account_name":"RENEXH","account_analytics_impression_count":2500,"account_analytics_click_count":83,"account_analytics_total_engagements":446,"account_analytics_like_count":363,"followers_gain_organic":15},{"account_name":"Titan Technologies","account_analytics_impression_count":320,"account_analytics_click_count":7,"account_analytics_total_engagements":41,"account_analytics_like_count":34,"followers_gain_organic":3},{"account_name":"VEA Foods","account_analytics_impression_count":1333,"account_analytics_click_count":15,"account_analytics_total_engagements":197,"account_analytics_like_count":182,"followers_gain_organic":15},{"account_name":"VEA Copper Empire","account_analytics_impression_count":846,"account_analytics_click_count":30,"account_analytics_total_engagements":69,"account_analytics_like_count":39,"followers_gain_organic":7},{"account_name":"VEA Capital Partners","account_analytics_impression_count":6779,"account_analytics_click_count":301,"account_analytics_total_engagements":736,"account_analytics_like_count":435,"followers_gain_organic":52},{"account_name":"VCom","account_analytics_impression_count":2773,"account_analytics_click_count":115,"account_analytics_total_engagements":252,"account_analytics_like_count":134,"followers_gain_organic":23},{"account_name":"VEA Connect","account_analytics_impression_count":2095,"account_analytics_click_count":61,"account_analytics_total_engagements":228,"account_analytics_like_count":163,"followers_gain_organic":21},{"account_name":"VEA Stud Breeders","account_analytics_impression_count":116,"account_analytics_click_count":3,"account_analytics_total_engagements":11,"account_analytics_like_count":8,"followers_gain_organic":1},{"account_name":"VEA Road Maintenance and Civils","account_analytics_impression_count":7517,"account_analytics_click_count":222,"account_analytics_total_engagements":675,"account_analytics_like_count":448,"followers_gain_organic":374},{"account_name":"Titan Secure USA","account_analytics_impression_count":1132,"account_analytics_click_count":22,"account_analytics_total_engagements":130,"account_analytics_like_count":107,"followers_gain_organic":5},{"account_name":"VEA Energy","account_analytics_impression_count":118,"account_analytics_click_count":8,"account_analytics_total_engagements":14,"account_analytics_like_count":6,"followers_gain_organic":6},{"account_name":"Titan Secure","account_analytics_impression_count":3231,"account_analytics_click_count":146,"account_analytics_total_engagements":186,"account_analytics_like_count":40,"followers_gain_organic":37},{"account_name":"Kwindlela Construction","account_analytics_impression_count":4325,"account_analytics_click_count":85,"account_analytics_total_engagements":214,"account_analytics_like_count":128,"followers_gain_organic":218},{"account_name":"VEA Facilities Management","account_analytics_impression_count":1080,"account_analytics_click_count":32,"account_analytics_total_engagements":77,"account_analytics_like_count":45,"followers_gain_organic":8},{"account_name":"Vea Group Limited","account_analytics_impression_count":1197,"account_analytics_click_count":65,"account_analytics_total_engagements":131,"account_analytics_like_count":64,"followers_gain_organic":16},{"account_name":"VEA Water","account_analytics_impression_count":290,"account_analytics_click_count":10,"account_analytics_total_engagements":15,"account_analytics_like_count":5,"followers_gain_organic":5},{"account_name":"Goats Window Fortune 500 Legacy Lines","account_analytics_impression_count":2077,"account_analytics_click_count":96,"account_analytics_total_engagements":236,"account_analytics_like_count":138,"followers_gain_organic":4},{"account_name":"VEA Telecoms","account_analytics_impression_count":3725,"account_analytics_click_count":89,"account_analytics_total_engagements":156,"account_analytics_like_count":63,"followers_gain_organic":82},{"account_name":"Vea Highways","account_analytics_impression_count":243,"account_analytics_click_count":3,"account_analytics_total_engagements":48,"account_analytics_like_count":45,"followers_gain_organic":3},{"account_name":"Indlela Road Construction SA","account_analytics_impression_count":4832,"account_analytics_click_count":353,"account_analytics_total_engagements":614,"account_analytics_like_count":256,"followers_gain_organic":191},{"account_name":"VEA Legacy Aviation","account_analytics_impression_count":1343,"account_analytics_click_count":34,"account_analytics_total_engagements":150,"account_analytics_like_count":116,"followers_gain_organic":39},{"account_name":"VEA Destinations","account_analytics_impression_count":0,"account_analytics_click_count":0,"account_analytics_total_engagements":0,"account_analytics_like_count":0,"followers_gain_organic":2},{"account_name":"London Bridge Finance","account_analytics_impression_count":1046,"account_analytics_click_count":21,"account_analytics_total_engagements":149,"account_analytics_like_count":128,"followers_gain_organic":8},{"account_name":"VEA Group","account_analytics_impression_count":19547,"account_analytics_click_count":622,"account_analytics_total_engagements":1754,"account_analytics_like_count":1125,"followers_gain_organic":127}]}'''
 # LinkedIn followers — CURRENT (August) live snapshot.
-LI_FOLL = r'''{"result":[{"account_name":"VEA Energy","organization_follower_count":19},{"account_name":"VEA Connect","organization_follower_count":650},{"account_name":"VEA Foods","organization_follower_count":403},{"account_name":"RENEXH","organization_follower_count":1406},{"account_name":"Vea Highways","organization_follower_count":32},{"account_name":"VEA Stud Breeders","organization_follower_count":39},{"account_name":"Titan Technologies","organization_follower_count":14},{"account_name":"VEA Group","organization_follower_count":18576},{"account_name":"London Bridge Finance","organization_follower_count":71},{"account_name":"Apex Underwriters","organization_follower_count":131},{"account_name":"Vea Group Limited","organization_follower_count":132},{"account_name":"VEA Road Maintenance and Civils","organization_follower_count":4302},{"account_name":"Titan Secure USA","organization_follower_count":132},{"account_name":"Kwindlela Construction","organization_follower_count":1283},{"account_name":"VEA Capital Partners","organization_follower_count":1430},{"account_name":"VEA Copper Empire","organization_follower_count":31},{"account_name":"VCom","organization_follower_count":234},{"account_name":"VEA Water","organization_follower_count":73},{"account_name":"VEA Facilities Management","organization_follower_count":159},{"account_name":"Titan Secure","organization_follower_count":3192},{"account_name":"Indlela Road Construction SA","organization_follower_count":1711},{"account_name":"VEA Destinations","organization_follower_count":15},{"account_name":"VEA Telecoms","organization_follower_count":5002},{"account_name":"Goats Window Fortune 500 Legacy Lines","organization_follower_count":89},{"account_name":"VEA Legacy Aviation","organization_follower_count":396}]}'''
+LI_FOLL = r'''{"result":[{"account_name":"VEA Energy","organization_follower_count":19},{"account_name":"VEA Stud Breeders","organization_follower_count":39},{"account_name":"Titan Technologies","organization_follower_count":14},{"account_name":"VEA Foods","organization_follower_count":403},{"account_name":"VEA Connect","organization_follower_count":650},{"account_name":"VEA Group","organization_follower_count":18584},{"account_name":"Vea Group Limited","organization_follower_count":132},{"account_name":"Apex Underwriters","organization_follower_count":131},{"account_name":"Vea Highways","organization_follower_count":32},{"account_name":"RENEXH","organization_follower_count":1406},{"account_name":"VEA Road Maintenance and Civils","organization_follower_count":4303},{"account_name":"Kwindlela Construction","organization_follower_count":1283},{"account_name":"VEA Copper Empire","organization_follower_count":31},{"account_name":"VCom","organization_follower_count":234},{"account_name":"London Bridge Finance","organization_follower_count":71},{"account_name":"VEA Capital Partners","organization_follower_count":1431},{"account_name":"Titan Secure USA","organization_follower_count":132},{"account_name":"VEA Telecoms","organization_follower_count":5003},{"account_name":"VEA Destinations","organization_follower_count":15},{"account_name":"Indlela Road Construction SA","organization_follower_count":1711},{"account_name":"Goats Window Fortune 500 Legacy Lines","organization_follower_count":89},{"account_name":"VEA Facilities Management","organization_follower_count":159},{"account_name":"Titan Secure","organization_follower_count":3192},{"account_name":"VEA Legacy Aviation","organization_follower_count":396},{"account_name":"VEA Water","organization_follower_count":73}]}'''
 
-# NOTE (refresh of 4 Sep 2026): the four Google-Sheet-sourced blobs below (GA4_CSV,
-# META_CSV, BRANCH_CSV, GADS_CSV) are CARRIED FORWARD UNCHANGED from the 1 Sep 2026
-# pull. docs.google.com is blocked by this session's egress policy (proxy 403 on
-# CONNECT, via both curl and WebFetch), so the GA4 / MetaOrganic / GoogleAds tabs
-# could not be re-read. They already hold the correct 2026-08 and 2026-07 rows, so
-# the period is right — but any late-settling Google/Meta-organic revisions since
-# 1 Sep are not reflected. Re-run once docs.google.com is allow-listed.
-GA4_CSV = r'''Brand,PropertyId,Month,Sessions,ActiveUsers,PageViews,EngagedSessions,KeyEvents,AvgSessionDuration,PulledAt
-Titan Secure SA,388037254,2026-08,8619,7008,11867,4708,137,103.81,9/1/2026
-Titan Secure SA,388037254,2026-07,8991,7423,12410,5010,200,102.58,9/1/2026
-Renexh,542631455,2026-08,1184,1072,1868,505,31,90.9,9/1/2026
-Renexh,542631455,2026-07,2423,2273,3101,971,4,62.43,9/1/2026
-VEA Legacy Aviation,507538637,2026-08,818,733,1991,469,0,184.43,9/1/2026
-VEA Legacy Aviation,507538637,2026-07,1766,1599,4675,1055,0,120.09,9/1/2026
-VEA Telecoms,467142834,2026-08,365,275,597,192,0,107.61,9/1/2026
-VEA Telecoms,467142834,2026-07,395,313,684,218,0,109.03,9/1/2026
-VEA Highways,548228527,2026-08,19,17,20,5,0,52.17,9/1/2026
-VEA Highways,548228527,2026-07,0,0,0,0,0,0,9/1/2026
-VEA Facilities Management,548233179,2026-08,0,0,0,0,0,0,9/1/2026
-VEA Facilities Management,548233179,2026-07,0,0,0,0,0,0,9/1/2026
-VCom,544646888,2026-08,187,159,273,67,0,65.84,9/1/2026
-VCom,544646888,2026-07,96,63,175,46,0,119.65,9/1/2026
-VEA Connect,387781134,2026-08,436,350,814,258,0,123.54,9/1/2026
-VEA Connect,387781134,2026-07,319,255,580,173,0,180.18,9/1/2026
-VEA Group UK,548456065,2026-08,212,169,248,88,0,113.82,9/1/2026
-VEA Group UK,548456065,2026-07,0,0,0,0,0,0,9/1/2026
-Titan Secure USA,486524443,2026-08,704,596,941,237,0,73.6,9/1/2026
-Titan Secure USA,486524443,2026-07,734,627,1036,191,1,89.19,9/1/2026
-VEA Road Maintenance & Civils,418639222,2026-08,2478,2060,3867,914,0,89.38,9/1/2026
-VEA Road Maintenance & Civils,418639222,2026-07,5885,3952,11979,2545,0,205.03,9/1/2026
-VEA Stud Breeders,488335801,2026-08,941,826,1307,254,0,71.42,9/1/2026
-VEA Stud Breeders,488335801,2026-07,147,121,245,65,0,77.77,9/1/2026
-VEA Foods,444988448,2026-08,379,295,900,251,87,148.74,9/1/2026
-VEA Foods,444988448,2026-07,779,615,1962,532,140,171.96,9/1/2026
-London Bridge Finance,489276955,2026-08,214,132,443,104,0,154.82,9/1/2026
-London Bridge Finance,489276955,2026-07,254,180,483,117,0,210.12,9/1/2026
-Apex Underwriters,534415492,2026-08,358,268,842,204,0,169.36,9/1/2026
-Apex Underwriters,534415492,2026-07,416,317,741,241,0,176.94,9/1/2026
-VEA Copper Empire,514527355,2026-08,64,47,67,35,0,62.8,9/1/2026
-VEA Copper Empire,514527355,2026-07,43,36,49,20,0,139.56,9/1/2026
-Indlela Road Construction SA,515661109,2026-08,185,136,338,88,0,103.3,9/1/2026
-Indlela Road Construction SA,515661109,2026-07,3286,2576,4258,681,0,35.16,9/1/2026
-VEA Capital Partners,495047217,2026-08,501,380,819,235,0,123.05,9/1/2026
-VEA Capital Partners,495047217,2026-07,549,420,1062,310,0,163.05,9/1/2026
-Comfy Foods,508265588,2026-08,1511,1226,4462,1049,0,285.69,9/1/2026
-Comfy Foods,508265588,2026-07,749,601,843,364,0,84.93,9/1/2026
-Fortune 500 Legacy Lines,501030410,2026-08,192,103,843,111,0,411.08,9/1/2026
-Fortune 500 Legacy Lines,501030410,2026-07,105,69,351,61,0,266.97,9/1/2026'''
-META_CSV = r'''Brand,PageId,Month,FBFollowers,FBFollowerGrowth,FBEngagements,IGFollowers,IGReach,IGProfileViews,IGInteractions,PulledAt
-Titan Technologies,101992676292845,2026-08,20434,142,32589,3280,34937,405,883,9/1/2026
-Titan Technologies,101992676292845,2026-07,20434,142,16312,3280,58576,504,964,9/1/2026
-Titan Secure USA,540916442444682,2026-08,30,3,28,89,658,45,23,9/1/2026
-Titan Secure USA,540916442444682,2026-07,30,1,19,89,1545,53,23,9/1/2026
-Renexh,113595458310512,2026-08,135,2,103,0,0,0,0,9/1/2026
-Renexh,113595458310512,2026-07,135,2,146,0,0,0,0,9/1/2026
-VEA Legacy Aviation,714752108398733,2026-08,382,3,41,726,602,24,43,9/1/2026
-VEA Legacy Aviation,714752108398733,2026-07,382,1,31,726,655,35,48,9/1/2026
-VEA Road Maintenance & Civils,126624873871800,2026-08,1081,38,20278,0,0,0,0,9/1/2026
-VEA Road Maintenance & Civils,126624873871800,2026-07,1081,49,22730,0,0,0,0,9/1/2026
-VEA Connect,128669090127596,2026-08,116,0,21,9,320,4,0,9/1/2026
-VEA Connect,128669090127596,2026-07,116,4,26,9,578,3,2,9/1/2026
-VEA Foods,216890831498318,2026-08,271,5,100,99,492,18,9,9/1/2026
-VEA Foods,216890831498318,2026-07,271,3,91,99,352,11,13,9/1/2026
-VEA Stud Breeders,278305552031375,2026-08,4523,121,12899,686,3855,117,110,9/1/2026
-VEA Stud Breeders,278305552031375,2026-07,4523,210,28195,686,19113,272,287,9/1/2026
-Kwindlela Construction,1130079923522366,2026-08,314,186,8516,0,0,0,0,9/1/2026
-Kwindlela Construction,1130079923522366,2026-07,314,88,8615,0,0,0,0,9/1/2026
-Food Stack,1144875595384433,2026-08,88,6,47,3,14,15,1,9/1/2026
-Food Stack,1144875595384433,2026-07,88,86,3032,3,1483,23,30,9/1/2026
-Fortune 500 Legacy Lines,682256514979632,2026-08,1872,20,362,1437,1166,123,116,9/1/2026
-Fortune 500 Legacy Lines,682256514979632,2026-07,1872,57,1709,1437,2734,169,417,9/1/2026
-Rivers End Farm,147638258430510,2026-08,6526,46,16678,6722,30401,1567,343,9/1/2026
-Rivers End Farm,147638258430510,2026-07,6526,23,21740,6722,13053,785,211,9/1/2026
-VEA Capital Partners,1251291048064225,2026-08,1,1,0,24,711,24,107,9/1/2026
-VEA Capital Partners,1251291048064225,2026-07,1,0,0,24,130,10,11,9/1/2026
-London Bridge Finance,906294589241331,2026-08,18,0,7,0,0,0,0,9/1/2026
-London Bridge Finance,906294589241331,2026-07,18,4,596,0,0,0,0,9/1/2026
-Indlela Road Construction SA,1114470771758939,2026-08,313,83,3451,0,0,0,0,9/1/2026
-Indlela Road Construction SA,1114470771758939,2026-07,313,175,9731,0,0,0,0,9/1/2026
-Goats Window Cape Lob Ears,1100919169782319,2026-08,1,0,0,0,0,0,0,9/1/2026
-Goats Window Cape Lob Ears,1100919169782319,2026-07,1,1,0,0,0,0,0,9/1/2026
-Comfy Foods,,2026-08,3958,163,1036,629,7110,112,96,9/1/2026
-Comfy Foods,,2026-07,3958,114,3339,629,9916,122,196,9/1/2026
-VEA Group,446262695861388,2026-08,1776,23,975,299,1290,58,184,9/1/2026
-VEA Group,446262695861388,2026-07,1776,40,483,299,1381,110,225,9/1/2026'''
-BRANCH_CSV = r'''Brand,Branch,PageId,Month,FBFollowers,FBFollowerGrowth,FBEngagements,IGFollowers,IGReach,IGProfileViews,IGInteractions,PulledAt
-Comfy Foods,Comfy Foods SA,855812450946946,2026-08,27,1,1,2,640,1,1,9/1/2026
-Comfy Foods,Comfy Foods Polokwane,644634372074971,2026-08,985,53,458,94,1010,21,15,9/1/2026
-Comfy Foods,Comfy Foods Karen Park,667464429794905,2026-08,216,2,0,18,196,2,2,9/1/2026
-Comfy Foods,Comfy Foods Edenvale,686427264554837,2026-08,801,40,164,43,883,17,23,9/1/2026
-Comfy Foods,Comfy Foods Menlyn,708008235724736,2026-08,359,29,125,92,780,31,14,9/1/2026
-Comfy Foods,Comfy Foods Nelspruit,717209474813062,2026-08,1152,24,98,215,997,14,9,9/1/2026
-Comfy Foods,Comfy Foods Silverton,764121516780067,2026-08,215,7,76,35,902,4,9,9/1/2026
-Comfy Foods,Comfy Foods Waterkloof Ridge,889013350956975,2026-08,166,3,14,119,956,20,7,9/1/2026
-Comfy Foods,Comfy Food Cycad,,2026-08,37,4,100,11,746,2,16,9/1/2026'''
+# NOTE (refresh of 4 Sep 2026, 2nd run): the four Google-Sheet-sourced blobs below were
+# RE-READ LIVE this run via the Google Drive MCP connector (file 1ZuYs4z..., tabs GA4,
+# MetaOrganic, MetaOrganicBranches, GoogleAds; Sheet last written 4 Sep 08:07 UTC). This
+# supersedes the earlier 4 Sep note about docs.google.com being egress-blocked — direct
+# HTTPS to docs.google.com is still blocked, but the Drive connector reaches the file, so
+# these are no longer carried forward. Changes vs the 1 Sep pull:
+#   * GA4 tab replaced AvgSessionDuration with AvgEngagementTime (load_ga4 already prefers
+#     it) — the "dur" figures are now engagement time per session, so they read much lower
+#     than last month's numbers by definition, not because engagement fell.
+#   * Rivers End Farm (property 538139408) is NEW in the GA4 tab this run.
+#   * MetaOrganic/MetaOrganicBranches gained an IGFollowerGrowth column (still blank — no
+#     prior snapshot to diff yet) and the branches tab now carries BOTH months.
+#   * The Sheet renders IGInteractions as a DATE (a cell-format bug upstream: the value is
+#     a Sheets serial, epoch 1899-12-30). Decoded back to integers here; the decode
+#     reproduced all 24 overlapping values from the 1 Sep pull exactly. Worth fixing in the
+#     Apps Script so the column is written as plain number.
+GA4_CSV = r'''Brand,PropertyId,Month,Sessions,ActiveUsers,PageViews,EngagedSessions,KeyEvents,AvgEngagementTime,PulledAt
+Titan Secure SA,388037254,2026-08,8648,7033,11967,4987,137,37.36,9/4/2026
+Titan Secure SA,388037254,2026-07,8991,7423,12410,5010,200,38.07,9/4/2026
+Renexh,542631455,2026-08,1185,1074,1876,532,32,24.33,9/4/2026
+Renexh,542631455,2026-07,2423,2273,3101,971,4,19.25,9/4/2026
+VEA Legacy Aviation,507538637,2026-08,818,733,2000,479,0,39.89,9/4/2026
+VEA Legacy Aviation,507538637,2026-07,1766,1599,4675,1055,0,40.35,9/4/2026
+VEA Telecoms,467142834,2026-08,370,280,605,196,0,20.02,9/4/2026
+VEA Telecoms,467142834,2026-07,395,313,684,218,0,21.8,9/4/2026
+VEA Highways,548228527,2026-08,19,17,20,5,0,5,9/4/2026
+VEA Highways,548228527,2026-07,0,0,0,0,0,0,9/4/2026
+VEA Facilities Management,548233179,2026-08,0,0,0,0,0,0,9/4/2026
+VEA Facilities Management,548233179,2026-07,0,0,0,0,0,0,9/4/2026
+VCom,544646888,2026-08,187,159,275,70,0,18.58,9/4/2026
+VCom,544646888,2026-07,96,63,175,46,0,18.44,9/4/2026
+VEA Connect,387781134,2026-08,448,357,832,264,0,30.48,9/4/2026
+VEA Connect,387781134,2026-07,319,255,580,173,0,23.86,9/4/2026
+VEA Group UK,548456065,2026-08,213,170,250,91,0,15.26,9/4/2026
+VEA Group UK,548456065,2026-07,0,0,0,0,0,0,9/4/2026
+Titan Secure USA,486524443,2026-08,706,597,943,237,0,20.89,9/4/2026
+Titan Secure USA,486524443,2026-07,734,627,1036,191,1,18.26,9/4/2026
+VEA Road Maintenance & Civils,418639222,2026-08,2478,2060,3867,915,0,23.44,9/4/2026
+VEA Road Maintenance & Civils,418639222,2026-07,5885,3952,11979,2545,0,75.88,9/4/2026
+VEA Stud Breeders,488335801,2026-08,941,826,1307,254,0,24.14,9/4/2026
+VEA Stud Breeders,488335801,2026-07,147,121,245,65,0,25.48,9/4/2026
+VEA Foods,444988448,2026-08,379,295,900,251,87,59.03,9/4/2026
+VEA Foods,444988448,2026-07,779,615,1962,532,140,59.16,9/4/2026
+London Bridge Finance,489276955,2026-08,225,138,477,107,0,23.18,9/4/2026
+London Bridge Finance,489276955,2026-07,254,180,483,117,0,28.92,9/4/2026
+Apex Underwriters,534415492,2026-08,358,268,843,217,0,44.53,9/4/2026
+Apex Underwriters,534415492,2026-07,416,317,741,241,0,43.69,9/4/2026
+VEA Copper Empire,514527355,2026-08,65,48,71,39,0,16.4,9/4/2026
+VEA Copper Empire,514527355,2026-07,43,36,49,20,0,16.81,9/4/2026
+Indlela Road Construction SA,515661109,2026-08,185,136,338,88,0,28.06,9/4/2026
+Indlela Road Construction SA,515661109,2026-07,3286,2576,4258,681,0,5.7,9/4/2026
+VEA Capital Partners,495047217,2026-08,501,380,819,235,0,31.97,9/4/2026
+VEA Capital Partners,495047217,2026-07,549,420,1062,310,0,45.83,9/4/2026
+Comfy Foods,508265588,2026-08,1511,1226,4475,1071,0,80.19,9/4/2026
+Comfy Foods,508265588,2026-07,749,601,843,364,0,23.89,9/4/2026
+Fortune 500 Legacy Lines,501030410,2026-08,192,103,843,111,0,85.51,9/4/2026
+Fortune 500 Legacy Lines,501030410,2026-07,105,69,351,61,0,50.16,9/4/2026
+Rivers End Farm,538139408,2026-08,11652,10057,16381,5040,0,9.93,9/4/2026
+Rivers End Farm,538139408,2026-07,10913,9984,14319,3184,0,9.07,9/4/2026'''
+META_CSV = r'''Brand,PageId,Month,FBFollowers,FBFollowerGrowth,FBEngagements,IGFollowers,IGFollowerGrowth,IGReach,IGProfileViews,IGInteractions,PulledAt
+Titan Technologies,101992676292845,2026-08,20428,142,32589,3290,,32804,405,883,9/4/2026
+Titan Technologies,101992676292845,2026-07,20428,142,16312,3290,,56300,504,964,9/4/2026
+Titan Secure USA,540916442444682,2026-08,30,3,28,92,,647,45,23,9/4/2026
+Titan Secure USA,540916442444682,2026-07,30,1,19,92,,1543,53,23,9/4/2026
+Renexh,113595458310512,2026-08,135,2,103,0,,0,0,0,9/4/2026
+Renexh,113595458310512,2026-07,135,2,146,0,,0,0,0,9/4/2026
+VEA Legacy Aviation,714752108398733,2026-08,381,3,41,727,,599,24,43,9/4/2026
+VEA Legacy Aviation,714752108398733,2026-07,381,1,31,727,,540,35,48,9/4/2026
+VEA Road Maintenance & Civils,126624873871800,2026-08,1090,38,20278,0,,0,0,0,9/4/2026
+VEA Road Maintenance & Civils,126624873871800,2026-07,1090,49,22730,0,,0,0,0,9/4/2026
+VEA Connect,128669090127596,2026-08,116,0,21,9,,317,4,0,9/4/2026
+VEA Connect,128669090127596,2026-07,116,4,26,9,,576,3,2,9/4/2026
+VEA Foods,216890831498318,2026-08,271,5,100,99,,486,18,9,9/4/2026
+VEA Foods,216890831498318,2026-07,271,3,91,99,,349,11,13,9/4/2026
+VEA Stud Breeders,278305552031375,2026-08,4522,121,12901,686,,3751,117,110,9/4/2026
+VEA Stud Breeders,278305552031375,2026-07,4522,210,28195,686,,18895,272,287,9/4/2026
+Kwindlela Construction,1130079923522366,2026-08,320,186,8516,0,,0,0,0,9/4/2026
+Kwindlela Construction,1130079923522366,2026-07,320,88,8615,0,,0,0,0,9/4/2026
+Food Stack,1144875595384433,2026-08,88,6,47,3,,13,15,1,9/4/2026
+Food Stack,1144875595384433,2026-07,88,86,3032,3,,1483,23,30,9/4/2026
+Fortune 500 Legacy Lines,682256514979632,2026-08,1874,20,362,1437,,1127,123,116,9/4/2026
+Fortune 500 Legacy Lines,682256514979632,2026-07,1874,57,1709,1437,,2627,169,417,9/4/2026
+Rivers End Farm,147638258430510,2026-08,6526,46,16678,6731,,30042,1567,343,9/4/2026
+Rivers End Farm,147638258430510,2026-07,6526,23,21740,6731,,12402,785,211,9/4/2026
+VEA Capital Partners,1251291048064225,2026-08,1,1,0,29,,687,24,107,9/4/2026
+VEA Capital Partners,1251291048064225,2026-07,1,0,0,29,,130,10,11,9/4/2026
+London Bridge Finance,906294589241331,2026-08,18,0,7,0,,0,0,0,9/4/2026
+London Bridge Finance,906294589241331,2026-07,18,4,596,0,,0,0,0,9/4/2026
+Indlela Road Construction SA,1114470771758939,2026-08,314,83,3451,0,,0,0,0,9/4/2026
+Indlela Road Construction SA,1114470771758939,2026-07,314,175,9731,0,,0,0,0,9/4/2026
+Goats Window Cape Lob Ears,1100919169782319,2026-08,1,0,0,0,,0,0,0,9/4/2026
+Goats Window Cape Lob Ears,1100919169782319,2026-07,1,1,0,0,,0,0,0,9/4/2026
+VEA Group,446262695861388,2026-08,1777,23,975,300,,1240,58,184,9/4/2026
+VEA Group,446262695861388,2026-07,1777,40,483,300,,1311,110,225,9/4/2026
+Comfy Foods,(9 branches),2026-08,3966,163,1036,633,,7077,112,96,9/4/2026
+Comfy Foods,(9 branches),2026-07,3966,114,3339,633,,9778,122,196,9/4/2026'''
+BRANCH_CSV = r'''Brand,Branch,PageId,Month,FBFollowers,FBFollowerGrowth,FBEngagements,IGFollowers,IGFollowerGrowth,IGReach,IGProfileViews,IGInteractions,PulledAt
+Comfy Foods,Comfy Foods SA,855812450946946,2026-08,27,1,1,2,,640,1,1,9/4/2026
+Comfy Foods,Comfy Foods SA,855812450946946,2026-07,27,0,1,2,,283,1,2,9/4/2026
+Comfy Foods,Comfy Foods Polokwane,644634372074971,2026-08,987,53,458,95,,1008,21,15,9/4/2026
+Comfy Foods,Comfy Foods Polokwane,644634372074971,2026-07,987,33,1195,95,,2033,42,33,9/4/2026
+Comfy Foods,Comfy Foods Karen Park,667464429794905,2026-08,215,2,0,18,,196,2,2,9/4/2026
+Comfy Foods,Comfy Foods Karen Park,667464429794905,2026-07,215,1,0,18,,0,0,0,9/4/2026
+Comfy Foods,Comfy Foods Edenvale,686427264554837,2026-08,801,40,164,44,,879,17,23,9/4/2026
+Comfy Foods,Comfy Foods Edenvale,686427264554837,2026-07,801,28,581,44,,2316,13,45,9/4/2026
+Comfy Foods,Comfy Foods Menlyn,708008235724736,2026-08,359,29,125,92,,775,31,14,9/4/2026
+Comfy Foods,Comfy Foods Menlyn,708008235724736,2026-07,359,26,513,92,,1735,23,44,9/4/2026
+Comfy Foods,Comfy Foods Nelspruit,717209474813062,2026-08,1155,24,98,215,,985,14,9,9/4/2026
+Comfy Foods,Comfy Foods Nelspruit,717209474813062,2026-07,1155,7,368,215,,1039,13,30,9/4/2026
+Comfy Foods,Comfy Foods Silverton,764121516780067,2026-08,216,7,76,36,,900,4,9,9/4/2026
+Comfy Foods,Comfy Foods Silverton,764121516780067,2026-07,216,2,432,36,,1364,3,26,9/4/2026
+Comfy Foods,Comfy Foods Waterkloof Ridge,889013350956975,2026-08,168,3,14,120,,951,20,7,9/4/2026
+Comfy Foods,Comfy Foods Waterkloof Ridge,889013350956975,2026-07,168,7,154,120,,660,15,6,9/4/2026
+Comfy Foods,Comfy Food Cycad,1071271809412283,2026-08,38,4,100,11,,743,2,16,9/4/2026
+Comfy Foods,Comfy Food Cycad,1071271809412283,2026-07,38,10,95,11,,348,12,10,9/4/2026'''
 GADS_CSV = r'''Brand,CustomerId,Month,Impressions,Clicks,Cost,Conversions,AllConversions,PhoneCalls,ConversionValue,PulledAt
 Titan Secure SA,5552755474,2026-08,513232,8380,90742.07,539.28,7855.46,127,26964.01,9/1/2026
 Titan Secure SA,5552755474,2026-07,407472,8631,101153.57,417.82,7705.73,118,20890.95,9/1/2026
@@ -158,7 +178,6 @@ VEA Legacy Aviation,3391826360,2026-08,15300,702,6478.34,8,8,0,129.95,9/1/2026
 VEA Legacy Aviation,3391826360,2026-07,23760,1626,20142.3,26,26,0,428.87,9/1/2026
 Renexh,2095643472,2026-08,8563,811,20471.08,33,35,7,33,9/1/2026
 Renexh,2095643472,2026-07,20544,2308,16489.66,49,72,6,49,9/1/2026'''
-
 # Meta ads (active brands only — id+name-only pull = no delivery = omit) and
 # LinkedIn ads (VLA, VEA Road/Civils). "jul" slot = August, "jun" slot = July.
 META_ADS = {
@@ -204,7 +223,7 @@ LI_ADS = {
     # Renexh and London Bridge Finance ran LinkedIn ads in July but had no August delivery -> not active this month.
 }
 SESSIONS_2026 = {
-    "Titan Secure SA": [("Jan",7180),("Feb",6754),("Mar",4942),("Apr",24636),("May",6462),("Jun",8830),("Jul",8991),("Aug",8619)],
+    "Titan Secure SA": [("Jan",7180),("Feb",6754),("Mar",4942),("Apr",24636),("May",6462),("Jun",8830),("Jul",8991),("Aug",8648)],
 }
 GADS_NAMEMAP = {"Titan Secure SA","VEA Legacy Aviation","Renexh"}
 

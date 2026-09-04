@@ -29,10 +29,10 @@ BRANDS = {
    "jul": {
     "sess": 358,
     "users": 268,
-    "pv": 842,
-    "eng": 204,
+    "pv": 843,
+    "eng": 217,
     "conv": 0,
-    "dur": 169.36
+    "dur": 44.53
    },
    "jun": {
     "sess": 416,
@@ -40,7 +40,7 @@ BRANDS = {
     "pv": 741,
     "eng": 241,
     "conv": 0,
-    "dur": 176.94
+    "dur": 43.69
    }
   },
   "mo": None,
@@ -75,10 +75,10 @@ BRANDS = {
    "jul": {
     "sess": 1511,
     "users": 1226,
-    "pv": 4462,
-    "eng": 1049,
+    "pv": 4475,
+    "eng": 1071,
     "conv": 0,
-    "dur": 285.69
+    "dur": 80.19
    },
    "jun": {
     "sess": 749,
@@ -86,25 +86,25 @@ BRANDS = {
     "pv": 843,
     "eng": 364,
     "conv": 0,
-    "dur": 84.93
+    "dur": 23.89
    }
   },
   "mo": {
    "jul": {
-    "fb_foll": 3958,
+    "fb_foll": 3966,
     "fb_gain": 163,
     "fb_eng": 1036,
-    "ig_foll": 629,
-    "ig_reach": 7110,
+    "ig_foll": 633,
+    "ig_reach": 7077,
     "ig_views": 112,
     "ig_int": 96
    },
    "jun": {
-    "fb_foll": 3795,
+    "fb_foll": 3803,
     "fb_gain": 114,
     "fb_eng": 3339,
-    "ig_foll": 629,
-    "ig_reach": 9916,
+    "ig_foll": 633,
+    "ig_reach": 9778,
     "ig_views": 122,
     "ig_int": 196
    }
@@ -118,12 +118,12 @@ BRANDS = {
    },
    {
     "name": "Comfy Foods Polokwane",
-    "fb_foll": 985,
+    "fb_foll": 987,
     "fb_eng": 458
    },
    {
     "name": "Comfy Foods Karen Park",
-    "fb_foll": 216,
+    "fb_foll": 215,
     "fb_eng": 0
    },
    {
@@ -138,22 +138,22 @@ BRANDS = {
    },
    {
     "name": "Comfy Foods Nelspruit",
-    "fb_foll": 1152,
+    "fb_foll": 1155,
     "fb_eng": 98
    },
    {
     "name": "Comfy Foods Silverton",
-    "fb_foll": 215,
+    "fb_foll": 216,
     "fb_eng": 76
    },
    {
     "name": "Comfy Foods Waterkloof Ridge",
-    "fb_foll": 166,
+    "fb_foll": 168,
     "fb_eng": 14
    },
    {
     "name": "Comfy Food Cycad",
-    "fb_foll": 37,
+    "fb_foll": 38,
     "fb_eng": 100
    }
   ],
@@ -170,7 +170,7 @@ BRANDS = {
     "fb_gain": 6,
     "fb_eng": 47,
     "ig_foll": 3,
-    "ig_reach": 14,
+    "ig_reach": 13,
     "ig_views": 15,
     "ig_int": 1
    },
@@ -216,7 +216,7 @@ BRANDS = {
     "pv": 843,
     "eng": 111,
     "conv": 0,
-    "dur": 411.08
+    "dur": 85.51
    },
    "jun": {
     "sess": 105,
@@ -224,25 +224,25 @@ BRANDS = {
     "pv": 351,
     "eng": 61,
     "conv": 0,
-    "dur": 266.97
+    "dur": 50.16
    }
   },
   "mo": {
    "jul": {
-    "fb_foll": 1872,
+    "fb_foll": 1874,
     "fb_gain": 20,
     "fb_eng": 362,
     "ig_foll": 1437,
-    "ig_reach": 1166,
+    "ig_reach": 1127,
     "ig_views": 123,
     "ig_int": 116
    },
    "jun": {
-    "fb_foll": 1852,
+    "fb_foll": 1854,
     "fb_gain": 57,
     "fb_eng": 1709,
     "ig_foll": 1437,
-    "ig_reach": 2734,
+    "ig_reach": 2627,
     "ig_views": 169,
     "ig_int": 417
    }
@@ -327,7 +327,7 @@ BRANDS = {
     "pv": 338,
     "eng": 88,
     "conv": 0,
-    "dur": 103.3
+    "dur": 28.06
    },
    "jun": {
     "sess": 3286,
@@ -335,12 +335,12 @@ BRANDS = {
     "pv": 4258,
     "eng": 681,
     "conv": 0,
-    "dur": 35.16
+    "dur": 5.7
    }
   },
   "mo": {
    "jul": {
-    "fb_foll": 313,
+    "fb_foll": 314,
     "fb_gain": 83,
     "fb_eng": 3451,
     "ig_foll": 0,
@@ -349,7 +349,7 @@ BRANDS = {
     "ig_int": 0
    },
    "jun": {
-    "fb_foll": 230,
+    "fb_foll": 231,
     "fb_gain": 175,
     "fb_eng": 9731,
     "ig_foll": 0,
@@ -420,7 +420,7 @@ BRANDS = {
   "ga4": None,
   "mo": {
    "jul": {
-    "fb_foll": 314,
+    "fb_foll": 320,
     "fb_gain": 186,
     "fb_eng": 8516,
     "ig_foll": 0,
@@ -429,7 +429,7 @@ BRANDS = {
     "ig_int": 0
    },
    "jun": {
-    "fb_foll": 128,
+    "fb_foll": 134,
     "fb_gain": 88,
     "fb_eng": 8615,
     "ig_foll": 0,
@@ -480,12 +480,12 @@ BRANDS = {
   },
   "ga4": {
    "jul": {
-    "sess": 214,
-    "users": 132,
-    "pv": 443,
-    "eng": 104,
+    "sess": 225,
+    "users": 138,
+    "pv": 477,
+    "eng": 107,
     "conv": 0,
-    "dur": 154.82
+    "dur": 23.18
    },
    "jun": {
     "sess": 254,
@@ -493,7 +493,7 @@ BRANDS = {
     "pv": 483,
     "eng": 117,
     "conv": 0,
-    "dur": 210.12
+    "dur": 28.92
    }
   },
   "mo": {
@@ -562,12 +562,12 @@ BRANDS = {
   },
   "ga4": {
    "jul": {
-    "sess": 1184,
-    "users": 1072,
-    "pv": 1868,
-    "eng": 505,
-    "conv": 31,
-    "dur": 90.9
+    "sess": 1185,
+    "users": 1074,
+    "pv": 1876,
+    "eng": 532,
+    "conv": 32,
+    "dur": 24.33
    },
    "jun": {
     "sess": 2423,
@@ -575,7 +575,7 @@ BRANDS = {
     "pv": 3101,
     "eng": 971,
     "conv": 4,
-    "dur": 62.43
+    "dur": 19.25
    }
   },
   "mo": {
@@ -625,14 +625,31 @@ BRANDS = {
    }
   },
   "li": None,
-  "ga4": None,
+  "ga4": {
+   "jul": {
+    "sess": 11652,
+    "users": 10057,
+    "pv": 16381,
+    "eng": 5040,
+    "conv": 0,
+    "dur": 9.93
+   },
+   "jun": {
+    "sess": 10913,
+    "users": 9984,
+    "pv": 14319,
+    "eng": 3184,
+    "conv": 0,
+    "dur": 9.07
+   }
+  },
   "mo": {
    "jul": {
     "fb_foll": 6526,
     "fb_gain": 46,
     "fb_eng": 16678,
-    "ig_foll": 6722,
-    "ig_reach": 30401,
+    "ig_foll": 6731,
+    "ig_reach": 30042,
     "ig_views": 1567,
     "ig_int": 343
    },
@@ -640,8 +657,8 @@ BRANDS = {
     "fb_foll": 6480,
     "fb_gain": 23,
     "fb_eng": 21740,
-    "ig_foll": 6722,
-    "ig_reach": 13053,
+    "ig_foll": 6731,
+    "ig_reach": 12402,
     "ig_views": 785,
     "ig_int": 211
    }
@@ -711,12 +728,12 @@ BRANDS = {
   },
   "ga4": {
    "jul": {
-    "sess": 8619,
-    "users": 7008,
-    "pv": 11867,
-    "eng": 4708,
+    "sess": 8648,
+    "users": 7033,
+    "pv": 11967,
+    "eng": 4987,
     "conv": 137,
-    "dur": 103.81
+    "dur": 37.36
    },
    "jun": {
     "sess": 8991,
@@ -724,7 +741,7 @@ BRANDS = {
     "pv": 12410,
     "eng": 5010,
     "conv": 200,
-    "dur": 102.58
+    "dur": 38.07
    }
   },
   "mo": None,
@@ -761,7 +778,7 @@ BRANDS = {
    ],
    [
     "Aug",
-    8619
+    8648
    ]
   ]
  },
@@ -788,12 +805,12 @@ BRANDS = {
   },
   "ga4": {
    "jul": {
-    "sess": 704,
-    "users": 596,
-    "pv": 941,
+    "sess": 706,
+    "users": 597,
+    "pv": 943,
     "eng": 237,
     "conv": 0,
-    "dur": 73.6
+    "dur": 20.89
    },
    "jun": {
     "sess": 734,
@@ -801,7 +818,7 @@ BRANDS = {
     "pv": 1036,
     "eng": 191,
     "conv": 1,
-    "dur": 89.19
+    "dur": 18.26
    }
   },
   "mo": {
@@ -809,8 +826,8 @@ BRANDS = {
     "fb_foll": 30,
     "fb_gain": 3,
     "fb_eng": 28,
-    "ig_foll": 89,
-    "ig_reach": 658,
+    "ig_foll": 92,
+    "ig_reach": 647,
     "ig_views": 45,
     "ig_int": 23
    },
@@ -818,8 +835,8 @@ BRANDS = {
     "fb_foll": 27,
     "fb_gain": 1,
     "fb_eng": 19,
-    "ig_foll": 89,
-    "ig_reach": 1545,
+    "ig_foll": 92,
+    "ig_reach": 1543,
     "ig_views": 53,
     "ig_int": 23
    }
@@ -852,20 +869,20 @@ BRANDS = {
   "ga4": None,
   "mo": {
    "jul": {
-    "fb_foll": 20434,
+    "fb_foll": 20428,
     "fb_gain": 142,
     "fb_eng": 32589,
-    "ig_foll": 3280,
-    "ig_reach": 34937,
+    "ig_foll": 3290,
+    "ig_reach": 32804,
     "ig_views": 405,
     "ig_int": 883
    },
    "jun": {
-    "fb_foll": 20292,
+    "fb_foll": 20286,
     "fb_gain": 142,
     "fb_eng": 16312,
-    "ig_foll": 3280,
-    "ig_reach": 58576,
+    "ig_foll": 3290,
+    "ig_reach": 56300,
     "ig_views": 504,
     "ig_int": 964
    }
@@ -899,10 +916,10 @@ BRANDS = {
    "jul": {
     "sess": 187,
     "users": 159,
-    "pv": 273,
-    "eng": 67,
+    "pv": 275,
+    "eng": 70,
     "conv": 0,
-    "dur": 65.84
+    "dur": 18.58
    },
    "jun": {
     "sess": 96,
@@ -910,7 +927,7 @@ BRANDS = {
     "pv": 175,
     "eng": 46,
     "conv": 0,
-    "dur": 119.65
+    "dur": 18.44
    }
   },
   "mo": None,
@@ -927,7 +944,7 @@ BRANDS = {
     "clk": 759,
     "eng": 1110,
     "likes": 347,
-    "foll": 1430,
+    "foll": 1431,
     "gain": 41
    },
    "jun": {
@@ -935,7 +952,7 @@ BRANDS = {
     "clk": 301,
     "eng": 736,
     "likes": 435,
-    "foll": 1389,
+    "foll": 1390,
     "gain": 52
    }
   },
@@ -946,7 +963,7 @@ BRANDS = {
     "pv": 819,
     "eng": 235,
     "conv": 0,
-    "dur": 123.05
+    "dur": 31.97
    },
    "jun": {
     "sess": 549,
@@ -954,7 +971,7 @@ BRANDS = {
     "pv": 1062,
     "eng": 310,
     "conv": 0,
-    "dur": 163.05
+    "dur": 45.83
    }
   },
   "mo": {
@@ -962,8 +979,8 @@ BRANDS = {
     "fb_foll": 1,
     "fb_gain": 1,
     "fb_eng": 0,
-    "ig_foll": 24,
-    "ig_reach": 711,
+    "ig_foll": 29,
+    "ig_reach": 687,
     "ig_views": 24,
     "ig_int": 107
    },
@@ -971,7 +988,7 @@ BRANDS = {
     "fb_foll": 0,
     "fb_gain": 0,
     "fb_eng": 0,
-    "ig_foll": 24,
+    "ig_foll": 29,
     "ig_reach": 130,
     "ig_views": 10,
     "ig_int": 11
@@ -1004,12 +1021,12 @@ BRANDS = {
   },
   "ga4": {
    "jul": {
-    "sess": 436,
-    "users": 350,
-    "pv": 814,
-    "eng": 258,
+    "sess": 448,
+    "users": 357,
+    "pv": 832,
+    "eng": 264,
     "conv": 0,
-    "dur": 123.54
+    "dur": 30.48
    },
    "jun": {
     "sess": 319,
@@ -1017,7 +1034,7 @@ BRANDS = {
     "pv": 580,
     "eng": 173,
     "conv": 0,
-    "dur": 180.18
+    "dur": 23.86
    }
   },
   "mo": {
@@ -1026,7 +1043,7 @@ BRANDS = {
     "fb_gain": 0,
     "fb_eng": 21,
     "ig_foll": 9,
-    "ig_reach": 320,
+    "ig_reach": 317,
     "ig_views": 4,
     "ig_int": 0
    },
@@ -1035,7 +1052,7 @@ BRANDS = {
     "fb_gain": 4,
     "fb_eng": 26,
     "ig_foll": 9,
-    "ig_reach": 578,
+    "ig_reach": 576,
     "ig_views": 3,
     "ig_int": 2
    }
@@ -1067,12 +1084,12 @@ BRANDS = {
   },
   "ga4": {
    "jul": {
-    "sess": 64,
-    "users": 47,
-    "pv": 67,
-    "eng": 35,
+    "sess": 65,
+    "users": 48,
+    "pv": 71,
+    "eng": 39,
     "conv": 0,
-    "dur": 62.8
+    "dur": 16.4
    },
    "jun": {
     "sess": 43,
@@ -1080,7 +1097,7 @@ BRANDS = {
     "pv": 49,
     "eng": 20,
     "conv": 0,
-    "dur": 139.56
+    "dur": 16.81
    }
   },
   "mo": None,
@@ -1214,7 +1231,7 @@ BRANDS = {
     "pv": 900,
     "eng": 251,
     "conv": 87,
-    "dur": 148.74
+    "dur": 59.03
    },
    "jun": {
     "sess": 779,
@@ -1222,7 +1239,7 @@ BRANDS = {
     "pv": 1962,
     "eng": 532,
     "conv": 140,
-    "dur": 171.96
+    "dur": 59.16
    }
   },
   "mo": {
@@ -1231,7 +1248,7 @@ BRANDS = {
     "fb_gain": 5,
     "fb_eng": 100,
     "ig_foll": 99,
-    "ig_reach": 492,
+    "ig_reach": 486,
     "ig_views": 18,
     "ig_int": 9
    },
@@ -1240,7 +1257,7 @@ BRANDS = {
     "fb_gain": 3,
     "fb_eng": 91,
     "ig_foll": 99,
-    "ig_reach": 352,
+    "ig_reach": 349,
     "ig_views": 11,
     "ig_int": 13
    }
@@ -1258,7 +1275,7 @@ BRANDS = {
     "clk": 2684,
     "eng": 3887,
     "likes": 1203,
-    "foll": 18576,
+    "foll": 18584,
     "gain": 688
    },
    "jun": {
@@ -1266,27 +1283,27 @@ BRANDS = {
     "clk": 622,
     "eng": 1754,
     "likes": 1125,
-    "foll": 17888,
+    "foll": 17896,
     "gain": 127
    }
   },
   "ga4": None,
   "mo": {
    "jul": {
-    "fb_foll": 1776,
+    "fb_foll": 1777,
     "fb_gain": 23,
     "fb_eng": 975,
-    "ig_foll": 299,
-    "ig_reach": 1290,
+    "ig_foll": 300,
+    "ig_reach": 1240,
     "ig_views": 58,
     "ig_int": 184
    },
    "jun": {
-    "fb_foll": 1753,
+    "fb_foll": 1754,
     "fb_gain": 40,
     "fb_eng": 483,
-    "ig_foll": 299,
-    "ig_reach": 1381,
+    "ig_foll": 300,
+    "ig_reach": 1311,
     "ig_views": 110,
     "ig_int": 225
    }
@@ -1318,12 +1335,12 @@ BRANDS = {
   },
   "ga4": {
    "jul": {
-    "sess": 212,
-    "users": 169,
-    "pv": 248,
-    "eng": 88,
+    "sess": 213,
+    "users": 170,
+    "pv": 250,
+    "eng": 91,
     "conv": 0,
-    "dur": 113.82
+    "dur": 15.26
    },
    "jun": {
     "sess": 0,
@@ -1367,7 +1384,7 @@ BRANDS = {
     "pv": 20,
     "eng": 5,
     "conv": 0,
-    "dur": 52.17
+    "dur": 5.0
    },
    "jun": {
     "sess": 0,
@@ -1427,10 +1444,10 @@ BRANDS = {
    "jul": {
     "sess": 818,
     "users": 733,
-    "pv": 1991,
-    "eng": 469,
+    "pv": 2000,
+    "eng": 479,
     "conv": 0,
-    "dur": 184.43
+    "dur": 39.89
    },
    "jun": {
     "sess": 1766,
@@ -1438,25 +1455,25 @@ BRANDS = {
     "pv": 4675,
     "eng": 1055,
     "conv": 0,
-    "dur": 120.09
+    "dur": 40.35
    }
   },
   "mo": {
    "jul": {
-    "fb_foll": 382,
+    "fb_foll": 381,
     "fb_gain": 3,
     "fb_eng": 41,
-    "ig_foll": 726,
-    "ig_reach": 602,
+    "ig_foll": 727,
+    "ig_reach": 599,
     "ig_views": 24,
     "ig_int": 43
    },
    "jun": {
-    "fb_foll": 379,
+    "fb_foll": 378,
     "fb_gain": 1,
     "fb_eng": 31,
-    "ig_foll": 726,
-    "ig_reach": 655,
+    "ig_foll": 727,
+    "ig_reach": 540,
     "ig_views": 35,
     "ig_int": 48
    }
@@ -1508,7 +1525,7 @@ BRANDS = {
     "clk": 2956,
     "eng": 3533,
     "likes": 572,
-    "foll": 4302,
+    "foll": 4303,
     "gain": 513
    },
    "jun": {
@@ -1516,7 +1533,7 @@ BRANDS = {
     "clk": 222,
     "eng": 675,
     "likes": 448,
-    "foll": 3789,
+    "foll": 3790,
     "gain": 374
    }
   },
@@ -1525,9 +1542,9 @@ BRANDS = {
     "sess": 2478,
     "users": 2060,
     "pv": 3867,
-    "eng": 914,
+    "eng": 915,
     "conv": 0,
-    "dur": 89.38
+    "dur": 23.44
    },
    "jun": {
     "sess": 5885,
@@ -1535,12 +1552,12 @@ BRANDS = {
     "pv": 11979,
     "eng": 2545,
     "conv": 0,
-    "dur": 205.03
+    "dur": 75.88
    }
   },
   "mo": {
    "jul": {
-    "fb_foll": 1081,
+    "fb_foll": 1090,
     "fb_gain": 38,
     "fb_eng": 20278,
     "ig_foll": 0,
@@ -1549,7 +1566,7 @@ BRANDS = {
     "ig_int": 0
    },
    "jun": {
-    "fb_foll": 1043,
+    "fb_foll": 1052,
     "fb_gain": 49,
     "fb_eng": 22730,
     "ig_foll": 0,
@@ -1624,7 +1641,7 @@ BRANDS = {
     "pv": 1307,
     "eng": 254,
     "conv": 0,
-    "dur": 71.42
+    "dur": 24.14
    },
    "jun": {
     "sess": 147,
@@ -1632,25 +1649,25 @@ BRANDS = {
     "pv": 245,
     "eng": 65,
     "conv": 0,
-    "dur": 77.77
+    "dur": 25.48
    }
   },
   "mo": {
    "jul": {
-    "fb_foll": 4523,
+    "fb_foll": 4522,
     "fb_gain": 121,
-    "fb_eng": 12899,
+    "fb_eng": 12901,
     "ig_foll": 686,
-    "ig_reach": 3855,
+    "ig_reach": 3751,
     "ig_views": 117,
     "ig_int": 110
    },
    "jun": {
-    "fb_foll": 4402,
+    "fb_foll": 4401,
     "fb_gain": 210,
     "fb_eng": 28195,
     "ig_foll": 686,
-    "ig_reach": 19113,
+    "ig_reach": 18895,
     "ig_views": 272,
     "ig_int": 287
    }
@@ -1683,7 +1700,7 @@ BRANDS = {
     "clk": 65,
     "eng": 114,
     "likes": 47,
-    "foll": 5002,
+    "foll": 5003,
     "gain": 70
    },
    "jun": {
@@ -1691,18 +1708,18 @@ BRANDS = {
     "clk": 89,
     "eng": 156,
     "likes": 63,
-    "foll": 4932,
+    "foll": 4933,
     "gain": 82
    }
   },
   "ga4": {
    "jul": {
-    "sess": 365,
-    "users": 275,
-    "pv": 597,
-    "eng": 192,
+    "sess": 370,
+    "users": 280,
+    "pv": 605,
+    "eng": 196,
     "conv": 0,
-    "dur": 107.61
+    "dur": 20.02
    },
    "jun": {
     "sess": 395,
@@ -1710,7 +1727,7 @@ BRANDS = {
     "pv": 684,
     "eng": 218,
     "conv": 0,
-    "dur": 109.03
+    "dur": 21.8
    }
   },
   "mo": None,
