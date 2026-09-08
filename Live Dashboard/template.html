@@ -114,6 +114,13 @@
   .brand-opt .swatch{ margin-right:0; }
   .brand-opt[hidden]{ display:none; }
 
+  /* ---------- glossary ---------- */
+  .glossary{ margin-bottom:22px; }
+  .glossary-list{ margin:0; display:grid; grid-template-columns:150px 1fr; gap:8px 18px; font-size:12.5px; }
+  .glossary-list dt{ color:var(--text-1); font-weight:600; }
+  .glossary-list dd{ margin:0; color:var(--text-2); }
+  @media (max-width:680px){ .glossary-list{ grid-template-columns:1fr; } .glossary-list dt{ margin-top:8px; } }
+
   /* ---------- stat tiles ---------- */
   .tiles{ display:grid; grid-template-columns:repeat(6,1fr); gap:10px; margin-bottom:22px; }
   @media (max-width:1000px){ .tiles{ grid-template-columns:repeat(3,1fr); } }
@@ -155,6 +162,8 @@
   table.main thead th.num{ text-align:right; }
   table.main tbody td{ padding:10px 12px; border-bottom:1px solid var(--grid); font-size:12.5px; vertical-align:middle; }
   table.main tbody td.num{ text-align:right; font-variant-numeric:tabular-nums; }
+  .cell-delta{ font-size:10px; margin-top:2px; font-variant-numeric:tabular-nums; }
+  .cell-delta.up{ color:var(--good); } .cell-delta.down{ color:var(--bad); } .cell-delta.neutral{ color:var(--text-3); }
   table.main tbody tr.brand-row{ cursor:pointer; }
   table.main tbody tr.brand-row:hover{ background:var(--surface-2); }
   .swatch{ width:9px;height:9px;border-radius:3px;display:inline-block;margin-right:8px;border:1px solid var(--border-2); }
@@ -229,6 +238,17 @@
     </div>
   </div>
 
+  <section class="card glossary">
+    <div class="card-head"><h3>How to read this dashboard</h3></div>
+    <dl class="glossary-list">
+      <dt>Ad spend</dt><dd>Combined paid media spend this month — Google Ads + Meta Ads + LinkedIn Ads.</dd>
+      <dt>Results</dt><dd>Paid leads/conversions that spend generated — Google Ads All Conversions + Meta lead-form submissions + LinkedIn Ads conversions. Doesn't include organic traffic — see "Website conv." per brand for that.</dd>
+      <dt>Cost per result</dt><dd>Ad spend ÷ Results — what it cost, on average, to generate one result this month. Shows "No results" when there was spend but zero results (not R0 — that would understate the cost).</dd>
+      <dt>Website conv.</dt><dd>GA4 key events (form fills, purchases, etc.) tracked on the brand's website this month, from all traffic — organic and paid combined.</dd>
+      <dt>▲ / ▼</dt><dd>Change vs the prior month. Colour shows whether that direction is good news for the metric — e.g. spend has no colour (more isn't inherently good or bad), a rising Cost per Result is shown in red (more expensive).</dd>
+    </dl>
+  </section>
+
   <section class="tiles" id="tiles"></section>
 
   <section class="charts">
@@ -277,11 +297,13 @@
           <tr>
             <th data-k="key">Brand</th>
             <th data-k="category">Category</th>
+            <th class="num" data-k="spend" title="Combined paid spend this month — Google Ads + Meta Ads + LinkedIn Ads.">Ad spend</th>
+            <th class="num" data-k="results" title="Paid leads/conversions generated — Google Ads All Conversions + Meta leads + LinkedIn Ads conversions. Excludes organic — see Website conv.">Results</th>
+            <th class="num" data-k="cpr" title="Ad spend ÷ Results — average cost to generate one result this month.">Cost/Result</th>
+            <th class="num" data-k="ga4_conv" title="GA4 key events tracked on the website this month, from all traffic (organic + paid).">Website conv.</th>
             <th class="num" data-k="li_impr">LinkedIn impr.</th>
             <th class="num" data-k="li_foll">LinkedIn followers</th>
             <th class="num" data-k="ga4_sess">Sessions</th>
-            <th class="num" data-k="spend">Ad spend</th>
-            <th class="num" data-k="results">Results</th>
             <th>Channels</th>
           </tr>
         </thead>
@@ -332,13 +354,25 @@
     if(prior==null || prior===0 || cur==null) return null;
     return (cur-prior)/prior*100;
   };
-  const deltaHTML = (cur, prior, goodUp=true) => {
+  // polarity: 'up-good' (more is better, e.g. Results) · 'down-good' (less is better, e.g. Cost per Result) · 'neutral' (no colour, e.g. Spend)
+  const deltaHTML = (cur, prior, polarity='up-good') => {
     const p = fmtPct(cur, prior);
     if(p==null) return '<span class="delta">—</span>';
     const up = p>=0;
-    const cls = goodUp ? (up?'up':'down') : '';
+    let cls = 'neutral';
+    if(polarity==='up-good') cls = up ? 'up' : 'down';
+    else if(polarity==='down-good') cls = up ? 'down' : 'up';
     const arrow = up ? '▲' : '▼';
     return `<span class="delta ${cls}">${arrow} ${Math.abs(p).toFixed(1)}% vs ${DATA.prior.split(' ')[0]}</span>`;
+  };
+  const cellDelta = (cur, prior, polarity='neutral') => {
+    const p = fmtPct(cur, prior);
+    if(p==null) return '';
+    const up = p>=0;
+    let cls = 'neutral';
+    if(polarity==='up-good') cls = up ? 'up' : 'down';
+    else if(polarity==='down-good') cls = up ? 'down' : 'up';
+    return `<div class="cell-delta ${cls}">${up?'▲':'▼'} ${Math.abs(p).toFixed(0)}%</div>`;
   };
 
   document.getElementById('periodLabel').textContent = DATA.period + ' (vs ' + DATA.prior + ')';
@@ -346,26 +380,20 @@
   document.getElementById('brandCount').textContent = DATA.brands.length + ' brands';
 
   // ---------------- stat tiles ----------------
+  // Ordered to answer, left to right: what we spent → what we generated → what it cost → brand/channel context.
   const T = DATA.totals;
+  const cprCur = T.results_cur>0 ? T.spend_cur/T.results_cur : null;
+  const cprPrior = T.results_prior>0 ? T.spend_prior/T.results_prior : null;
   const tiles = [
+    {label:'Ad spend (all channels)', value: fmtMoney(T.spend_cur), cur:T.spend_cur, prior:T.spend_prior, polarity:'neutral'},
+    {label:'Results (leads/conversions)', value: fmtNum(T.results_cur), cur:T.results_cur, prior:T.results_prior, polarity:'up-good'},
+    {label:'Cost per result', value: cprCur==null?'No results':fmtMoney(cprCur), cur:cprCur, prior:cprPrior, polarity:'down-good'},
     {label:'Brands tracked', value: DATA.brands.length, delta:''},
-    {label:'Ad spend (all channels)', value: fmtMoney(T.spend_cur), cur:T.spend_cur, prior:T.spend_prior, goodUp:null},
-    {label:'Paid results (leads/conv.)', value: fmtNum(T.results_cur), cur:T.results_cur, prior:T.results_prior, goodUp:true},
     {label:'LinkedIn followers (portfolio)', value: fmtNum(T.li_foll_cur), delta:`+${fmtNum(T.li_gain_cur)} this month`},
-    {label:'LinkedIn impressions', value: fmtNum(T.li_impr_cur), cur:T.li_impr_cur, prior:T.li_impr_prior, goodUp:true},
-    {label:'GA4 sessions', value: fmtNum(T.ga4_sess_cur), cur:T.ga4_sess_cur, prior:T.ga4_sess_prior, goodUp:true},
+    {label:'GA4 sessions (website)', value: fmtNum(T.ga4_sess_cur), cur:T.ga4_sess_cur, prior:T.ga4_sess_prior, polarity:'up-good'},
   ];
   document.getElementById('tiles').innerHTML = tiles.map(t=>{
-    let deltaEl;
-    if(t.delta!==undefined){
-      deltaEl = `<div class="delta">${t.delta}</div>`;
-    } else if(t.goodUp===null){
-      // neutral (no good/bad color) — e.g. spend, where "more" isn't inherently good
-      const p = fmtPct(t.cur,t.prior);
-      deltaEl = p==null ? '<div class="delta">—</div>' : `<div class="delta">${p>=0?'▲':'▼'} ${Math.abs(p).toFixed(1)}% vs ${DATA.prior.split(' ')[0]}</div>`;
-    } else {
-      deltaEl = `<div>${deltaHTML(t.cur, t.prior, t.goodUp)}</div>`;
-    }
+    const deltaEl = t.delta!==undefined ? `<div class="delta">${t.delta}</div>` : `<div>${deltaHTML(t.cur, t.prior, t.polarity)}</div>`;
     return `<div class="tile"><div class="label">${t.label}</div><div class="value">${t.value}</div>${deltaEl}</div>`;
   }).join('');
 
@@ -590,7 +618,7 @@
       const c=b.ga4.cur||{};
       blocks.push(detailBlock('GA4 (Website)', [
         ['Sessions', fmtNum(c.sess)], ['Active users', fmtNum(c.users)], ['Page views', fmtNum(c.pv)],
-        ['Engaged sessions', fmtNum(c.eng)], ['Key events', fmtNum(c.conv)], ['Avg engagement', c.dur==null?'—':c.dur.toFixed(0)+'s'],
+        ['Engaged sessions', fmtNum(c.eng)], ['Website conversions', fmtNum(c.conv)], ['Avg engagement', c.dur==null?'—':c.dur.toFixed(0)+'s'],
       ]));
     }
     if(b.mo){
@@ -611,16 +639,27 @@
   }
 
   let sortKey = 'spend', sortDir = -1;
-  function rowMetrics(b){
-    const spend = (b.google && b.google.cur && b.google.cur.cost || 0) + (b.meta && b.meta.cur && b.meta.cur.spend || 0) + (b.li_ads && b.li_ads.cur && b.li_ads.cur.spend || 0);
-    const results = (b.google && b.google.cur && b.google.cur.allconv || 0) + (b.meta && b.meta.cur && b.meta.cur.leads || 0) + (b.li_ads && b.li_ads.cur && b.li_ads.cur.conv || 0);
+  function sumSlot(b, slot){
+    const g = b.google && b.google[slot], m = b.meta && b.meta[slot], l = b.li_ads && b.li_ads[slot];
     return {
+      spend: (g && g.cost || 0) + (m && m.spend || 0) + (l && l.spend || 0),
+      results: (g && g.allconv || 0) + (m && m.leads || 0) + (l && l.conv || 0),
+    };
+  }
+  function rowMetrics(b){
+    const cur = sumSlot(b, 'cur'), prior = sumSlot(b, 'prior');
+    const cpr = cur.results>0 ? cur.spend/cur.results : null;
+    const cprPrior = prior.results>0 ? prior.spend/prior.results : null;
+    return {
+      spend: cur.spend, spend_prior: prior.spend,
+      results: cur.results, results_prior: prior.results,
+      cpr, cpr_prior: cprPrior,
+      ga4_conv: b.ga4 && b.ga4.cur ? b.ga4.cur.conv : null,
       li_impr: b.li && b.li.cur ? b.li.cur.imp : null,
       li_impr_prior: b.li && b.li.prior ? b.li.prior.imp : null,
       li_foll: b.li && b.li.cur ? b.li.cur.foll : null,
       ga4_sess: b.ga4 && b.ga4.cur ? b.ga4.cur.sess : null,
       ga4_sess_prior: b.ga4 && b.ga4.prior ? b.ga4.prior.sess : null,
-      spend, results,
     };
   }
 
@@ -635,7 +674,7 @@
     let rows = DATA.brands.filter(b => activeCats.has(b.category) && activeBrands.has(b.key) && b.key.toLowerCase().includes(searchTerm));
     document.getElementById('brandCount').textContent = rows.length===DATA.brands.length ? `${DATA.brands.length} brands` : `${rows.length} of ${DATA.brands.length} brands`;
     if(rows.length===0){
-      document.getElementById('tableBody').innerHTML = `<tr><td colspan="8" style="padding:32px 20px; text-align:center;">
+      document.getElementById('tableBody').innerHTML = `<tr><td colspan="10" style="padding:32px 20px; text-align:center;">
         <div style="color:var(--text-2); margin-bottom:10px;">No brands match the category, brand and search filters combined.</div>
         <button type="button" id="clearFiltersBtn" style="font-size:12px; padding:6px 14px; border-radius:8px; border:1px solid var(--border-2); background:var(--surface-2); color:var(--text-1); cursor:pointer;">Clear all filters</button>
       </td></tr>`;
@@ -653,18 +692,21 @@
     document.getElementById('tableBody').innerHTML = rows.map((b,i)=>{
       const m = b._m;
       const swatch = b.color ? `<span class="swatch" style="background:${b.color}"></span>` : `<span class="swatch" style="background:var(--surface-2)"></span>`;
+      const cprCell = m.spend<=0 ? '<span class="na">Not active</span>' : (m.cpr==null ? '<span class="na">No results</span>' : fmtMoney(m.cpr));
       return `
       <tr class="brand-row" data-idx="${i}">
         <td><div class="name-cell"><span class="caret">▸</span>${swatch}${b.key}</div></td>
         <td class="cat-tag">${b.category}</td>
+        <td class="num">${m.spend>0?fmtMoney(m.spend):'<span class="na">Not active</span>'}${cellDelta(m.spend, m.spend_prior, 'neutral')}</td>
+        <td class="num">${m.spend>0?fmtNum(m.results):'<span class="na">—</span>'}${m.spend>0?cellDelta(m.results, m.results_prior, 'up-good'):''}</td>
+        <td class="num">${cprCell}</td>
+        <td class="num">${m.ga4_conv==null?'<span class="na">Not active</span>':fmtNum(m.ga4_conv)}</td>
         <td class="num">${m.li_impr==null?'<span class="na">Not active</span>':fmtNum(m.li_impr)}</td>
         <td class="num">${m.li_foll==null?'<span class="na">—</span>':fmtNum(m.li_foll)}</td>
         <td class="num">${m.ga4_sess==null?'<span class="na">Not active</span>':fmtNum(m.ga4_sess)}</td>
-        <td class="num">${m.spend>0?fmtMoney(m.spend):'<span class="na">Not active</span>'}</td>
-        <td class="num">${m.spend>0?fmtNum(m.results):'<span class="na">—</span>'}</td>
         <td>${channelBadges(b)}</td>
       </tr>
-      <tr class="detail-row" data-idx="${i}"><td colspan="8">${renderDetail(b)}</td></tr>`;
+      <tr class="detail-row" data-idx="${i}"><td colspan="10">${renderDetail(b)}</td></tr>`;
     }).join('');
     document.querySelectorAll('#tableBody tr.brand-row').forEach(tr=>{
       tr.addEventListener('click', ()=>{
