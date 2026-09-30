@@ -81,6 +81,8 @@
   .meta-right{ text-align:right; font-size:12px; color:var(--text-3); }
   .meta-right .period{ color:var(--text-1); font-size:13px; font-weight:600; margin-bottom:2px; }
   .pulse{ display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--good);margin-right:6px;box-shadow:0 0 0 3px color-mix(in srgb, var(--good) 20%, transparent); }
+  .theme-toggle{ margin-top:8px; font-size:11px; padding:4px 10px; border-radius:999px; border:1px solid var(--border-2); background:var(--surface); color:var(--text-2); cursor:pointer; }
+  .theme-toggle:hover{ border-color:var(--series-1); color:var(--series-1); }
 
   /* ---------- controls ---------- */
   .controls{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:20px; }
@@ -213,6 +215,7 @@
     <div class="meta-right">
       <div class="period" id="periodLabel"></div>
       <div><span class="pulse"></span>refreshed <span id="genAt"></span></div>
+      <button id="themeToggle" class="theme-toggle" type="button" title="Switch between auto, light and dark theme">Theme: Auto</button>
     </div>
   </header>
 
@@ -289,7 +292,10 @@
   <section class="table-card">
     <div class="card-head">
       <h3>All brands — <span id="brandCount"></span></h3>
-      <span class="hint">Click a row for the full channel breakdown</span>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="hint">Click a row for the full channel breakdown</span>
+        <button id="exportCsvBtn" class="toggle-table" type="button" title="Export the currently filtered, sorted rows as CSV">Export CSV</button>
+      </div>
     </div>
     <div class="scroller">
       <table class="main" id="mainTable">
@@ -397,7 +403,7 @@
     return `<div class="tile"><div class="label">${t.label}</div><div class="value">${t.value}</div>${deltaEl}</div>`;
   }).join('');
 
-  // ---------------- category chips ----------------
+  // ---------------- category chips (definitions; restored + rendered further down) ----------------
   const cats = Array.from(new Set(DATA.brands.map(b=>b.category))).sort();
   let activeCats = new Set(cats);
   let searchTerm = '';
@@ -418,12 +424,11 @@
       else if(activeCats.has(c)){ activeCats.delete(c); }
       else { activeCats.add(c); }
     }
-    renderChips(); renderTable();
+    renderChips(); renderTable(); syncURL();
   });
-  renderChips();
-  document.getElementById('searchBox').addEventListener('input', e=>{ searchTerm = e.target.value.toLowerCase(); renderTable(); });
+  document.getElementById('searchBox').addEventListener('input', e=>{ searchTerm = e.target.value.toLowerCase(); renderTable(); syncURL(); });
 
-  // ---------------- brand filter (combobox, multi-select) ----------------
+  // ---------------- brand filter (combobox, multi-select) — definitions ----------------
   const allBrandKeys = DATA.brands.map(b=>b.key).sort((a,b)=>a.localeCompare(b));
   const brandColor = Object.fromEntries(DATA.brands.map(b=>[b.key, b.color]));
   let activeBrands = new Set(allBrandKeys);
@@ -447,7 +452,6 @@
       return `<label class="brand-opt" data-name="${key.toLowerCase()}"><input type="checkbox" value="${key}" ${checked}/>${swatch}${key}</label>`;
     }).join('');
   }
-  renderBrandLabel(); renderBrandList();
 
   brandBtn.addEventListener('click', ()=>{
     const willOpen = brandPanel.hasAttribute('hidden');
@@ -467,14 +471,48 @@
   brandList.addEventListener('change', e=>{
     const cb = e.target.closest('input[type="checkbox"]'); if(!cb) return;
     if(cb.checked) activeBrands.add(cb.value); else activeBrands.delete(cb.value);
-    renderBrandLabel(); renderTable();
+    renderBrandLabel(); renderTable(); syncURL();
   });
   document.querySelectorAll('.brand-filter-actions button').forEach(btn=>{
     btn.addEventListener('click', ()=>{
       activeBrands = btn.dataset.action==='all' ? new Set(allBrandKeys) : new Set();
-      renderBrandList(); renderBrandLabel(); renderTable();
+      renderBrandList(); renderBrandLabel(); renderTable(); syncURL();
     });
   });
+
+  // ---------------- shareable filter state (URL query string) ----------------
+  // Lets a bookmarked/sent link reopen the dashboard pre-scoped to a category, brand
+  // selection and/or search term — e.g. "?brand=Titan%20Secure%20SA" for one brand's view.
+  function syncURL(){
+    try{
+      const params = new URLSearchParams();
+      if(activeCats.size !== cats.length) params.set('cat', [...activeCats].join(','));
+      if(activeBrands.size !== allBrandKeys.length) params.set('brand', [...activeBrands].join(','));
+      if(searchTerm) params.set('q', searchTerm);
+      const qs = params.toString();
+      history.replaceState(null, '', location.pathname + (qs ? '?'+qs : '') + location.hash);
+    }catch(e){ /* URL API unavailable in this context — filters still work, just not shareable */ }
+  }
+  function restoreFromURL(){
+    try{
+      const params = new URLSearchParams(location.search);
+      if(params.has('cat')){
+        const list = params.get('cat').split(',').filter(c=>cats.includes(c));
+        if(list.length) activeCats = new Set(list);
+      }
+      if(params.has('brand')){
+        const list = params.get('brand').split(',').filter(k=>allBrandKeys.includes(k));
+        if(list.length) activeBrands = new Set(list);
+      }
+      if(params.has('q')){
+        searchTerm = params.get('q').toLowerCase();
+        document.getElementById('searchBox').value = params.get('q');
+      }
+    }catch(e){ /* malformed/blocked URL params — fall back to defaults, not fatal */ }
+  }
+  restoreFromURL();
+  renderChips();
+  renderBrandLabel(); renderBrandList();
 
   // ---------------- helper: tooltip ----------------
   function showTip(evt, html){
@@ -667,11 +705,26 @@
     activeCats = new Set(cats); renderChips();
     activeBrands = new Set(allBrandKeys); renderBrandList(); renderBrandLabel();
     searchTerm = ''; document.getElementById('searchBox').value = '';
-    renderTable();
+    renderTable(); syncURL();
+  }
+
+  function filteredRows(){
+    return DATA.brands.filter(b => activeCats.has(b.category) && activeBrands.has(b.key) && b.key.toLowerCase().includes(searchTerm));
+  }
+  function sortedRows(rows){
+    rows = rows.map(b=>Object.assign({}, b, {_m: rowMetrics(b)}));
+    rows.sort((a,b)=>{
+      let av, bv;
+      if(sortKey==='key' || sortKey==='category'){ av=a[sortKey]; bv=b[sortKey]; return sortDir*av.localeCompare(bv); }
+      av = a._m[sortKey]; bv = b._m[sortKey];
+      av = av==null?-Infinity:av; bv = bv==null?-Infinity:bv;
+      return sortDir*(av-bv);
+    });
+    return rows;
   }
 
   function renderTable(){
-    let rows = DATA.brands.filter(b => activeCats.has(b.category) && activeBrands.has(b.key) && b.key.toLowerCase().includes(searchTerm));
+    let rows = filteredRows();
     document.getElementById('brandCount').textContent = rows.length===DATA.brands.length ? `${DATA.brands.length} brands` : `${rows.length} of ${DATA.brands.length} brands`;
     if(rows.length===0){
       document.getElementById('tableBody').innerHTML = `<tr><td colspan="10" style="padding:32px 20px; text-align:center;">
@@ -681,14 +734,7 @@
       document.getElementById('clearFiltersBtn').addEventListener('click', clearAllFilters);
       return;
     }
-    rows = rows.map(b=>Object.assign({}, b, {_m: rowMetrics(b)}));
-    rows.sort((a,b)=>{
-      let av, bv;
-      if(sortKey==='key' || sortKey==='category'){ av=a[sortKey]; bv=b[sortKey]; return sortDir*av.localeCompare(bv); }
-      av = a._m[sortKey]; bv = b._m[sortKey];
-      av = av==null?-Infinity:av; bv = bv==null?-Infinity:bv;
-      return sortDir*(av-bv);
-    });
+    rows = sortedRows(rows);
     document.getElementById('tableBody').innerHTML = rows.map((b,i)=>{
       const m = b._m;
       const swatch = b.color ? `<span class="swatch" style="background:${b.color}"></span>` : `<span class="swatch" style="background:var(--surface-2)"></span>`;
@@ -722,6 +768,58 @@
       renderTable();
     });
   });
+
+  // ---------------- CSV export (respects current filters + sort) ----------------
+  function toCSVField(v){
+    const s = v==null ? '' : String(v);
+    return /[",\n]/.test(s) ? '"' + s.replace(/"/g,'""') + '"' : s;
+  }
+  document.getElementById('exportCsvBtn').addEventListener('click', ()=>{
+    let rows = filteredRows();
+    if(!rows.length) return; // empty-state is already visible with its own "Clear all filters" — nothing to export
+    rows = sortedRows(rows);
+    const headers = ['Brand','Category','Ad spend (ZAR)','Results','Cost per result (ZAR)','Website conv. (GA4)','LinkedIn impr.','LinkedIn followers','Sessions (GA4)'];
+    const lines = [headers.map(toCSVField).join(',')];
+    rows.forEach(b=>{
+      const m = b._m;
+      lines.push([
+        b.key, b.category,
+        m.spend>0 ? Math.round(m.spend) : '',
+        m.spend>0 ? Math.round(m.results) : '',
+        (m.spend>0 && m.cpr!=null) ? Math.round(m.cpr) : '',
+        m.ga4_conv==null ? '' : m.ga4_conv,
+        m.li_impr==null ? '' : m.li_impr,
+        m.li_foll==null ? '' : m.li_foll,
+        m.ga4_sess==null ? '' : m.ga4_sess,
+      ].map(toCSVField).join(','));
+    });
+    const blob = new Blob([lines.join('\r\n')], {type:'text/csv;charset=utf-8;'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `VEA-Group-Dashboard-${DATA.period.replace(/\s+/g,'-')}.csv`;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(()=>URL.revokeObjectURL(url), 1000);
+  });
+
+  // ---------------- theme toggle (auto → light → dark → auto), remembered per browser ----------------
+  (function(){
+    const root = document.documentElement;
+    const btn = document.getElementById('themeToggle');
+    const order = ['auto', 'light', 'dark'];
+    let mode = 'auto';
+    try{ const saved = localStorage.getItem('vea-dash-theme'); if(order.includes(saved)) mode = saved; }catch(e){}
+    function apply(){
+      if(mode==='auto') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', mode);
+      btn.textContent = 'Theme: ' + mode[0].toUpperCase() + mode.slice(1);
+    }
+    apply();
+    btn.addEventListener('click', ()=>{
+      mode = order[(order.indexOf(mode)+1) % order.length];
+      apply();
+      try{ localStorage.setItem('vea-dash-theme', mode); }catch(e){ /* private window / blocked storage — toggle still works this visit */ }
+    });
+  })();
 
   renderTable();
 })();
