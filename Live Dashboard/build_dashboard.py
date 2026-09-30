@@ -51,6 +51,23 @@ CATEGORY = {
     "VEA Destinations": "Travel & Leisure",
 }
 
+# ---- brand -> account/campaign manager owner (per Xhanti, confirmed 2 Sep 2026) ----
+MANAGER = {
+    "Comfy Foods": "Craig", "Food Stack": "Craig", "VEA Foods": "Craig",
+    "Indlela Road Construction SA": "Craig", "Kwindlela Construction": "Craig",
+    "VEA Road Maintenance & Civils": "Craig",
+    "Titan Secure SA": "Xhanti", "Titan Technologies": "Xhanti", "Renexh": "Xhanti",
+    "VEA Legacy Aviation": "Xhanti", "VEA Connect": "Xhanti", "VEA Group": "Xhanti",
+    "VEA Group UK": "Xhanti", "VEA Telecoms": "Xhanti", "VEA Highways": "Xhanti",
+    "VEA Water": "Xhanti", "VEA Energy": "Xhanti", "VEA Facilities Management": "Xhanti",
+    "VCom": "Xhanti",
+    "Titan Secure USA": "Kashiefah", "Fortune 500 Legacy Lines": "Kashiefah",
+    "Goats Window Cape Lob Ears": "Kashiefah", "Rivers End Farm": "Kashiefah",
+    "London Bridge Finance": "Kashiefah", "Apex Underwriters": "Kashiefah",
+    "VEA Capital Partners": "Kashiefah", "VEA Copper Empire": "Kashiefah",
+    "VEA Stud Breeders": "Kashiefah", "VEA Destinations": "Kashiefah",
+}
+
 # Real brand hex (from build_pdf.py THEME) — used only as a small identity swatch
 # next to the brand name in the table, never to encode a data value.
 THEME = {
@@ -77,6 +94,7 @@ def build_brand(name, b):
     return {
         "key": name,
         "category": CATEGORY.get(name, "Other"),
+        "manager": MANAGER.get(name, "Unassigned"),
         "color": THEME.get(name),
         "google": slot(b.get("google"), "jul", "jun"),
         "meta": slot(b.get("meta"), "jul", "jun"),
