@@ -1,0 +1,919 @@
+<title>VEA Group Dashboard</title>
+<style>
+  :root{
+    color-scheme: light;
+    --page:        #f9f9f7;
+    --surface:     #fcfcfb;
+    --surface-2:   #f2f1ed;
+    --text-1:      #0b0b0b;
+    --text-2:      #52514e;
+    --text-3:      #898781;
+    --grid:        #e1e0d9;
+    --axis:        #c3c2b7;
+    --border:      rgba(11,11,11,0.10);
+    --border-2:    rgba(11,11,11,0.18);
+    --series-1:    #2a78d6;
+    --series-1-soft: #cde2fb;
+    --good:        #006300;
+    --bad:         #d03b3b;
+    --chip-bg:     #ffffff;
+    --shadow:      0 1px 2px rgba(11,11,11,0.04), 0 4px 16px rgba(11,11,11,0.04);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:where(:not([data-theme="light"])){
+      color-scheme: dark;
+      --page:        #0d0d0d;
+      --surface:     #1a1a19;
+      --surface-2:   #232322;
+      --text-1:      #ffffff;
+      --text-2:      #c3c2b7;
+      --text-3:      #898781;
+      --grid:        #2c2c2a;
+      --axis:        #383835;
+      --border:      rgba(255,255,255,0.10);
+      --border-2:    rgba(255,255,255,0.16);
+      --series-1:    #3987e5;
+      --series-1-soft: #1c355c;
+      --good:        #0ca30c;
+      --bad:         #e66767;
+      --chip-bg:     #232322;
+      --shadow:      0 1px 2px rgba(0,0,0,0.3), 0 4px 20px rgba(0,0,0,0.3);
+    }
+  }
+  :root[data-theme="dark"]{
+    color-scheme: dark;
+    --page:        #0d0d0d;
+    --surface:     #1a1a19;
+    --surface-2:   #232322;
+    --text-1:      #ffffff;
+    --text-2:      #c3c2b7;
+    --text-3:      #898781;
+    --grid:        #2c2c2a;
+    --axis:        #383835;
+    --border:      rgba(255,255,255,0.10);
+    --border-2:    rgba(255,255,255,0.16);
+    --series-1:    #3987e5;
+    --series-1-soft: #1c355c;
+    --good:        #0ca30c;
+    --bad:         #e66767;
+    --chip-bg:     #232322;
+    --shadow:      0 1px 2px rgba(0,0,0,0.3), 0 4px 20px rgba(0,0,0,0.3);
+  }
+
+  *{ box-sizing:border-box; }
+  @media (prefers-reduced-motion: reduce){ *{ transition:none !important; } }
+  body{ background:var(--page); color:var(--text-1); font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  .wrap{ max-width:1280px; margin:0 auto; padding:28px 24px 64px; }
+  a{ color:inherit; }
+
+  /* ---------- header ---------- */
+  header.top{ display:flex; align-items:flex-start; justify-content:space-between; gap:20px; flex-wrap:wrap; margin-bottom:22px; }
+  .brandmark{ display:flex; align-items:center; gap:12px; }
+  .brandmark .logo{ width:40px;height:40px; object-fit:contain; flex:none; }
+  header.top h1{ font-size:20px; margin:0 0 2px; letter-spacing:-0.01em; }
+  header.top .sub{ color:var(--text-2); font-size:12.5px; }
+  .meta-right{ text-align:right; font-size:12px; color:var(--text-3); }
+  .meta-right .period{ color:var(--text-1); font-size:13px; font-weight:600; margin-bottom:2px; }
+  .pulse{ display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--good);margin-right:6px;box-shadow:0 0 0 3px color-mix(in srgb, var(--good) 20%, transparent); }
+  .theme-toggle{ margin-top:8px; font-size:11px; padding:4px 10px; border-radius:999px; border:1px solid var(--border-2); background:var(--surface); color:var(--text-2); cursor:pointer; }
+  .theme-toggle:hover{ border-color:var(--series-1); color:var(--series-1); }
+
+  /* ---------- controls ---------- */
+  .controls{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:20px; }
+  .search{ flex:1 1 220px; max-width:320px; position:relative; }
+  .search input{ width:100%; padding:8px 12px 8px 32px; border-radius:8px; border:1px solid var(--border-2); background:var(--surface); color:var(--text-1); font-size:13px; }
+  .search input:focus{ outline:2px solid var(--series-1); outline-offset:-1px; }
+  .search svg{ position:absolute; left:9px; top:9px; opacity:.5; }
+  .chips{ display:flex; gap:6px; flex-wrap:wrap; }
+  .chip{ padding:6px 12px; border-radius:999px; border:1px solid var(--border-2); background:var(--chip-bg); color:var(--text-2); font-size:12.5px; cursor:pointer; user-select:none; transition:background .12s,color .12s,border-color .12s; }
+  .chip:hover{ border-color:var(--series-1); }
+  .chip.active{ background:var(--text-1); color:var(--page); border-color:var(--text-1); }
+  .chips-group{ display:flex; align-items:center; gap:8px; }
+  .chips-label{ font-size:11px; color:var(--text-3); text-transform:uppercase; letter-spacing:.04em; }
+
+  /* ---------- brand filter (combobox) ---------- */
+  .brand-filter{ position:relative; }
+  .brand-filter-btn{ display:flex; align-items:center; gap:8px; padding:7px 12px; border-radius:8px; border:1px solid var(--border-2); background:var(--surface); color:var(--text-1); font-size:12.5px; cursor:pointer; max-width:220px; }
+  .brand-filter-btn:hover{ border-color:var(--series-1); }
+  .brand-filter-btn span:first-child{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .brand-filter-btn svg{ flex:none; opacity:.6; transition:transform .12s; }
+  .brand-filter-wrap.open .brand-filter-btn svg{ transform:rotate(180deg); }
+  .brand-filter-panel{ position:absolute; top:calc(100% + 6px); left:0; z-index:20; width:260px; background:var(--surface); border:1px solid var(--border-2); border-radius:10px; box-shadow:var(--shadow); overflow:hidden; }
+  .brand-filter-panel[hidden]{ display:none; }
+  .brand-filter-search{ padding:8px; border-bottom:1px solid var(--grid); }
+  .brand-filter-search input{ width:100%; padding:6px 8px; border-radius:6px; border:1px solid var(--border-2); background:var(--page); color:var(--text-1); font-size:12.5px; }
+  .brand-filter-actions{ display:flex; gap:6px; padding:6px 8px; border-bottom:1px solid var(--grid); }
+  .brand-filter-actions button{ font-size:11px; padding:3px 9px; border-radius:6px; border:1px solid var(--border-2); background:none; color:var(--text-2); cursor:pointer; }
+  .brand-filter-actions button:hover{ border-color:var(--series-1); color:var(--series-1); }
+  .brand-filter-list{ max-height:260px; overflow-y:auto; padding:4px; }
+  .brand-opt{ display:flex; align-items:center; gap:8px; padding:6px 8px; border-radius:6px; font-size:12.5px; cursor:pointer; }
+  .brand-opt:hover{ background:var(--surface-2); }
+  .brand-opt input{ flex:none; }
+  .brand-opt .swatch{ margin-right:0; }
+  .brand-opt[hidden]{ display:none; }
+
+  /* ---------- glossary ---------- */
+  .glossary{ margin-bottom:22px; }
+  .glossary-list{ margin:0; display:grid; grid-template-columns:150px 1fr; gap:8px 18px; font-size:12.5px; }
+  .glossary-list dt{ color:var(--text-1); font-weight:600; }
+  .glossary-list dd{ margin:0; color:var(--text-2); }
+  @media (max-width:680px){ .glossary-list{ grid-template-columns:1fr; } .glossary-list dt{ margin-top:8px; } }
+
+  /* ---------- stat tiles ---------- */
+  .tiles{ display:grid; grid-template-columns:repeat(6,1fr); gap:10px; margin-bottom:22px; }
+  @media (max-width:1000px){ .tiles{ grid-template-columns:repeat(3,1fr); } }
+  @media (max-width:560px){ .tiles{ grid-template-columns:repeat(2,1fr); } }
+  .tile{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px 14px 12px; box-shadow:var(--shadow); }
+  .tile .label{ font-size:11px; color:var(--text-3); text-transform:uppercase; letter-spacing:.04em; margin-bottom:6px; }
+  .tile .value{ font-size:21px; font-weight:650; letter-spacing:-0.01em; }
+  .tile .delta{ font-size:11.5px; margin-top:4px; color:var(--text-3); }
+  .delta.up{ color:var(--good); } .delta.down{ color:var(--bad); }
+
+  /* ---------- charts ---------- */
+  .charts{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:26px; }
+  @media (max-width:880px){ .charts{ grid-template-columns:1fr; } }
+  .card{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px 18px 14px; box-shadow:var(--shadow); }
+  .card-head{ display:flex; align-items:baseline; justify-content:space-between; margin-bottom:10px; gap:8px; }
+  .card-head h3{ font-size:13px; margin:0; font-weight:650; }
+  .card-head .hint{ font-size:11px; color:var(--text-3); }
+  .toggle-table{ font-size:11px; color:var(--text-2); background:none; border:1px solid var(--border-2); border-radius:6px; padding:3px 8px; cursor:pointer; }
+  .toggle-table:hover{ border-color:var(--series-1); color:var(--series-1); }
+  .bar-row{ display:flex; align-items:center; gap:8px; height:26px; }
+  .bar-row .bl{ width:150px; flex:none; font-size:12px; color:var(--text-2); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .bar-track{ flex:1; background:var(--surface-2); border-radius:4px; height:14px; position:relative; }
+  .bar-fill{ height:14px; border-radius:4px; background:var(--series-1); min-width:3px; }
+  .bar-val{ font-size:11.5px; color:var(--text-2); width:74px; text-align:right; flex:none; font-variant-numeric:tabular-nums; }
+  .chart-table{ width:100%; border-collapse:collapse; font-size:12px; }
+  .chart-table td{ padding:4px 6px; border-bottom:1px solid var(--grid); }
+  .tooltip{ position:fixed; pointer-events:none; background:var(--text-1); color:var(--page); font-size:11.5px; padding:5px 9px; border-radius:6px; z-index:50; opacity:0; transition:opacity .08s; white-space:nowrap; box-shadow:var(--shadow); }
+  .tooltip.show{ opacity:1; }
+
+  /* ---------- table ---------- */
+  .table-card{ background:var(--surface); border:1px solid var(--border); border-radius:12px; overflow:hidden; box-shadow:var(--shadow); margin-bottom:28px; }
+  .table-card .card-head{ padding:16px 18px 0; }
+  .scroller{ overflow-x:auto; }
+  table.main{ width:100%; border-collapse:collapse; min-width:920px; }
+  table.main thead th{ position:sticky; top:0; background:var(--surface); text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.03em; color:var(--text-3); padding:10px 12px; border-bottom:1px solid var(--border-2); cursor:pointer; white-space:nowrap; }
+  table.main thead th:hover{ color:var(--text-1); }
+  table.main thead th.num{ text-align:right; }
+  table.main tbody td{ padding:10px 12px; border-bottom:1px solid var(--grid); font-size:12.5px; vertical-align:middle; }
+  table.main tbody td.num{ text-align:right; font-variant-numeric:tabular-nums; }
+  .cell-delta{ font-size:10px; margin-top:2px; font-variant-numeric:tabular-nums; }
+  .cell-delta.up{ color:var(--good); } .cell-delta.down{ color:var(--bad); } .cell-delta.neutral{ color:var(--text-3); }
+  table.main tbody tr.brand-row{ cursor:pointer; }
+  table.main tbody tr.brand-row:hover{ background:var(--surface-2); }
+  .swatch{ width:9px;height:9px;border-radius:3px;display:inline-block;margin-right:8px;border:1px solid var(--border-2); }
+  .name-cell{ display:flex; align-items:center; font-weight:560; }
+  .cat-tag{ font-size:10.5px; color:var(--text-3); }
+  .na{ color:var(--text-3); }
+  .badges{ display:flex; gap:4px; flex-wrap:wrap; }
+  .badge{ font-size:10px; padding:2px 6px; border-radius:5px; border:1px solid var(--border-2); color:var(--text-3); }
+  .badge.on{ color:var(--text-1); border-color:var(--border-2); background:var(--surface-2); }
+  .caret{ display:inline-block; transition:transform .12s; color:var(--text-3); margin-right:6px; font-size:10px; }
+  tr.brand-row.open .caret{ transform:rotate(90deg); }
+  tr.detail-row td{ padding:0; border-bottom:1px solid var(--border-2); }
+  .detail{ padding:14px 20px 20px 34px; background:var(--surface-2); display:none; }
+  tr.detail-row.open .detail{ display:block; }
+  .detail-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; }
+  .detail-block h4{ font-size:11px; text-transform:uppercase; letter-spacing:.03em; color:var(--text-3); margin:0 0 8px; }
+  .detail-block dl{ margin:0; display:grid; grid-template-columns:1fr auto; gap:4px 10px; font-size:12px; }
+  .detail-block dt{ color:var(--text-2); }
+  .detail-block dd{ margin:0; font-variant-numeric:tabular-nums; text-align:right; }
+  .branch-list{ margin-top:4px; font-size:11.5px; color:var(--text-2); }
+  .branch-list li{ display:flex; justify-content:space-between; padding:2px 0; border-bottom:1px dashed var(--grid); }
+
+  /* ---------- roadmap ---------- */
+  .roadmap{ margin-top:8px; }
+  .roadmap h2{ font-size:15px; margin:0 0 3px; }
+  .roadmap .sub{ color:var(--text-2); font-size:12.5px; margin-bottom:14px; }
+  .road-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  @media (max-width:760px){ .road-grid{ grid-template-columns:1fr; } }
+  .road-card{ background:var(--surface); border:1px dashed var(--border-2); border-radius:12px; padding:16px; }
+  .road-card .step{ font-size:11px; color:var(--series-1); font-weight:650; letter-spacing:.03em; text-transform:uppercase; margin-bottom:6px; }
+  .road-card h4{ margin:0 0 6px; font-size:14px; }
+  .road-card p{ margin:0; font-size:12.5px; color:var(--text-2); }
+  .planned{ display:inline-block; margin-top:10px; font-size:10.5px; padding:2px 8px; border-radius:999px; background:var(--surface-2); color:var(--text-3); border:1px solid var(--border-2); }
+
+  footer.note{ margin-top:30px; font-size:11.5px; color:var(--text-3); text-align:center; }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brandmark">
+      <img class="logo" src="data:image/png;base64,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" alt="VEA Group logo" />
+      <div>
+        <h1>VEA Group — Live Marketing Dashboard</h1>
+        <div class="sub">Paid, organic &amp; web performance across the full brand portfolio</div>
+      </div>
+    </div>
+    <div class="meta-right">
+      <div class="period" id="periodLabel"></div>
+      <div><span class="pulse"></span>refreshed <span id="genAt"></span></div>
+      <button id="themeToggle" class="theme-toggle" type="button" title="Switch between auto, light and dark theme">Theme: Auto</button>
+    </div>
+  </header>
+
+  <div class="controls">
+    <div class="search">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="searchBox" type="text" placeholder="Search brands…" />
+    </div>
+    <div class="chips" id="categoryChips"></div>
+    <div class="chips-group">
+      <span class="chips-label">Manager</span>
+      <div class="chips" id="managerChips"></div>
+    </div>
+    <div class="brand-filter" id="brandFilterWrap">
+      <button class="brand-filter-btn" id="brandFilterBtn" type="button" aria-haspopup="listbox" aria-expanded="false">
+        <span id="brandFilterLabel">All brands</span>
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="brand-filter-panel" id="brandFilterPanel" role="listbox" hidden>
+        <div class="brand-filter-search"><input type="text" id="brandFilterSearch" placeholder="Find a brand…" /></div>
+        <div class="brand-filter-actions">
+          <button type="button" data-action="all">Select all</button>
+          <button type="button" data-action="none">Clear</button>
+        </div>
+        <div class="brand-filter-list" id="brandFilterList"></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="card glossary">
+    <div class="card-head"><h3>How to read this dashboard</h3></div>
+    <dl class="glossary-list">
+      <dt>Ad spend</dt><dd>Combined paid media spend this month — Google Ads + Meta Ads + LinkedIn Ads.</dd>
+      <dt>Results</dt><dd>Paid leads/conversions that spend generated — Google Ads All Conversions + Meta lead-form submissions + LinkedIn Ads conversions. Doesn't include organic traffic — see "Website conv." per brand for that.</dd>
+      <dt>Cost per result</dt><dd>Ad spend ÷ Results — what it cost, on average, to generate one result this month. Shows "No results" when there was spend but zero results (not R0 — that would understate the cost).</dd>
+      <dt>Website conv.</dt><dd>GA4 key events (form fills, purchases, etc.) tracked on the brand's website this month, from all traffic — organic and paid combined.</dd>
+      <dt>Manager</dt><dd>The VEA Group account/campaign manager responsible for this brand — filter by manager above to see just one person's book.</dd>
+      <dt>▲ / ▼</dt><dd>Change vs the prior month. Colour shows whether that direction is good news for the metric — e.g. spend has no colour (more isn't inherently good or bad), a rising Cost per Result is shown in red (more expensive).</dd>
+    </dl>
+  </section>
+
+  <section class="tiles" id="tiles"></section>
+
+  <section class="charts">
+    <div class="card">
+      <div class="card-head">
+        <h3>Ad spend leaders — this month</h3>
+        <button class="toggle-table" data-target="spendChart">Table view</button>
+      </div>
+      <div class="hint" style="margin-bottom:8px;">Google Ads + Meta Ads + LinkedIn Ads, combined · ZAR</div>
+      <div id="spendChart"></div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h3>Follower growth leaders</h3>
+        <button class="toggle-table" data-target="growthChart">Table view</button>
+      </div>
+      <div class="hint" style="margin-bottom:8px;">LinkedIn + Facebook + Instagram organic — net new followers this month</div>
+      <div id="growthChart"></div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h3>Channel coverage</h3>
+        <button class="toggle-table" data-target="coverageChart">Table view</button>
+      </div>
+      <div class="hint" id="coverageHint" style="margin-bottom:8px;">Brands with an active, connected account per channel</div>
+      <div id="coverageChart"></div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h3>Impressions leaders — this month</h3>
+        <button class="toggle-table" data-target="impressionsChart">Table view</button>
+      </div>
+      <div class="hint" style="margin-bottom:8px;">Google Ads + Meta Ads + LinkedIn Ads + LinkedIn organic, combined</div>
+      <div id="impressionsChart"></div>
+    </div>
+  </section>
+
+  <section class="table-card">
+    <div class="card-head">
+      <h3>All brands — <span id="brandCount"></span></h3>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="hint">Click a row for the full channel breakdown</span>
+        <button id="exportCsvBtn" class="toggle-table" type="button" title="Export the currently filtered, sorted rows as CSV">Export CSV</button>
+      </div>
+    </div>
+    <div class="scroller">
+      <table class="main" id="mainTable">
+        <thead>
+          <tr>
+            <th data-k="key">Brand</th>
+            <th data-k="category">Category</th>
+            <th data-k="manager">Manager</th>
+            <th class="num" data-k="spend" title="Combined paid spend this month — Google Ads + Meta Ads + LinkedIn Ads.">Ad spend</th>
+            <th class="num" data-k="results" title="Paid leads/conversions generated — Google Ads All Conversions + Meta leads + LinkedIn Ads conversions. Excludes organic — see Website conv.">Results</th>
+            <th class="num" data-k="cpr" title="Ad spend ÷ Results — average cost to generate one result this month.">Cost/Result</th>
+            <th class="num" data-k="ga4_conv" title="GA4 key events tracked on the website this month, from all traffic (organic + paid).">Website conv.</th>
+            <th class="num" data-k="li_impr">LinkedIn impr.</th>
+            <th class="num" data-k="li_foll">LinkedIn followers</th>
+            <th class="num" data-k="ga4_sess">Sessions</th>
+            <th>Channels</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="roadmap">
+    <h2>Coming next — plan, schedule &amp; report in one place</h2>
+    <div class="sub">This dashboard is Phase 1: a live read of what already ran. Phase 2 turns it into the turnkey control centre for the whole portfolio.</div>
+    <div class="road-grid">
+      <div class="road-card">
+        <div class="step">Plan</div>
+        <h4>Cross-brand content &amp; campaign calendar</h4>
+        <p>One planning surface for Meta, Google and LinkedIn per brand — briefs, budgets and creative in one place instead of 29 separate trackers.</p>
+        <span class="planned">Planned</span>
+      </div>
+      <div class="road-card">
+        <div class="step">Schedule</div>
+        <h4>Native publishing &amp; ad scheduling</h4>
+        <p>Push approved posts and campaigns straight to Meta, Google and LinkedIn on schedule, with the same account map this dashboard already reads.</p>
+        <span class="planned">Planned</span>
+      </div>
+      <div class="road-card">
+        <div class="step">Report</div>
+        <h4>This dashboard, live</h4>
+        <p>Swap the monthly data refresh for direct API pulls so every tile and chart above updates in real time, no manual export.</p>
+        <span class="planned">Planned</span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="note">Source: VEA Digital Metrics pipeline (native Meta/GA4/Google Ads + Windsor.ai LinkedIn) · Figures in ZAR (R) unless noted · Rebuild monthly with <code>build_dashboard.py</code></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script id="dashboard-data" type="application/json">{"period": "August 2026", "prior": "July 2026", "generated_at": "30 Sep 2026, 15:16", "brands": [{"key": "Apex Underwriters", "category": "Finance & Investment", "manager": "Kashiefah", "color": "#000000", "google": null, "meta": null, "li": {"cur": {"imp": 3678, "clk": 184, "eng": 428, "likes": 236, "foll": 131, "gain": 25}, "prior": {"imp": 2693, "clk": 70, "eng": 282, "likes": 212, "foll": 106, "gain": 39}}, "li_ads": null, "ga4": {"cur": {"sess": 358, "users": 268, "pv": 843, "eng": 217, "conv": 0, "dur": 44.53}, "prior": {"sess": 416, "users": 317, "pv": 741, "eng": 241, "conv": 0, "dur": 43.69}}, "mo": null, "mo_branches": null, "sessions_2026": null}, {"key": "Comfy Foods", "category": "Food & Agriculture", "manager": "Craig", "color": "#322D2E", "google": null, "meta": {"cur": {"imp": 7326, "reach": 5498, "clk": 135, "spend": 237.01, "leads": 0, "linkclk": 10, "freq": 1.332}, "prior": {"imp": 243443, "reach": 89016, "clk": 5485, "spend": 4340.66, "leads": 0, "linkclk": 552, "freq": 2.735}}, "li": null, "li_ads": null, "ga4": {"cur": {"sess": 1511, "users": 1226, "pv": 4475, "eng": 1071, "conv": 0, "dur": 80.19}, "prior": {"sess": 749, "users": 601, "pv": 843, "eng": 364, "conv": 0, "dur": 23.89}}, "mo": {"cur": {"fb_foll": 3966, "fb_gain": 163, "fb_eng": 1036, "ig_foll": 633, "ig_reach": 7077, "ig_views": 112, "ig_int": 96}, "prior": {"fb_foll": 3803, "fb_gain": 114, "fb_eng": 3339, "ig_foll": 633, "ig_reach": 9778, "ig_views": 122, "ig_int": 196}}, "mo_branches": [{"name": "Comfy Foods SA", "fb_foll": 27, "fb_eng": 1}, {"name": "Comfy Foods Polokwane", "fb_foll": 987, "fb_eng": 458}, {"name": "Comfy Foods Karen Park", "fb_foll": 215, "fb_eng": 0}, {"name": "Comfy Foods Edenvale", "fb_foll": 801, "fb_eng": 164}, {"name": "Comfy Foods Menlyn", "fb_foll": 359, "fb_eng": 125}, {"name": "Comfy Foods Nelspruit", "fb_foll": 1155, "fb_eng": 98}, {"name": "Comfy Foods Silverton", "fb_foll": 216, "fb_eng": 76}, {"name": "Comfy Foods Waterkloof Ridge", "fb_foll": 168, "fb_eng": 14}, {"name": "Comfy Food Cycad", "fb_foll": 38, "fb_eng": 100}], "sessions_2026": null}, {"key": "Food Stack", "category": "Food & Agriculture", "manager": "Craig", "color": "#000000", "google": null, "meta": null, "li": null, "li_ads": null, "ga4": null, "mo": {"cur": {"fb_foll": 88, "fb_gain": 6, "fb_eng": 47, "ig_foll": 3, "ig_reach": 13, "ig_views": 15, "ig_int": 1}, "prior": {"fb_foll": 82, "fb_gain": 86, "fb_eng": 3032, "ig_foll": 3, "ig_reach": 1483, "ig_views": 23, "ig_int": 30}}, "mo_branches": null, "sessions_2026": null}, {"key": "Fortune 500 Legacy Lines", "category": "Food & Agriculture", "manager": "Kashiefah", "color": "#172D43", "google": null, "meta": null, "li": {"cur": {"imp": 729, "clk": 15, "eng": 77, "likes": 62, "foll": 89, "gain": 9}, "prior": {"imp": 2077, "clk": 96, "eng": 236, "likes": 138, "foll": 80, "gain": 4}}, "li_ads": null, "ga4": {"cur": {"sess": 192, "users": 103, "pv": 843, "eng": 111, "conv": 0, "dur": 85.51}, "prior": {"sess": 105, "users": 69, "pv": 351, "eng": 61, "conv": 0, "dur": 50.16}}, "mo": {"cur": {"fb_foll": 1874, "fb_gain": 20, "fb_eng": 362, "ig_foll": 1437, "ig_reach": 1127, "ig_views": 123, "ig_int": 116}, "prior": {"fb_foll": 1854, "fb_gain": 57, "fb_eng": 1709, "ig_foll": 1437, "ig_reach": 2627, "ig_views": 169, "ig_int": 417}}, "mo_branches": null, "sessions_2026": null}, {"key": "Goats Window Cape Lob Ears", "category": "Food & Agriculture", "manager": "Kashiefah", "color": null, "google": null, "meta": null, "li": null, "li_ads": null, "ga4": null, "mo": {"cur": {"fb_foll": 1, "fb_gain": 0, "fb_eng": 0, "ig_foll": 0, "ig_reach": 0, "ig_views": 0, "ig_int": 0}, "prior": {"fb_foll": 1, "fb_gain": 1, "fb_eng": 0, "ig_foll": 0, "ig_reach": 0, "ig_views": 0, "ig_int": 0}}, "mo_branches": null, "sessions_2026": null}, {"key": "Indlela Road Construction SA", "category": "Construction (SA)", "manager": "Craig", "color": "#FF6345", "google": null, "meta": {"cur": {"imp": 69693, "reach": 35108, "clk": 2184, "spend": 1903.11, "leads": 0, "linkclk": 145, "freq": 1.985}, "prior": {"imp": 63786, "reach": 27449, "clk": 7022, "spend": 1747.98, "leads": 2, "linkclk": 885, "freq": 2.324}}, "li": {"cur": {"imp": 3191, "clk": 131, "eng": 327, "likes": 195, "foll": 1711, "gain": 66}, "prior": {"imp": 4832, "clk": 353, "eng": 614, "likes": 256, "foll": 1645, "gain": 191}}, "li_ads": {"cur": {"imp": 77673, "clk": 1873, "spend": 3999.96, "conv": 0, "likes": 83}, "prior": {"imp": 262926, "clk": 5379, "spend": 6000.0, "conv": 0, "likes": 178}}, "ga4": {"cur": {"sess": 185, "users": 136, "pv": 338, "eng": 88, "conv": 0, "dur": 28.06}, "prior": {"sess": 3286, "users": 2576, "pv": 4258, "eng": 681, "conv": 0, "dur": 5.7}}, "mo": {"cur": {"fb_foll": 314, "fb_gain": 83, "fb_eng": 3451, "ig_foll": 0, "ig_reach": 0, "ig_views": 0, "ig_int": 0}, "prior": {"fb_foll": 231, "fb_gain": 175, "fb_eng": 9731, "ig_foll": 0, "ig_reach": 0, "ig_views": 0, "ig_int": 0}}, "mo_branches": null, "sessions_2026": null}, {"key": "Kwindlela Construction", "category": "Construction (SA)", "manager": "Craig", "color": "#96C650", "google": null, "meta": {"cur": {"imp": 105483, "reach": 61160, "clk": 6214, "spend": 1646.53, "leads": 7, "linkclk": 791, "freq": 1.725}, "prior": {"imp": 83347, "reach": 50579, "clk": 6080, "spend": 1747.57, "leads": 14, "linkclk": 371, "freq": 1.648}}, "li": {"cur": {"imp": 1573, "clk": 39, "eng": 113, "likes": 71, "foll": 1283, "gain": 28}, "prior": {"imp": 4325, "clk": 85, "eng": 214, "likes": 128, "foll": 1255, "gain": 218}}, "li_ads": {"cur": {"imp": 159267, "clk": 131, "spend": 3999.06, "conv": 0, "likes": 0}, "prior": {"imp": 254514, "clk": 6076, "spend": 6990.67, "conv": 0, "likes": 180}}, "ga4": null, "mo": {"cur": {"fb_foll": 320, "fb_gain": 186, "fb_eng": 8516, "ig_foll": 0, "ig_reach": 0, "ig_views": 0, "ig_int": 0}, "prior": {"fb_foll": 134, "fb_gain": 88, "fb_eng": 8615, "ig_foll": 0, "ig_reach": 0, "ig_views": 0, "ig_int": 0}}, "mo_branches": null, "sessions_2026": null}, {"key": "London Bridge Finance", "category": "Finance & Investment", "manager": "Kashiefah", "color": "#33394B", "google": null, "meta": null, "li": {"cur": {"imp": 1223, "clk": 60, "eng": 188, "likes": 128, "foll": 71, "gain": 5}, "prior": {"imp": 1046, "clk": 21, "eng": 149, "likes": 128, "foll": 66, "gain": 8}}, "li_ads": null, "ga4": {"cur": {"sess": 225, "users": 138, "pv": 477, "eng": 107, "conv": 0, "dur": 23.18}, "prior": {"sess": 254, "users": 180, "pv": 483, "eng": 117, "conv": 0, "dur": 28.92}}, "mo": {"cur": {"fb_foll": 18, "fb_gain": 0, "fb_eng": 7, "ig_foll": 0, "ig_reach": 0, "ig_views": 0, "ig_int": 0}, "prior": {"fb_foll": 18, "fb_gain": 4, "fb_eng": 596, "ig_foll": 0, "ig_reach": 0, "ig_views": 0, "ig_int": 0}}, "mo_branches": null, "sessions_2026": null}, {"key": "Renexh", "category": "Industrial Equipment", "manager": "Xhanti", "color": "#034A78", "google": {"cur": {"imp": 8563, "clk": 811, "cost": 20471.08, "conv": 33.0, "allconv": 35.0, "calls": 7, "cval": 33.0}, "prior": {"imp": 20544, "clk": 2308, "cost": 16489.66, "conv": 49.0, "allconv": 72.0, "calls": 6, "cval": 49.0}}, "meta": null, "li": {"cur": {"imp": 2051, "clk": 65, "eng": 332, "likes": 266, "foll": 1406, "gain": 5}, "prior": {"imp": 2500, "clk": 83, "eng": 446, "likes": 363, "foll": 1401, "gain": 15}}, "li_ads": null, "ga4": {"cur": {"sess": 1185, "users": 1074, "pv": 1876, "eng": 532, "conv": 32, "dur": 24.33}, "prior": {"sess": 2423, "users": 2273, "pv": 3101, "eng": 971, "conv": 4, "dur": 19.25}}, "mo": {"cur": {"fb_foll": 135, "fb_gain": 2, "fb_eng": 103, "ig_foll": 0, "ig_reach": 0, "ig_views": 0, "ig_int": 0}, "prior": {"fb_foll": 133, "fb_gain": 2, "fb_eng": 146, "ig_foll": 0, "ig_reach": 0, "ig_views": 0, "ig_int": 0}}, "mo_branches": null, "sessions_2026": null}, {"key": "Rivers End Farm", "category": "Food & Agriculture", "manager": "Kashiefah", "color": "#0D6C4B", "google": null, "meta": {"cur": {"imp": 431027, "reach": 204074, "clk": 18356, "spend": 7923.77, "leads": 341, "linkclk": 11877, "freq": 2.112}, "prior": {"imp": 307113, "reach": 183630, "clk": 22543, "spend": 5535.11, "leads": 9754, "linkclk": 18006, "freq": 1.672}}, "li": null, "li_ads": null, "ga4": {"cur": {"sess": 11652, "users": 10057, "pv": 16381, "eng": 5040, "conv": 0, "dur": 9.93}, "prior": {"sess": 10913, "users": 9984, "pv": 14319, "eng": 3184, "conv": 0, "dur": 9.07}}, "mo": {"cur": {"fb_foll": 6526, "fb_gain": 46, "fb_eng": 16678, "ig_foll": 6731, "ig_reach": 30042, "ig_views": 1567, "ig_int": 343}, "prior": {"fb_foll": 6480, "fb_gain": 23, "fb_eng": 21740, "ig_foll": 6731, "ig_reach": 12402, "ig_views": 785, "ig_int": 211}}, "mo_branches": null, "sessions_2026": null}, {"key": "Titan Secure SA", "category": "Security & Tech", "manager": "Xhanti", "color": "#00263E", "google": {"cur": {"imp": 513232, "clk": 8380, "cost": 90742.07, "conv": 539.28, "allconv": 7855.46, "calls": 127, "cval": 26964.01}, "prior": {"imp": 407472, "clk": 8631, "cost": 101153.57, "conv": 417.82, "allconv": 7705.73, "calls": 118, "cval": 20890.95}}, "meta": {"cur": {"imp": 1055990, "reach": 297313, "clk": 33521, "spend": 50574.73, "leads": 771, "linkclk": 21868, "freq": 3.552}, "prior": {"imp": 1016972, "reach": 344503, "clk": 18274, "spend": 48175.84, "leads": 1004, "linkclk": 9420, "freq": 2.952}}, "li": {"cur": {"imp": 2713, "clk": 85, "eng": 235, "likes": 149, "foll": 3192, "gain": 19}, "prior": {"imp": 3231, "clk": 146, "eng": 186, "likes": 40, "foll": 3173, "gain": 37}}, "li_ads": null, "ga4": {"cur": {"sess": 8648, "users": 7033, "pv": 11967, "eng": 4987, "conv": 137, "dur": 37.36}, "prior": {"sess": 8991, "users": 7423, "pv": 12410, "eng": 5010, "conv": 200, "dur": 38.07}}, "mo": null, "mo_branches": null, "sessions_2026": [["Jan", 7180], ["Feb", 6754], ["Mar", 4942], ["Apr", 24636], ["May", 6462], ["Jun", 8830], ["Jul", 8991], ["Aug", 8648]]}, {"key": "Titan Secure USA", "category": "Security & Tech", "manager": "Kashiefah", "color": null, "google": null, "meta": null, "li": {"cur": {"imp": 1111, "clk": 25, "eng": 117, "likes": 92, "foll": 132, "gain": 5}, "prior": {"imp": 1132, "clk": 22, "eng": 130, "likes": 107, "foll": 127, "gain": 5}}, "li_ads": null, "ga4": {"cur": {"sess": 706, "users": 597, "pv": 943, "eng": 237, "conv": 0, "dur": 20.89}, "prior": {"sess": 734, "users": 627, "pv": 1036, "eng": 191, "conv": 1, "dur": 18.26}}, "mo": {"cur": {"fb_foll": 30, "fb_gain": 3, "fb_eng": 28, "ig_foll": 92, "ig_reach": 647, "ig_views": 45, "ig_int": 23}, "prior": {"fb_foll": 27, "fb_gain": 1, "fb_eng": 19, "ig_foll": 92, "ig_reach": 1543, "ig_views": 53, "ig_int": 23}}, "mo_branches": null, "sessions_2026": null}, {"key": "Titan Technologies", "category": "Security & Tech", "manager": "Xhanti", "color": null, "google": null, "meta": null, "li": {"cur": {"imp": 455, "clk": 11, "eng": 71, "likes": 60, "foll": 14, "gain": 5}, "prior": {"imp": 320, "clk": 7, "eng": 41, "likes": 34, "foll": 9, "gain": 3}}, "li_ads": null, "ga4": null, "mo": {"cur": {"fb_foll": 20428, "fb_gain": 142, "fb_eng": 32589, "ig_foll": 3290, "ig_reach": 32804, "ig_views": 405, "ig_int": 883}, "prior": {"fb_foll": 20286, "fb_gain": 142, "fb_eng": 16312, "ig_foll": 3290, "ig_reach": 56300, "ig_views": 504, "ig_int": 964}}, "mo_branches": null, "sessions_2026": null}, {"key": "VCom", "category": "Infrastructure (UK)", "manager": "Kashiefah", "color": "#1B1464", "google": null, "meta": null, "li": {"cur": {"imp": 1749, "clk": 53, "eng": 209, "likes": 156, "foll": 234, "gain": 15}, "prior": {"imp": 2773, "clk": 115, "eng": 252, "likes": 134, "foll": 219, "gain": 23}}, "li_ads": null, "ga4": {"cur": {"sess": 187, "users": 159, "pv": 275, "eng": 70, "conv": 0, "dur": 18.58}, "prior": {"sess": 96, "users": 63, "pv": 175, "eng": 46, "conv": 0, "dur": 18.44}}, "mo": null, "mo_branches": null, "sessions_2026": null}, {"key": "VEA Capital Partners", "category": "Finance & Investment", "manager": "Kashiefah", "color": "#020304", "google": null, "meta": null, "li": {"cur": {"imp": 4696, "clk": 759, "eng": 1110, "likes": 347, "foll": 1431, "gain": 41}, "prior": {"imp": 6779, "clk": 301, "eng": 736, "likes": 435, "foll": 1390, "gain": 52}}, "li_ads": null, "ga4": {"cur": {"sess": 501, "users": 380, "pv": 819, "eng": 235, "conv": 0, "dur": 31.97}, "prior": {"sess": 549, "users": 420, "pv": 1062, "eng": 310, "conv": 0, "dur": 45.83}}, "mo": {"cur": {"fb_foll": 1, "fb_gain": 1, "fb_eng": 0, "ig_foll": 29, "ig_reach": 687, "ig_views": 24, "ig_int": 107}, "prior": {"fb_foll": 0, "fb_gain": 0, "fb_eng": 0, "ig_foll": 29, "ig_reach": 130, "ig_views": 10, "ig_int": 11}}, "mo_branches": null, "sessions_2026": null}, {"key": "VEA Connect", "category": "Infrastructure (UK)", "manager": "Xhanti", "color": "#035081", "google": null, "meta": null, "li": {"cur": {"imp": 2307, "clk": 72, "eng": 191, "likes": 117, "foll": 650, "gain": 21}, "prior": {"imp": 2095, "clk": 61, "eng": 228, "likes": 163, "foll": 629, "gain": 21}}, "li_ads": null, "ga4": {"cur": {"sess": 448, "users": 357, "pv": 832, "eng": 264, "conv": 0, "dur": 30.48}, "prior": {"sess": 319, "users": 255, "pv": 580, "eng": 173, "conv": 0, "dur": 23.86}}, "mo": {"cur": {"fb_foll": 116, "fb_gain": 0, "fb_eng": 21, "ig_foll": 9, "ig_reach": 317, "ig_views": 4, "ig_int": 0}, "prior": {"fb_foll": 116, "fb_gain": 4, "fb_eng": 26, "ig_foll": 9, "ig_reach": 576, "ig_views": 3, "ig_int": 2}}, "mo_branches": null, "sessions_2026": null}, {"key": "VEA Copper Empire", "category": "Finance & Investment", "manager": "Kashiefah", "color": "#AE6F2F", "google": null, "meta": null, "li": {"cur": {"imp": 753, "clk": 23, "eng": 122, "likes": 99, "foll": 31, "gain": 14}, "prior": {"imp": 846, "clk": 30, "eng": 69, "likes": 39, "foll": 17, "gain": 7}}, "li_ads": null, "ga4": {"cur": {"sess": 65, "users": 48, "pv": 71, "eng": 39, "conv": 0, "dur": 16.4}, "prior": {"sess": 43, "users": 36, "pv": 49, "eng": 20, "conv": 0, "dur": 16.81}}, "mo": null, "mo_branches": null, "sessions_2026": null}, {"key": "VEA Destinations", "category": "Travel & Leisure", "manager": "Kashiefah", "color": null, "google": null, "meta": null, "li": {"cur": {"imp": 0, "clk": 0, "eng": 0, "likes": 0, "foll": 15, "gain": 5}, "prior": {"imp": 0, "clk": 0, "eng": 0, "likes": 0, "foll": 10, "gain": 2}}, "li_ads": null, "ga4": null, "mo": null, "mo_branches": null, "sessions_2026": null}, {"key": "VEA Energy", "category": "Infrastructure (UK)", "manager": "Xhanti", "color": "#3F83C0", "google": null, "meta": null, "li": {"cur": {"imp": 786, "clk": 46, "eng": 64, "likes": 18, "foll": 19, "gain": 13}, "prior": {"imp": 118, "clk": 8, "eng": 14, "likes": 6, "foll": 6, "gain": 6}}, "li_ads": null, "ga4": null, "mo": null, "mo_branches": null, "sessions_2026": null}, {"key": "VEA Facilities Management", "category": "Infrastructure (UK)", "manager": "Xhanti", "color": "#056B37", "google": null, "meta": null, "li": {"cur": {"imp": 307, "clk": 12, "eng": 20, "likes": 7, "foll": 159, "gain": 6}, "prior": {"imp": 1080, "clk": 32, "eng": 77, "likes": 45, "foll": 153, "gain": 8}}, "li_ads": null, "ga4": {"cur": {"sess": 0, "users": 0, "pv": 0, "eng": 0, "conv": 0, "dur": 0.0}, "prior": {"sess": 0, "users": 0, "pv": 0, "eng": 0, "conv": 0, "dur": 0.0}}, "mo": null, "mo_branches": null, "sessions_2026": null}, {"key": "VEA Foods", "category": "Food & Agriculture", "manager": "Craig", "color": "#332D2E", "google": null, "meta": null, "li": {"cur": {"imp": 1292, "clk": 25, "eng": 235, "likes": 210, "foll": 403, "gain": 22}, "prior": {"imp": 1333, "clk": 15, "eng": 197, "likes": 182, "foll": 381, "gain": 15}}, "li_ads": null, "ga4": {"cur": {"sess": 379, "users": 295, "pv": 900, "eng": 251, "conv": 87, "dur": 59.03}, "prior": {"sess": 779, "users": 615, "pv": 1962, "eng": 532, "conv": 140, "dur": 59.16}}, "mo": {"cur": {"fb_foll": 271, "fb_gain": 5, "fb_eng": 100, "ig_foll": 99, "ig_reach": 486, "ig_views": 18, "ig_int": 9}, "prior": {"fb_foll": 266, "fb_gain": 3, "fb_eng": 91, "ig_foll": 99, "ig_reach": 349, "ig_views": 11, "ig_int": 13}}, "mo_branches": null, "sessions_2026": null}, {"key": "VEA Group", "category": "Group HQ", "manager": "Xhanti", "color": null, "google": null, "meta": null, "li": {"cur": {"imp": 21445, "clk": 2684, "eng": 3887, "likes": 1203, "foll": 18584, "gain": 688}, "prior": {"imp": 19547, "clk": 622, "eng": 1754, "likes": 1125, "foll": 17896, "gain": 127}}, "li_ads": null, "ga4": null, "mo": {"cur": {"fb_foll": 1777, "fb_gain": 23, "fb_eng": 975, "ig_foll": 300, "ig_reach": 1240, "ig_views": 58, "ig_int": 184}, "prior": {"fb_foll": 1754, "fb_gain": 40, "fb_eng": 483, "ig_foll": 300, "ig_reach": 1311, "ig_views": 110, "ig_int": 225}}, "mo_branches": null, "sessions_2026": null}, {"key": "VEA Group UK", "category": "Infrastructure (UK)", "manager": "Xhanti", "color": "#111111", "google": null, "meta": null, "li": {"cur": {"imp": 531, "clk": 18, "eng": 28, "likes": 9, "foll": 132, "gain": 8}, "prior": {"imp": 1197, "clk": 65, "eng": 131, "likes": 64, "foll": 124, "gain": 16}}, "li_ads": null, "ga4": {"cur": {"sess": 213, "users": 170, "pv": 250, "eng": 91, "conv": 0, "dur": 15.26}, "prior": {"sess": 0, "users": 0, "pv": 0, "eng": 0, "conv": 0, "dur": 0.0}}, "mo": null, "mo_branches": null, "sessions_2026": null}, {"key": "VEA Highways", "category": "Infrastructure (UK)", "manager": "Xhanti", "color": "#800020", "google": null, "meta": null, "li": {"cur": {"imp": 440, "clk": 10, "eng": 26, "likes": 16, "foll": 32, "gain": 4}, "prior": {"imp": 243, "clk": 3, "eng": 48, "likes": 45, "foll": 28, "gain": 3}}, "li_ads": null, "ga4": {"cur": {"sess": 19, "users": 17, "pv": 20, "eng": 5, "conv": 0, "dur": 5.0}, "prior": {"sess": 0, "users": 0, "pv": 0, "eng": 0, "conv": 0, "dur": 0.0}}, "mo": null, "mo_branches": null, "sessions_2026": null}, {"key": "VEA Legacy Aviation", "category": "Aviation", "manager": "Xhanti", "color": "#131211", "google": {"cur": {"imp": 15300, "clk": 702, "cost": 6478.34, "conv": 8.0, "allconv": 8.0, "calls": 0, "cval": 129.95}, "prior": {"imp": 23760, "clk": 1626, "cost": 20142.3, "conv": 26.0, "allconv": 26.0, "calls": 0, "cval": 428.87}}, "meta": null, "li": {"cur": {"imp": 1537, "clk": 89, "eng": 239, "likes": 148, "foll": 396, "gain": 25}, "prior": {"imp": 1343, "clk": 34, "eng": 150, "likes": 116, "foll": 371, "gain": 39}}, "li_ads": {"cur": {"imp": 169434, "clk": 2062, "spend": 10362.63, "conv": 0, "likes": 201}, "prior": {"imp": 145502, "clk": 2070, "spend": 10208.61, "conv": 0, "likes": 265}}, "ga4": {"cur": {"sess": 818, "users": 733, "pv": 2000, "eng": 479, "conv": 0, "dur": 39.89}, "prior": {"sess": 1766, "users": 1599, "pv": 4675, "eng": 1055, "conv": 0, "dur": 40.35}}, "mo": {"cur": {"fb_foll": 381, "fb_gain": 3, "fb_eng": 41, "ig_foll": 727, "ig_reach": 599, "ig_views": 24, "ig_int": 43}, "prior": {"fb_foll": 378, "fb_gain": 1, "fb_eng": 31, "ig_foll": 727, "ig_reach": 540, "ig_views": 35, "ig_int": 48}}, "mo_branches": null, "sessions_2026": null}, {"key": "VEA Road Maintenance & Civils", "category": "Infrastructure (UK)", "manager": "Craig", "color": "#332D2E", "google": null, "meta": {"cur": {"imp": 556713, "reach": 217994, "clk": 18868, "spend": 3129.14, "leads": 0, "linkclk": 2393, "freq": 2.554}, "prior": {"imp": 449006, "reach": 195054, "clk": 21546, "spend": 2198.8, "leads": 1, "linkclk": 10006, "freq": 2.302}}, "li": {"cur": {"imp": 10748, "clk": 2956, "eng": 3533, "likes": 572, "foll": 4303, "gain": 513}, "prior": {"imp": 7517, "clk": 222, "eng": 675, "likes": 448, "foll": 3790, "gain": 374}}, "li_ads": {"cur": {"imp": 537798, "clk": 3685, "spend": 9955.61, "conv": 64, "likes": 99}, "prior": {"imp": 55911, "clk": 3206, "spend": 7998.38, "conv": 116, "likes": 130}}, "ga4": {"cur": {"sess": 2478, "users": 2060, "pv": 3867, "eng": 915, "conv": 0, "dur": 23.44}, "prior": {"sess": 5885, "users": 3952, "pv": 11979, "eng": 2545, "conv": 0, "dur": 75.88}}, "mo": {"cur": {"fb_foll": 1090, "fb_gain": 38, "fb_eng": 20278, "ig_foll": 0, "ig_reach": 0, "ig_views": 0, "ig_int": 0}, "prior": {"fb_foll": 1052, "fb_gain": 49, "fb_eng": 22730, "ig_foll": 0, "ig_reach": 0, "ig_views": 0, "ig_int": 0}}, "mo_branches": null, "sessions_2026": null}, {"key": "VEA Stud Breeders", "category": "Food & Agriculture", "manager": "Kashiefah", "color": "#000000", "google": null, "meta": {"cur": {"imp": 222990, "reach": 123008, "clk": 14092, "spend": 5998.73, "leads": 340, "linkclk": 4410, "freq": 1.813}, "prior": {"imp": 729452, "reach": 354666, "clk": 27980, "spend": 15496.39, "leads": 4, "linkclk": 6856, "freq": 2.057}}, "li": {"cur": {"imp": 429, "clk": 5, "eng": 29, "likes": 24, "foll": 39, "gain": 11}, "prior": {"imp": 116, "clk": 3, "eng": 11, "likes": 8, "foll": 28, "gain": 1}}, "li_ads": {"cur": {"imp": 616864, "clk": 833, "spend": 4939.77, "conv": 0, "likes": 11}, "prior": {"imp": 0, "clk": 0, "spend": 0.0, "conv": 0, "likes": 0}}, "ga4": {"cur": {"sess": 941, "users": 826, "pv": 1307, "eng": 254, "conv": 0, "dur": 24.14}, "prior": {"sess": 147, "users": 121, "pv": 245, "eng": 65, "conv": 0, "dur": 25.48}}, "mo": {"cur": {"fb_foll": 4522, "fb_gain": 121, "fb_eng": 12901, "ig_foll": 686, "ig_reach": 3751, "ig_views": 117, "ig_int": 110}, "prior": {"fb_foll": 4401, "fb_gain": 210, "fb_eng": 28195, "ig_foll": 686, "ig_reach": 18895, "ig_views": 272, "ig_int": 287}}, "mo_branches": null, "sessions_2026": null}, {"key": "VEA Telecoms", "category": "Infrastructure (UK)", "manager": "Xhanti", "color": "#050708", "google": null, "meta": null, "li": {"cur": {"imp": 1876, "clk": 65, "eng": 114, "likes": 47, "foll": 5003, "gain": 70}, "prior": {"imp": 3725, "clk": 89, "eng": 156, "likes": 63, "foll": 4933, "gain": 82}}, "li_ads": null, "ga4": {"cur": {"sess": 370, "users": 280, "pv": 605, "eng": 196, "conv": 0, "dur": 20.02}, "prior": {"sess": 395, "users": 313, "pv": 684, "eng": 218, "conv": 0, "dur": 21.8}}, "mo": null, "mo_branches": null, "sessions_2026": null}, {"key": "VEA Water", "category": "Infrastructure (UK)", "manager": "Xhanti", "color": null, "google": null, "meta": null, "li": {"cur": {"imp": 308, "clk": 21, "eng": 26, "likes": 5, "foll": 73, "gain": 1}, "prior": {"imp": 290, "clk": 10, "eng": 15, "likes": 5, "foll": 72, "gain": 5}}, "li_ads": null, "ga4": null, "mo": null, "mo_branches": null, "sessions_2026": null}]}</script>
+<script>
+(function(){
+  const DATA = JSON.parse(document.getElementById('dashboard-data').textContent);
+  const tooltip = document.getElementById('tooltip');
+
+  const fmtNum = n => n==null ? '—' : Math.round(n).toLocaleString('en-ZA');
+  const fmtMoney = n => n==null ? '—' : 'R' + Math.round(n).toLocaleString('en-ZA');
+  const fmtPct = (cur, prior) => {
+    if(prior==null || prior===0 || cur==null) return null;
+    return (cur-prior)/prior*100;
+  };
+  // polarity: 'up-good' (more is better, e.g. Results) · 'down-good' (less is better, e.g. Cost per Result) · 'neutral' (no colour, e.g. Spend)
+  const deltaHTML = (cur, prior, polarity='up-good') => {
+    const p = fmtPct(cur, prior);
+    if(p==null) return '<span class="delta">—</span>';
+    const up = p>=0;
+    let cls = 'neutral';
+    if(polarity==='up-good') cls = up ? 'up' : 'down';
+    else if(polarity==='down-good') cls = up ? 'down' : 'up';
+    const arrow = up ? '▲' : '▼';
+    return `<span class="delta ${cls}">${arrow} ${Math.abs(p).toFixed(1)}% vs ${DATA.prior.split(' ')[0]}</span>`;
+  };
+  const cellDelta = (cur, prior, polarity='neutral') => {
+    const p = fmtPct(cur, prior);
+    if(p==null) return '';
+    const up = p>=0;
+    let cls = 'neutral';
+    if(polarity==='up-good') cls = up ? 'up' : 'down';
+    else if(polarity==='down-good') cls = up ? 'down' : 'up';
+    return `<div class="cell-delta ${cls}">${up?'▲':'▼'} ${Math.abs(p).toFixed(0)}%</div>`;
+  };
+
+  document.getElementById('periodLabel').textContent = DATA.period + ' (vs ' + DATA.prior + ')';
+  document.getElementById('genAt').textContent = DATA.generated_at;
+
+  // ---------------- shared per-brand aggregation helpers (channel-aware, filter-aware) ----------------
+  function numOrZero(x){ return (typeof x === 'number' && !isNaN(x)) ? x : 0; }
+  function followerGrowth(b){
+    // LinkedIn net new + Facebook net new + Instagram net new (computed — no gain field on file for IG)
+    let g = 0;
+    if(b.li && b.li.cur) g += numOrZero(b.li.cur.gain);
+    if(b.mo && b.mo.cur) g += numOrZero(b.mo.cur.fb_gain);
+    if(b.mo && b.mo.cur && b.mo.prior) g += (numOrZero(b.mo.cur.ig_foll) - numOrZero(b.mo.prior.ig_foll));
+    return g;
+  }
+  function totalImpressions(b, slot){
+    let t = 0;
+    if(b.google && b.google[slot]) t += numOrZero(b.google[slot].imp);
+    if(b.meta && b.meta[slot]) t += numOrZero(b.meta[slot].imp);
+    if(b.li && b.li[slot]) t += numOrZero(b.li[slot].imp);
+    if(b.li_ads && b.li_ads[slot]) t += numOrZero(b.li_ads[slot].imp);
+    return t;
+  }
+  function computeTotals(rows){
+    const t = { spend_cur:0, spend_prior:0, results_cur:0, results_prior:0,
+      li_foll_cur:0, li_gain_cur:0, ga4_sess_cur:0, ga4_sess_prior:0,
+      n_google:0, n_meta_ads:0, n_li_ads:0, n_li:0, n_ga4:0, n_mo:0 };
+    rows.forEach(b=>{
+      const m = rowMetrics(b);
+      t.spend_cur += m.spend; t.spend_prior += m.spend_prior;
+      t.results_cur += m.results; t.results_prior += m.results_prior;
+      if(b.google) t.n_google++;
+      if(b.meta) t.n_meta_ads++;
+      if(b.li_ads) t.n_li_ads++;
+      if(b.li){ t.n_li++; t.li_foll_cur += numOrZero(b.li.cur && b.li.cur.foll); t.li_gain_cur += numOrZero(b.li.cur && b.li.cur.gain); }
+      if(b.ga4){ t.n_ga4++; t.ga4_sess_cur += numOrZero(b.ga4.cur && b.ga4.cur.sess); t.ga4_sess_prior += numOrZero(b.ga4.prior && b.ga4.prior.sess); }
+      if(b.mo) t.n_mo++;
+    });
+    return t;
+  }
+
+  // ---------------- stat tiles (recomputed for whatever is currently filtered) ----------------
+  // Ordered to answer, left to right: what we spent → what we generated → what it cost → brand/channel context.
+  function renderTiles(rows){
+    const T = computeTotals(rows);
+    const cprCur = T.results_cur>0 ? T.spend_cur/T.results_cur : null;
+    const cprPrior = T.results_prior>0 ? T.spend_prior/T.results_prior : null;
+    const tiles = [
+      {label:'Ad spend (all channels)', value: fmtMoney(T.spend_cur), cur:T.spend_cur, prior:T.spend_prior, polarity:'neutral'},
+      {label:'Results (leads/conversions)', value: fmtNum(T.results_cur), cur:T.results_cur, prior:T.results_prior, polarity:'up-good'},
+      {label:'Cost per result', value: cprCur==null?'No results':fmtMoney(cprCur), cur:cprCur, prior:cprPrior, polarity:'down-good'},
+      {label:'Brands in view', value: rows.length, delta:''},
+      {label:'LinkedIn followers', value: fmtNum(T.li_foll_cur), delta:`+${fmtNum(T.li_gain_cur)} this month`},
+      {label:'GA4 sessions (website)', value: fmtNum(T.ga4_sess_cur), cur:T.ga4_sess_cur, prior:T.ga4_sess_prior, polarity:'up-good'},
+    ];
+    document.getElementById('tiles').innerHTML = tiles.map(t=>{
+      const deltaEl = t.delta!==undefined ? `<div class="delta">${t.delta}</div>` : `<div>${deltaHTML(t.cur, t.prior, t.polarity)}</div>`;
+      return `<div class="tile"><div class="label">${t.label}</div><div class="value">${t.value}</div>${deltaEl}</div>`;
+    }).join('');
+  }
+
+  // ---------------- category chips (definitions; restored + rendered further down) ----------------
+  const cats = Array.from(new Set(DATA.brands.map(b=>b.category))).sort();
+  let activeCats = new Set(cats);
+  let searchTerm = '';
+  const chipsEl = document.getElementById('categoryChips');
+  function renderChips(){
+    chipsEl.innerHTML = ['All', ...cats].map(c=>{
+      const on = c==='All' ? activeCats.size===cats.length : activeCats.has(c);
+      return `<button class="chip ${on?'active':''}" data-c="${c}">${c}</button>`;
+    }).join('');
+  }
+  chipsEl.addEventListener('click', e=>{
+    const btn = e.target.closest('.chip'); if(!btn) return;
+    const c = btn.dataset.c;
+    if(c==='All'){ activeCats = new Set(cats); }
+    else{
+      if(activeCats.has(c) && activeCats.size===1){ activeCats = new Set(cats); }
+      else if(activeCats.size===cats.length){ activeCats = new Set([c]); }
+      else if(activeCats.has(c)){ activeCats.delete(c); }
+      else { activeCats.add(c); }
+    }
+    renderChips(); refreshAll();
+  });
+  document.getElementById('searchBox').addEventListener('input', e=>{ searchTerm = e.target.value.toLowerCase(); refreshAll(); });
+
+  // ---------------- manager chips (account/campaign manager owner) ----------------
+  const managers = Array.from(new Set(DATA.brands.map(b=>b.manager))).sort();
+  let activeManagers = new Set(managers);
+  const managerChipsEl = document.getElementById('managerChips');
+  function renderManagerChips(){
+    managerChipsEl.innerHTML = ['All', ...managers].map(m=>{
+      const on = m==='All' ? activeManagers.size===managers.length : activeManagers.has(m);
+      return `<button class="chip ${on?'active':''}" data-m="${m}">${m}</button>`;
+    }).join('');
+  }
+  managerChipsEl.addEventListener('click', e=>{
+    const btn = e.target.closest('.chip'); if(!btn) return;
+    const m = btn.dataset.m;
+    if(m==='All'){ activeManagers = new Set(managers); }
+    else{
+      if(activeManagers.has(m) && activeManagers.size===1){ activeManagers = new Set(managers); }
+      else if(activeManagers.size===managers.length){ activeManagers = new Set([m]); }
+      else if(activeManagers.has(m)){ activeManagers.delete(m); }
+      else { activeManagers.add(m); }
+    }
+    renderManagerChips(); refreshAll();
+  });
+
+  // ---------------- brand filter (combobox, multi-select) — definitions ----------------
+  const allBrandKeys = DATA.brands.map(b=>b.key).sort((a,b)=>a.localeCompare(b));
+  const brandColor = Object.fromEntries(DATA.brands.map(b=>[b.key, b.color]));
+  let activeBrands = new Set(allBrandKeys);
+  const brandWrap = document.getElementById('brandFilterWrap');
+  const brandBtn = document.getElementById('brandFilterBtn');
+  const brandLabel = document.getElementById('brandFilterLabel');
+  const brandPanel = document.getElementById('brandFilterPanel');
+  const brandList = document.getElementById('brandFilterList');
+  const brandSearch = document.getElementById('brandFilterSearch');
+
+  function renderBrandLabel(){
+    if(activeBrands.size===allBrandKeys.length) brandLabel.textContent = 'All brands';
+    else if(activeBrands.size===0) brandLabel.textContent = 'No brands';
+    else if(activeBrands.size===1) brandLabel.textContent = [...activeBrands][0];
+    else brandLabel.textContent = `${activeBrands.size} brands`;
+  }
+  function renderBrandList(){
+    brandList.innerHTML = allBrandKeys.map(key=>{
+      const swatch = brandColor[key] ? `<span class="swatch" style="background:${brandColor[key]}"></span>` : `<span class="swatch" style="background:var(--surface-2)"></span>`;
+      const checked = activeBrands.has(key) ? 'checked' : '';
+      return `<label class="brand-opt" data-name="${key.toLowerCase()}"><input type="checkbox" value="${key}" ${checked}/>${swatch}${key}</label>`;
+    }).join('');
+  }
+
+  brandBtn.addEventListener('click', ()=>{
+    const willOpen = brandPanel.hasAttribute('hidden');
+    if(willOpen){ brandPanel.removeAttribute('hidden'); brandWrap.classList.add('open'); brandBtn.setAttribute('aria-expanded','true'); brandSearch.value=''; brandList.querySelectorAll('.brand-opt').forEach(o=>o.hidden=false); brandSearch.focus(); }
+    else{ brandPanel.setAttribute('hidden',''); brandWrap.classList.remove('open'); brandBtn.setAttribute('aria-expanded','false'); }
+  });
+  document.addEventListener('click', e=>{
+    if(!brandWrap.contains(e.target)){ brandPanel.setAttribute('hidden',''); brandWrap.classList.remove('open'); brandBtn.setAttribute('aria-expanded','false'); }
+  });
+  document.addEventListener('keydown', e=>{
+    if(e.key==='Escape' && !brandPanel.hasAttribute('hidden')){ brandPanel.setAttribute('hidden',''); brandWrap.classList.remove('open'); brandBtn.setAttribute('aria-expanded','false'); brandBtn.focus(); }
+  });
+  brandSearch.addEventListener('input', ()=>{
+    const q = brandSearch.value.toLowerCase();
+    brandList.querySelectorAll('.brand-opt').forEach(o=>{ o.hidden = !o.dataset.name.includes(q); });
+  });
+  brandList.addEventListener('change', e=>{
+    const cb = e.target.closest('input[type="checkbox"]'); if(!cb) return;
+    if(cb.checked) activeBrands.add(cb.value); else activeBrands.delete(cb.value);
+    renderBrandLabel(); refreshAll();
+  });
+  document.querySelectorAll('.brand-filter-actions button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      activeBrands = btn.dataset.action==='all' ? new Set(allBrandKeys) : new Set();
+      renderBrandList(); renderBrandLabel(); refreshAll();
+    });
+  });
+
+  // ---------------- shareable filter state (URL query string) ----------------
+  // Lets a bookmarked/sent link reopen the dashboard pre-scoped to a category, brand
+  // selection and/or search term — e.g. "?brand=Titan%20Secure%20SA" for one brand's view.
+  function syncURL(){
+    try{
+      const params = new URLSearchParams();
+      if(activeCats.size !== cats.length) params.set('cat', [...activeCats].join(','));
+      if(activeManagers.size !== managers.length) params.set('mgr', [...activeManagers].join(','));
+      if(activeBrands.size !== allBrandKeys.length) params.set('brand', [...activeBrands].join(','));
+      if(searchTerm) params.set('q', searchTerm);
+      const qs = params.toString();
+      history.replaceState(null, '', location.pathname + (qs ? '?'+qs : '') + location.hash);
+    }catch(e){ /* URL API unavailable in this context — filters still work, just not shareable */ }
+  }
+  function restoreFromURL(){
+    try{
+      const params = new URLSearchParams(location.search);
+      if(params.has('cat')){
+        const list = params.get('cat').split(',').filter(c=>cats.includes(c));
+        if(list.length) activeCats = new Set(list);
+      }
+      if(params.has('mgr')){
+        const list = params.get('mgr').split(',').filter(m=>managers.includes(m));
+        if(list.length) activeManagers = new Set(list);
+      }
+      if(params.has('brand')){
+        const list = params.get('brand').split(',').filter(k=>allBrandKeys.includes(k));
+        if(list.length) activeBrands = new Set(list);
+      }
+      if(params.has('q')){
+        searchTerm = params.get('q').toLowerCase();
+        document.getElementById('searchBox').value = params.get('q');
+      }
+    }catch(e){ /* malformed/blocked URL params — fall back to defaults, not fatal */ }
+  }
+  restoreFromURL();
+  renderChips();
+  renderManagerChips();
+  renderBrandLabel(); renderBrandList();
+
+  // ---------------- helper: tooltip ----------------
+  function showTip(evt, html){
+    tooltip.innerHTML = html; tooltip.classList.add('show');
+    moveTip(evt);
+  }
+  function moveTip(evt){
+    tooltip.style.left = (evt.clientX + 14) + 'px';
+    tooltip.style.top = (evt.clientY + 14) + 'px';
+  }
+  function hideTip(){ tooltip.classList.remove('show'); }
+
+  // ---------------- bar chart renderer ----------------
+  function resetToggleBtn(containerId){
+    const btn = document.querySelector(`.toggle-table[data-target="${containerId}"]`);
+    if(btn) btn.textContent = 'Table view';
+  }
+  function renderBars(containerId, rows, opts){
+    opts = opts||{};
+    const max = Math.max(...rows.map(r=>r.v), 1);
+    const el = document.getElementById(containerId);
+    el.innerHTML = rows.map(r=>{
+      const pct = Math.max(r.v/max*100, 1.5);
+      return `<div class="bar-row" data-label="${r.label}" data-val="${r.v}">
+        <div class="bl" title="${r.label}">${r.label}</div>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+        <div class="bar-val">${opts.fmt ? opts.fmt(r.v) : fmtNum(r.v)}</div>
+      </div>`;
+    }).join('');
+    el.querySelectorAll('.bar-row').forEach(row=>{
+      row.addEventListener('mousemove', e=>{
+        showTip(e, `<b>${row.dataset.label}</b><br>${opts.fmt ? opts.fmt(+row.dataset.val) : fmtNum(+row.dataset.val)}`);
+      });
+      row.addEventListener('mouseleave', hideTip);
+    });
+    // table twin
+    el.dataset.tableHtml = '<table class="chart-table">' + rows.map(r=>
+      `<tr><td>${r.label}</td><td style="text-align:right">${opts.fmt ? opts.fmt(r.v) : fmtNum(r.v)}</td></tr>`).join('') + '</table>';
+    // a filter-driven re-render always leaves the card showing the chart, never a stale toggled table
+    resetToggleBtn(containerId);
+  }
+
+  // ---------------- leader / coverage charts (recomputed for whatever is currently filtered) ----------------
+  function renderSpendChart(rows){
+    const items = rows.map(b=>({label:b.key, v: rowMetrics(b).spend}))
+      .filter(r=>r.v>0).sort((a,b)=>b.v-a.v).slice(0,8);
+    if(!items.length){ resetToggleBtn('spendChart'); document.getElementById('spendChart').innerHTML = '<div class="hint">No spend in the current filter.</div>'; return; }
+    renderBars('spendChart', items, {fmt: fmtMoney});
+  }
+  function renderGrowthChart(rows){
+    const items = rows.filter(b=>b.li || b.mo).map(b=>({label:b.key, v: followerGrowth(b)}))
+      .sort((a,b)=>b.v-a.v).slice(0,8);
+    if(!items.length){ resetToggleBtn('growthChart'); document.getElementById('growthChart').innerHTML = '<div class="hint">No organic channels in the current filter.</div>'; return; }
+    renderBars('growthChart', items, {fmt: fmtNum});
+  }
+  function renderCoverageChart(rows){
+    const T = computeTotals(rows);
+    const items = [
+      {label:'LinkedIn organic', v:T.n_li},
+      {label:'GA4', v:T.n_ga4},
+      {label:'Meta organic', v:T.n_mo},
+      {label:'Google Ads', v:T.n_google},
+      {label:'Meta Ads', v:T.n_meta_ads},
+      {label:'LinkedIn Ads', v:T.n_li_ads},
+    ].sort((a,b)=>b.v-a.v);
+    renderBars('coverageChart', items, {fmt: v=>v+' brands'});
+    const hintEl = document.getElementById('coverageHint');
+    if(hintEl) hintEl.textContent = `Brands with an active, connected account per channel (of ${rows.length} in view)`;
+  }
+  function renderImpressionsChart(rows){
+    const items = rows.filter(b=>b.google || b.meta || b.li || b.li_ads).map(b=>({label:b.key, v: totalImpressions(b,'cur')}))
+      .sort((a,b)=>b.v-a.v).slice(0,8);
+    if(!items.length){ resetToggleBtn('impressionsChart'); document.getElementById('impressionsChart').innerHTML = '<div class="hint">No impressions data in the current filter.</div>'; return; }
+    renderBars('impressionsChart', items, {fmt: fmtNum});
+  }
+
+  function refreshAll(){
+    const rows = filteredRows();
+    renderTiles(rows);
+    renderSpendChart(rows);
+    renderGrowthChart(rows);
+    renderCoverageChart(rows);
+    renderImpressionsChart(rows);
+    renderTable();
+    syncURL();
+  }
+
+  document.body.addEventListener('mousemove', e=>{ if(tooltip.classList.contains('show')) moveTip(e); });
+
+  // table-view toggles for chart cards
+  document.querySelectorAll('.toggle-table[data-target]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const el = document.getElementById(btn.dataset.target);
+      const asTable = btn.textContent==='Table view';
+      if(asTable){ el.dataset.chartHtml = el.innerHTML; el.innerHTML = el.dataset.tableHtml; btn.textContent='Chart view'; }
+      else{ el.innerHTML = el.dataset.chartHtml; btn.textContent='Table view'; }
+    });
+  });
+
+  // ---------------- main table ----------------
+  function channelBadges(b){
+    const chans = [
+      ['Google', b.google], ['Meta Ads', b.meta], ['LI Ads', b.li_ads],
+      ['LI Organic', b.li], ['GA4', b.ga4], ['Meta Organic', b.mo],
+    ];
+    return '<div class="badges">' + chans.map(([label,d])=>
+      `<span class="badge ${d?'on':''}">${label}</span>`).join('') + '</div>';
+  }
+
+  function detailBlock(title, rows){
+    if(!rows) return '';
+    return `<div class="detail-block"><h4>${title}</h4><dl>${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></div>`;
+  }
+
+  function renderDetail(b){
+    const blocks = [];
+    if(b.google){
+      const c=b.google.cur||{};
+      blocks.push(detailBlock('Google Ads', [
+        ['Impressions', fmtNum(c.imp)], ['Clicks', fmtNum(c.clk)], ['Cost', fmtMoney(c.cost)],
+        ['Conversions', fmtNum(c.conv)], ['All conversions', fmtNum(c.allconv)], ['Calls', fmtNum(c.calls)],
+      ]));
+    }
+    if(b.meta){
+      const c=b.meta.cur||{};
+      blocks.push(detailBlock('Meta Ads', [
+        ['Impressions', fmtNum(c.imp)], ['Reach', fmtNum(c.reach)], ['Clicks', fmtNum(c.clk)],
+        ['Spend', fmtMoney(c.spend)], ['Leads', fmtNum(c.leads)], ['Link clicks', fmtNum(c.linkclk)], ['Frequency', c.freq==null?'—':c.freq.toFixed(2)],
+      ]));
+    }
+    if(b.li_ads){
+      const c=b.li_ads.cur||{};
+      blocks.push(detailBlock('LinkedIn Ads', [
+        ['Impressions', fmtNum(c.imp)], ['Clicks', fmtNum(c.clk)], ['Spend', fmtMoney(c.spend)],
+        ['Conversions', fmtNum(c.conv)], ['Likes', fmtNum(c.likes)],
+      ]));
+    }
+    if(b.li){
+      const c=b.li.cur||{};
+      blocks.push(detailBlock('LinkedIn Organic', [
+        ['Impressions', fmtNum(c.imp)], ['Clicks', fmtNum(c.clk)], ['Engagements', fmtNum(c.eng)],
+        ['Likes', fmtNum(c.likes)], ['Followers', fmtNum(c.foll)], ['Net new', '+'+fmtNum(c.gain)],
+      ]));
+    }
+    if(b.ga4){
+      const c=b.ga4.cur||{};
+      blocks.push(detailBlock('GA4 (Website)', [
+        ['Sessions', fmtNum(c.sess)], ['Active users', fmtNum(c.users)], ['Page views', fmtNum(c.pv)],
+        ['Engaged sessions', fmtNum(c.eng)], ['Website conversions', fmtNum(c.conv)], ['Avg engagement', c.dur==null?'—':c.dur.toFixed(0)+'s'],
+      ]));
+    }
+    if(b.mo){
+      const c=b.mo.cur||{};
+      blocks.push(detailBlock('Meta Organic', [
+        ['FB followers', fmtNum(c.fb_foll)], ['FB net new', '+'+fmtNum(c.fb_gain)], ['FB engagements', fmtNum(c.fb_eng)],
+        ['IG followers', fmtNum(c.ig_foll)], ['IG reach', fmtNum(c.ig_reach)], ['IG interactions', fmtNum(c.ig_int)],
+      ]));
+    }
+    let branchHtml = '';
+    if(b.mo_branches && b.mo_branches.length){
+      branchHtml = `<div class="detail-block" style="grid-column:1/-1"><h4>Branch pages</h4><ul class="branch-list">${
+        b.mo_branches.map(br=>`<li><span>${br.name}</span><span>${fmtNum(br.fb_foll)} followers · ${fmtNum(br.fb_eng)} eng.</span></li>`).join('')
+      }</ul></div>`;
+    }
+    if(!blocks.length && !branchHtml) return '<div class="detail"><div class="hint">No connected channels reported this month.</div></div>';
+    return `<div class="detail"><div class="detail-grid">${blocks.join('')}${branchHtml}</div></div>`;
+  }
+
+  let sortKey = 'spend', sortDir = -1;
+  function sumSlot(b, slot){
+    const g = b.google && b.google[slot], m = b.meta && b.meta[slot], l = b.li_ads && b.li_ads[slot];
+    return {
+      spend: (g && g.cost || 0) + (m && m.spend || 0) + (l && l.spend || 0),
+      results: (g && g.allconv || 0) + (m && m.leads || 0) + (l && l.conv || 0),
+    };
+  }
+  function rowMetrics(b){
+    const cur = sumSlot(b, 'cur'), prior = sumSlot(b, 'prior');
+    const cpr = cur.results>0 ? cur.spend/cur.results : null;
+    const cprPrior = prior.results>0 ? prior.spend/prior.results : null;
+    return {
+      spend: cur.spend, spend_prior: prior.spend,
+      results: cur.results, results_prior: prior.results,
+      cpr, cpr_prior: cprPrior,
+      ga4_conv: b.ga4 && b.ga4.cur ? b.ga4.cur.conv : null,
+      li_impr: b.li && b.li.cur ? b.li.cur.imp : null,
+      li_impr_prior: b.li && b.li.prior ? b.li.prior.imp : null,
+      li_foll: b.li && b.li.cur ? b.li.cur.foll : null,
+      ga4_sess: b.ga4 && b.ga4.cur ? b.ga4.cur.sess : null,
+      ga4_sess_prior: b.ga4 && b.ga4.prior ? b.ga4.prior.sess : null,
+    };
+  }
+
+  function clearAllFilters(){
+    activeCats = new Set(cats); renderChips();
+    activeManagers = new Set(managers); renderManagerChips();
+    activeBrands = new Set(allBrandKeys); renderBrandList(); renderBrandLabel();
+    searchTerm = ''; document.getElementById('searchBox').value = '';
+    refreshAll();
+  }
+
+  function filteredRows(){
+    return DATA.brands.filter(b => activeCats.has(b.category) && activeManagers.has(b.manager) && activeBrands.has(b.key) && b.key.toLowerCase().includes(searchTerm));
+  }
+  function sortedRows(rows){
+    rows = rows.map(b=>Object.assign({}, b, {_m: rowMetrics(b)}));
+    rows.sort((a,b)=>{
+      let av, bv;
+      if(sortKey==='key' || sortKey==='category' || sortKey==='manager'){ av=a[sortKey]; bv=b[sortKey]; return sortDir*av.localeCompare(bv); }
+      av = a._m[sortKey]; bv = b._m[sortKey];
+      av = av==null?-Infinity:av; bv = bv==null?-Infinity:bv;
+      return sortDir*(av-bv);
+    });
+    return rows;
+  }
+
+  function renderTable(){
+    let rows = filteredRows();
+    document.getElementById('brandCount').textContent = rows.length===DATA.brands.length ? `${DATA.brands.length} brands` : `${rows.length} of ${DATA.brands.length} brands`;
+    if(rows.length===0){
+      document.getElementById('tableBody').innerHTML = `<tr><td colspan="11" style="padding:32px 20px; text-align:center;">
+        <div style="color:var(--text-2); margin-bottom:10px;">No brands match the category, manager, brand and search filters combined.</div>
+        <button type="button" id="clearFiltersBtn" style="font-size:12px; padding:6px 14px; border-radius:8px; border:1px solid var(--border-2); background:var(--surface-2); color:var(--text-1); cursor:pointer;">Clear all filters</button>
+      </td></tr>`;
+      document.getElementById('clearFiltersBtn').addEventListener('click', clearAllFilters);
+      return;
+    }
+    rows = sortedRows(rows);
+    document.getElementById('tableBody').innerHTML = rows.map((b,i)=>{
+      const m = b._m;
+      const swatch = b.color ? `<span class="swatch" style="background:${b.color}"></span>` : `<span class="swatch" style="background:var(--surface-2)"></span>`;
+      const cprCell = m.spend<=0 ? '<span class="na">Not active</span>' : (m.cpr==null ? '<span class="na">No results</span>' : fmtMoney(m.cpr));
+      return `
+      <tr class="brand-row" data-idx="${i}">
+        <td><div class="name-cell"><span class="caret">▸</span>${swatch}${b.key}</div></td>
+        <td class="cat-tag">${b.category}</td>
+        <td class="cat-tag">${b.manager}</td>
+        <td class="num">${m.spend>0?fmtMoney(m.spend):'<span class="na">Not active</span>'}${cellDelta(m.spend, m.spend_prior, 'neutral')}</td>
+        <td class="num">${m.spend>0?fmtNum(m.results):'<span class="na">—</span>'}${m.spend>0?cellDelta(m.results, m.results_prior, 'up-good'):''}</td>
+        <td class="num">${cprCell}</td>
+        <td class="num">${m.ga4_conv==null?'<span class="na">Not active</span>':fmtNum(m.ga4_conv)}</td>
+        <td class="num">${m.li_impr==null?'<span class="na">Not active</span>':fmtNum(m.li_impr)}</td>
+        <td class="num">${m.li_foll==null?'<span class="na">—</span>':fmtNum(m.li_foll)}</td>
+        <td class="num">${m.ga4_sess==null?'<span class="na">Not active</span>':fmtNum(m.ga4_sess)}</td>
+        <td>${channelBadges(b)}</td>
+      </tr>
+      <tr class="detail-row" data-idx="${i}"><td colspan="11">${renderDetail(b)}</td></tr>`;
+    }).join('');
+    document.querySelectorAll('#tableBody tr.brand-row').forEach(tr=>{
+      tr.addEventListener('click', ()=>{
+        tr.classList.toggle('open');
+        document.querySelector(`tr.detail-row[data-idx="${tr.dataset.idx}"]`).classList.toggle('open');
+      });
+    });
+  }
+  document.querySelectorAll('table.main thead th[data-k]').forEach(th=>{
+    th.addEventListener('click', ()=>{
+      const k = th.dataset.k;
+      if(sortKey===k) sortDir *= -1; else { sortKey=k; sortDir = (k==='key'||k==='category') ? 1 : -1; }
+      renderTable();
+    });
+  });
+
+  // ---------------- CSV export (respects current filters + sort) ----------------
+  function toCSVField(v){
+    const s = v==null ? '' : String(v);
+    return /[",\n]/.test(s) ? '"' + s.replace(/"/g,'""') + '"' : s;
+  }
+  let downloadsCap; // resolved lazily; null means "use the direct <a download> path"
+  const downloadsCapReady = (async ()=>{
+    try{
+      if(window.claude && typeof window.claude.use === 'function'){
+        downloadsCap = await window.claude.use('downloads');
+      }
+    }catch(e){ downloadsCap = null; }
+  })();
+  document.getElementById('exportCsvBtn').addEventListener('click', async ()=>{
+    let rows = filteredRows();
+    if(!rows.length) return; // empty-state is already visible with its own "Clear all filters" — nothing to export
+    rows = sortedRows(rows);
+    const headers = ['Brand','Category','Manager','Ad spend (ZAR)','Results','Cost per result (ZAR)','Website conv. (GA4)','LinkedIn impr.','LinkedIn followers','Sessions (GA4)'];
+    const lines = [headers.map(toCSVField).join(',')];
+    rows.forEach(b=>{
+      const m = b._m;
+      lines.push([
+        b.key, b.category, b.manager,
+        m.spend>0 ? Math.round(m.spend) : '',
+        m.spend>0 ? Math.round(m.results) : '',
+        (m.spend>0 && m.cpr!=null) ? Math.round(m.cpr) : '',
+        m.ga4_conv==null ? '' : m.ga4_conv,
+        m.li_impr==null ? '' : m.li_impr,
+        m.li_foll==null ? '' : m.li_foll,
+        m.ga4_sess==null ? '' : m.ga4_sess,
+      ].map(toCSVField).join(','));
+    });
+    const csvText = lines.join('\r\n');
+    const filename = `VEA-Group-Dashboard-${DATA.period.replace(/\s+/g,'-')}.csv`;
+    await downloadsCapReady;
+    if(downloadsCap){
+      try{
+        await downloadsCap.save({ filename, data: csvText });
+        return;
+      }catch(e){
+        if(e && e.code === 'declined') return; // viewer said no — don't fall back
+        // any other failure: fall through to the direct-download path below
+      }
+    }
+    const blob = new Blob([csvText], {type:'text/csv;charset=utf-8;'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(()=>URL.revokeObjectURL(url), 1000);
+  });
+
+  // ---------------- theme toggle (auto → light → dark → auto), remembered per browser ----------------
+  (function(){
+    const root = document.documentElement;
+    const btn = document.getElementById('themeToggle');
+    const order = ['auto', 'light', 'dark'];
+    let mode = 'auto';
+    try{ const saved = localStorage.getItem('vea-dash-theme'); if(order.includes(saved)) mode = saved; }catch(e){}
+    function apply(){
+      if(mode==='auto') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', mode);
+      btn.textContent = 'Theme: ' + mode[0].toUpperCase() + mode.slice(1);
+    }
+    apply();
+    btn.addEventListener('click', ()=>{
+      mode = order[(order.indexOf(mode)+1) % order.length];
+      apply();
+      try{ localStorage.setItem('vea-dash-theme', mode); }catch(e){ /* private window / blocked storage — toggle still works this visit */ }
+    });
+  })();
+
+  refreshAll();
+})();
+</script>

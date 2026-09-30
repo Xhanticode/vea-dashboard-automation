@@ -132,4 +132,13 @@ if __name__ == "__main__":
     out = out.replace("__LOGO_DATA_URI__", logo_data_uri)
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(out)
+    # Second copy, public/index.html: what the Cloudflare Worker actually serves (see
+    # ../wrangler.toml [assets] directory). Kept separate from the path above so the
+    # existing monthly routine / Artifact-publish flow (which reads Live Dashboard/index.html)
+    # is untouched — this folder holds nothing but what the live site should expose,
+    # never template.html, build_dashboard.py or README.md.
+    public_dir = os.path.join(HERE, "public")
+    os.makedirs(public_dir, exist_ok=True)
+    with open(os.path.join(public_dir, "index.html"), "w", encoding="utf-8") as f:
+        f.write(out)
     print(f"index.html written — {len(payload['brands'])} brands, period {payload['period']}")
