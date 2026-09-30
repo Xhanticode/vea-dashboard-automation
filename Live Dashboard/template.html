@@ -16,8 +16,6 @@
     --series-1-soft: #cde2fb;
     --good:        #006300;
     --bad:         #d03b3b;
-    --brand-navy:  #00263e;
-    --brand-blue:  #027dbf;
     --chip-bg:     #ffffff;
     --shadow:      0 1px 2px rgba(11,11,11,0.04), 0 4px 16px rgba(11,11,11,0.04);
   }
@@ -38,8 +36,6 @@
       --series-1-soft: #1c355c;
       --good:        #0ca30c;
       --bad:         #e66767;
-      --brand-navy:  #12395a;
-      --brand-blue:  #3aa6e6;
       --chip-bg:     #232322;
       --shadow:      0 1px 2px rgba(0,0,0,0.3), 0 4px 20px rgba(0,0,0,0.3);
     }
@@ -60,8 +56,6 @@
     --series-1-soft: #1c355c;
     --good:        #0ca30c;
     --bad:         #e66767;
-    --brand-navy:  #12395a;
-    --brand-blue:  #3aa6e6;
     --chip-bg:     #232322;
     --shadow:      0 1px 2px rgba(0,0,0,0.3), 0 4px 20px rgba(0,0,0,0.3);
   }
@@ -75,7 +69,7 @@
   /* ---------- header ---------- */
   header.top{ display:flex; align-items:flex-start; justify-content:space-between; gap:20px; flex-wrap:wrap; margin-bottom:22px; }
   .brandmark{ display:flex; align-items:center; gap:12px; }
-  .brandmark .logo{ width:40px;height:40px;border-radius:10px; background:linear-gradient(135deg,var(--brand-navy),var(--brand-blue)); flex:none; }
+  .brandmark .logo{ width:40px;height:40px; object-fit:contain; flex:none; }
   header.top h1{ font-size:20px; margin:0 0 2px; letter-spacing:-0.01em; }
   header.top .sub{ color:var(--text-2); font-size:12.5px; }
   .meta-right{ text-align:right; font-size:12px; color:var(--text-3); }
@@ -206,7 +200,7 @@
 <div class="wrap">
   <header class="top">
     <div class="brandmark">
-      <div class="logo"></div>
+      <img class="logo" src="__LOGO_DATA_URI__" alt="VEA Group logo" />
       <div>
         <h1>VEA Group — Live Marketing Dashboard</h1>
         <div class="sub">Paid, organic &amp; web performance across the full brand portfolio</div>

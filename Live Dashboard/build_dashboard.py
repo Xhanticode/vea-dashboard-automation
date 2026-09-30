@@ -11,12 +11,14 @@ Usage (from this folder):
 
 It does not touch pipeline/ — read-only import.
 """
-import sys, os, json, datetime
+import sys, os, json, base64, datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PIPELINE = os.path.join(os.path.dirname(HERE), "pipeline")
 sys.path.insert(0, PIPELINE)
 import data as D  # noqa: E402
+
+LOGO_PATH = os.path.join(HERE, "assets", "vea-logo.png")
 
 # ---- brand -> category (for filtering/grouping in the dashboard) ----
 CATEGORY = {
@@ -124,7 +126,10 @@ if __name__ == "__main__":
     out_path = os.path.join(HERE, "index.html")
     with open(tpl_path, "r", encoding="utf-8") as f:
         tpl = f.read()
+    with open(LOGO_PATH, "rb") as f:
+        logo_data_uri = "data:image/png;base64," + base64.b64encode(f.read()).decode("ascii")
     out = tpl.replace("/*__DASHBOARD_DATA__*/", json.dumps(payload, ensure_ascii=False))
+    out = out.replace("__LOGO_DATA_URI__", logo_data_uri)
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(out)
     print(f"index.html written — {len(payload['brands'])} brands, period {payload['period']}")
