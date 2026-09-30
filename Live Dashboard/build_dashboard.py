@@ -60,12 +60,12 @@ MANAGER = {
     "VEA Legacy Aviation": "Xhanti", "VEA Connect": "Xhanti", "VEA Group": "Xhanti",
     "VEA Group UK": "Xhanti", "VEA Telecoms": "Xhanti", "VEA Highways": "Xhanti",
     "VEA Water": "Xhanti", "VEA Energy": "Xhanti", "VEA Facilities Management": "Xhanti",
-    "VCom": "Xhanti",
     "Titan Secure USA": "Kashiefah", "Fortune 500 Legacy Lines": "Kashiefah",
     "Goats Window Cape Lob Ears": "Kashiefah", "Rivers End Farm": "Kashiefah",
     "London Bridge Finance": "Kashiefah", "Apex Underwriters": "Kashiefah",
     "VEA Capital Partners": "Kashiefah", "VEA Copper Empire": "Kashiefah",
     "VEA Stud Breeders": "Kashiefah", "VEA Destinations": "Kashiefah",
+    "VCom": "Kashiefah",  # reassigned from Xhanti 30 Sep 2026
 }
 
 # Real brand hex (from build_pdf.py THEME) — used only as a small identity swatch
@@ -106,62 +106,16 @@ def build_brand(name, b):
         "sessions_2026": b.get("sessions_2026"),
     }
 
-def num(x, d=0):
-    return x if isinstance(x, (int, float)) else d
-
 def build():
+    # Totals, spend/growth leaders and channel coverage are computed client-side (dashboard
+    # JS) from `brands` instead of here, so every stat tile and chart can recompute live as
+    # the viewer filters by category/manager/brand — this payload just ships the raw per-brand
+    # numbers once.
     brands = [build_brand(name, b) for name, b in sorted(D.BRANDS.items())]
-
-    totals = {"spend_cur": 0.0, "spend_prior": 0.0, "results_cur": 0.0, "results_prior": 0.0,
-              "li_impr_cur": 0, "li_impr_prior": 0, "li_foll_cur": 0, "li_gain_cur": 0,
-              "li_gain_prior": 0, "ga4_sess_cur": 0, "ga4_sess_prior": 0, "ga4_users_cur": 0,
-              "n_google": 0, "n_meta_ads": 0, "n_li_ads": 0, "n_li": 0, "n_ga4": 0, "n_mo": 0}
-
-    spend_leaders, growth_leaders = [], []
-
-    for br in brands:
-        g, m, li, la, ga, mo = br["google"], br["meta"], br["li"], br["li_ads"], br["ga4"], br["mo"]
-        sp_cur = sp_prior = res_cur = res_prior = 0.0
-        if g:
-            totals["n_google"] += 1
-            sp_cur += num(g["cur"] and g["cur"]["cost"]); sp_prior += num(g["prior"] and g["prior"]["cost"])
-            res_cur += num(g["cur"] and g["cur"]["allconv"]); res_prior += num(g["prior"] and g["prior"]["allconv"])
-        if m:
-            totals["n_meta_ads"] += 1
-            sp_cur += num(m["cur"] and m["cur"]["spend"]); sp_prior += num(m["prior"] and m["prior"]["spend"])
-            res_cur += num(m["cur"] and m["cur"]["leads"]); res_prior += num(m["prior"] and m["prior"]["leads"])
-        if la:
-            totals["n_li_ads"] += 1
-            sp_cur += num(la["cur"] and la["cur"]["spend"]); sp_prior += num(la["prior"] and la["prior"]["spend"])
-            res_cur += num(la["cur"] and la["cur"]["conv"]); res_prior += num(la["prior"] and la["prior"]["conv"])
-        if li:
-            totals["n_li"] += 1
-            totals["li_impr_cur"] += num(li["cur"] and li["cur"]["imp"])
-            totals["li_impr_prior"] += num(li["prior"] and li["prior"]["imp"])
-            totals["li_foll_cur"] += num(li["cur"] and li["cur"]["foll"])
-            totals["li_gain_cur"] += num(li["cur"] and li["cur"]["gain"])
-            totals["li_gain_prior"] += num(li["prior"] and li["prior"]["gain"])
-            growth_leaders.append((br["key"], num(li["cur"] and li["cur"]["gain"])))
-        if ga:
-            totals["n_ga4"] += 1
-            totals["ga4_sess_cur"] += num(ga["cur"] and ga["cur"]["sess"])
-            totals["ga4_sess_prior"] += num(ga["prior"] and ga["prior"]["sess"])
-            totals["ga4_users_cur"] += num(ga["cur"] and ga["cur"]["users"])
-        if mo:
-            totals["n_mo"] += 1
-
-        totals["spend_cur"] += sp_cur; totals["spend_prior"] += sp_prior
-        totals["results_cur"] += res_cur; totals["results_prior"] += res_prior
-        if sp_cur > 0:
-            spend_leaders.append((br["key"], sp_cur))
-
-    spend_leaders.sort(key=lambda t: -t[1]); growth_leaders.sort(key=lambda t: -t[1])
-
     return {
         "period": D.PERIOD, "prior": D.PRIOR,
         "generated_at": datetime.datetime.now().strftime("%-d %b %Y, %H:%M"),
-        "brands": brands, "totals": totals,
-        "spend_leaders": spend_leaders[:8], "growth_leaders": growth_leaders[:8],
+        "brands": brands,
     }
 
 if __name__ == "__main__":

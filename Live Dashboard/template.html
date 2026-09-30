@@ -151,8 +151,6 @@
   .bar-val{ font-size:11.5px; color:var(--text-2); width:74px; text-align:right; flex:none; font-variant-numeric:tabular-nums; }
   .chart-table{ width:100%; border-collapse:collapse; font-size:12px; }
   .chart-table td{ padding:4px 6px; border-bottom:1px solid var(--grid); }
-  svg.linechart{ width:100%; height:180px; overflow:visible; }
-  .dot{ fill:var(--series-1); }
   .tooltip{ position:fixed; pointer-events:none; background:var(--text-1); color:var(--page); font-size:11.5px; padding:5px 9px; border-radius:6px; z-index:50; opacity:0; transition:opacity .08s; white-space:nowrap; box-shadow:var(--shadow); }
   .tooltip.show{ opacity:1; }
 
@@ -272,10 +270,10 @@
     </div>
     <div class="card">
       <div class="card-head">
-        <h3>LinkedIn follower growth leaders</h3>
+        <h3>Follower growth leaders</h3>
         <button class="toggle-table" data-target="growthChart">Table view</button>
       </div>
-      <div class="hint" style="margin-bottom:8px;">Net new followers this month</div>
+      <div class="hint" style="margin-bottom:8px;">LinkedIn + Facebook + Instagram organic — net new followers this month</div>
       <div id="growthChart"></div>
     </div>
     <div class="card">
@@ -283,16 +281,16 @@
         <h3>Channel coverage</h3>
         <button class="toggle-table" data-target="coverageChart">Table view</button>
       </div>
-      <div class="hint" style="margin-bottom:8px;">Brands with an active, connected account per channel (of 29)</div>
+      <div class="hint" id="coverageHint" style="margin-bottom:8px;">Brands with an active, connected account per channel</div>
       <div id="coverageChart"></div>
     </div>
     <div class="card">
       <div class="card-head">
-        <h3>Titan Secure SA — website sessions, 2026</h3>
-        <button class="toggle-table" data-target="sessionsChart">Table view</button>
+        <h3>Impressions leaders — this month</h3>
+        <button class="toggle-table" data-target="impressionsChart">Table view</button>
       </div>
-      <div class="hint" style="margin-bottom:8px;">Only brand with a full-year trend on file · GA4</div>
-      <div id="sessionsChart"></div>
+      <div class="hint" style="margin-bottom:8px;">Google Ads + Meta Ads + LinkedIn Ads + LinkedIn organic, combined</div>
+      <div id="impressionsChart"></div>
     </div>
   </section>
 
@@ -391,25 +389,62 @@
 
   document.getElementById('periodLabel').textContent = DATA.period + ' (vs ' + DATA.prior + ')';
   document.getElementById('genAt').textContent = DATA.generated_at;
-  document.getElementById('brandCount').textContent = DATA.brands.length + ' brands';
 
-  // ---------------- stat tiles ----------------
+  // ---------------- shared per-brand aggregation helpers (channel-aware, filter-aware) ----------------
+  function numOrZero(x){ return (typeof x === 'number' && !isNaN(x)) ? x : 0; }
+  function followerGrowth(b){
+    // LinkedIn net new + Facebook net new + Instagram net new (computed — no gain field on file for IG)
+    let g = 0;
+    if(b.li && b.li.cur) g += numOrZero(b.li.cur.gain);
+    if(b.mo && b.mo.cur) g += numOrZero(b.mo.cur.fb_gain);
+    if(b.mo && b.mo.cur && b.mo.prior) g += (numOrZero(b.mo.cur.ig_foll) - numOrZero(b.mo.prior.ig_foll));
+    return g;
+  }
+  function totalImpressions(b, slot){
+    let t = 0;
+    if(b.google && b.google[slot]) t += numOrZero(b.google[slot].imp);
+    if(b.meta && b.meta[slot]) t += numOrZero(b.meta[slot].imp);
+    if(b.li && b.li[slot]) t += numOrZero(b.li[slot].imp);
+    if(b.li_ads && b.li_ads[slot]) t += numOrZero(b.li_ads[slot].imp);
+    return t;
+  }
+  function computeTotals(rows){
+    const t = { spend_cur:0, spend_prior:0, results_cur:0, results_prior:0,
+      li_foll_cur:0, li_gain_cur:0, ga4_sess_cur:0, ga4_sess_prior:0,
+      n_google:0, n_meta_ads:0, n_li_ads:0, n_li:0, n_ga4:0, n_mo:0 };
+    rows.forEach(b=>{
+      const m = rowMetrics(b);
+      t.spend_cur += m.spend; t.spend_prior += m.spend_prior;
+      t.results_cur += m.results; t.results_prior += m.results_prior;
+      if(b.google) t.n_google++;
+      if(b.meta) t.n_meta_ads++;
+      if(b.li_ads) t.n_li_ads++;
+      if(b.li){ t.n_li++; t.li_foll_cur += numOrZero(b.li.cur && b.li.cur.foll); t.li_gain_cur += numOrZero(b.li.cur && b.li.cur.gain); }
+      if(b.ga4){ t.n_ga4++; t.ga4_sess_cur += numOrZero(b.ga4.cur && b.ga4.cur.sess); t.ga4_sess_prior += numOrZero(b.ga4.prior && b.ga4.prior.sess); }
+      if(b.mo) t.n_mo++;
+    });
+    return t;
+  }
+
+  // ---------------- stat tiles (recomputed for whatever is currently filtered) ----------------
   // Ordered to answer, left to right: what we spent → what we generated → what it cost → brand/channel context.
-  const T = DATA.totals;
-  const cprCur = T.results_cur>0 ? T.spend_cur/T.results_cur : null;
-  const cprPrior = T.results_prior>0 ? T.spend_prior/T.results_prior : null;
-  const tiles = [
-    {label:'Ad spend (all channels)', value: fmtMoney(T.spend_cur), cur:T.spend_cur, prior:T.spend_prior, polarity:'neutral'},
-    {label:'Results (leads/conversions)', value: fmtNum(T.results_cur), cur:T.results_cur, prior:T.results_prior, polarity:'up-good'},
-    {label:'Cost per result', value: cprCur==null?'No results':fmtMoney(cprCur), cur:cprCur, prior:cprPrior, polarity:'down-good'},
-    {label:'Brands tracked', value: DATA.brands.length, delta:''},
-    {label:'LinkedIn followers (portfolio)', value: fmtNum(T.li_foll_cur), delta:`+${fmtNum(T.li_gain_cur)} this month`},
-    {label:'GA4 sessions (website)', value: fmtNum(T.ga4_sess_cur), cur:T.ga4_sess_cur, prior:T.ga4_sess_prior, polarity:'up-good'},
-  ];
-  document.getElementById('tiles').innerHTML = tiles.map(t=>{
-    const deltaEl = t.delta!==undefined ? `<div class="delta">${t.delta}</div>` : `<div>${deltaHTML(t.cur, t.prior, t.polarity)}</div>`;
-    return `<div class="tile"><div class="label">${t.label}</div><div class="value">${t.value}</div>${deltaEl}</div>`;
-  }).join('');
+  function renderTiles(rows){
+    const T = computeTotals(rows);
+    const cprCur = T.results_cur>0 ? T.spend_cur/T.results_cur : null;
+    const cprPrior = T.results_prior>0 ? T.spend_prior/T.results_prior : null;
+    const tiles = [
+      {label:'Ad spend (all channels)', value: fmtMoney(T.spend_cur), cur:T.spend_cur, prior:T.spend_prior, polarity:'neutral'},
+      {label:'Results (leads/conversions)', value: fmtNum(T.results_cur), cur:T.results_cur, prior:T.results_prior, polarity:'up-good'},
+      {label:'Cost per result', value: cprCur==null?'No results':fmtMoney(cprCur), cur:cprCur, prior:cprPrior, polarity:'down-good'},
+      {label:'Brands in view', value: rows.length, delta:''},
+      {label:'LinkedIn followers', value: fmtNum(T.li_foll_cur), delta:`+${fmtNum(T.li_gain_cur)} this month`},
+      {label:'GA4 sessions (website)', value: fmtNum(T.ga4_sess_cur), cur:T.ga4_sess_cur, prior:T.ga4_sess_prior, polarity:'up-good'},
+    ];
+    document.getElementById('tiles').innerHTML = tiles.map(t=>{
+      const deltaEl = t.delta!==undefined ? `<div class="delta">${t.delta}</div>` : `<div>${deltaHTML(t.cur, t.prior, t.polarity)}</div>`;
+      return `<div class="tile"><div class="label">${t.label}</div><div class="value">${t.value}</div>${deltaEl}</div>`;
+    }).join('');
+  }
 
   // ---------------- category chips (definitions; restored + rendered further down) ----------------
   const cats = Array.from(new Set(DATA.brands.map(b=>b.category))).sort();
@@ -432,9 +467,9 @@
       else if(activeCats.has(c)){ activeCats.delete(c); }
       else { activeCats.add(c); }
     }
-    renderChips(); renderTable(); syncURL();
+    renderChips(); refreshAll();
   });
-  document.getElementById('searchBox').addEventListener('input', e=>{ searchTerm = e.target.value.toLowerCase(); renderTable(); syncURL(); });
+  document.getElementById('searchBox').addEventListener('input', e=>{ searchTerm = e.target.value.toLowerCase(); refreshAll(); });
 
   // ---------------- manager chips (account/campaign manager owner) ----------------
   const managers = Array.from(new Set(DATA.brands.map(b=>b.manager))).sort();
@@ -456,7 +491,7 @@
       else if(activeManagers.has(m)){ activeManagers.delete(m); }
       else { activeManagers.add(m); }
     }
-    renderManagerChips(); renderTable(); syncURL();
+    renderManagerChips(); refreshAll();
   });
 
   // ---------------- brand filter (combobox, multi-select) — definitions ----------------
@@ -502,12 +537,12 @@
   brandList.addEventListener('change', e=>{
     const cb = e.target.closest('input[type="checkbox"]'); if(!cb) return;
     if(cb.checked) activeBrands.add(cb.value); else activeBrands.delete(cb.value);
-    renderBrandLabel(); renderTable(); syncURL();
+    renderBrandLabel(); refreshAll();
   });
   document.querySelectorAll('.brand-filter-actions button').forEach(btn=>{
     btn.addEventListener('click', ()=>{
       activeBrands = btn.dataset.action==='all' ? new Set(allBrandKeys) : new Set();
-      renderBrandList(); renderBrandLabel(); renderTable(); syncURL();
+      renderBrandList(); renderBrandLabel(); refreshAll();
     });
   });
 
@@ -563,6 +598,10 @@
   function hideTip(){ tooltip.classList.remove('show'); }
 
   // ---------------- bar chart renderer ----------------
+  function resetToggleBtn(containerId){
+    const btn = document.querySelector(`.toggle-table[data-target="${containerId}"]`);
+    if(btn) btn.textContent = 'Table view';
+  }
   function renderBars(containerId, rows, opts){
     opts = opts||{};
     const max = Math.max(...rows.map(r=>r.v), 1);
@@ -584,53 +623,54 @@
     // table twin
     el.dataset.tableHtml = '<table class="chart-table">' + rows.map(r=>
       `<tr><td>${r.label}</td><td style="text-align:right">${opts.fmt ? opts.fmt(r.v) : fmtNum(r.v)}</td></tr>`).join('') + '</table>';
+    // a filter-driven re-render always leaves the card showing the chart, never a stale toggled table
+    resetToggleBtn(containerId);
   }
 
-  const spendRows = DATA.spend_leaders.map(([k,v])=>({label:k, v}));
-  renderBars('spendChart', spendRows, {fmt: fmtMoney});
-  const growthRows = DATA.growth_leaders.map(([k,v])=>({label:k, v}));
-  renderBars('growthChart', growthRows, {fmt: fmtNum});
+  // ---------------- leader / coverage charts (recomputed for whatever is currently filtered) ----------------
+  function renderSpendChart(rows){
+    const items = rows.map(b=>({label:b.key, v: rowMetrics(b).spend}))
+      .filter(r=>r.v>0).sort((a,b)=>b.v-a.v).slice(0,8);
+    if(!items.length){ resetToggleBtn('spendChart'); document.getElementById('spendChart').innerHTML = '<div class="hint">No spend in the current filter.</div>'; return; }
+    renderBars('spendChart', items, {fmt: fmtMoney});
+  }
+  function renderGrowthChart(rows){
+    const items = rows.filter(b=>b.li || b.mo).map(b=>({label:b.key, v: followerGrowth(b)}))
+      .sort((a,b)=>b.v-a.v).slice(0,8);
+    if(!items.length){ resetToggleBtn('growthChart'); document.getElementById('growthChart').innerHTML = '<div class="hint">No organic channels in the current filter.</div>'; return; }
+    renderBars('growthChart', items, {fmt: fmtNum});
+  }
+  function renderCoverageChart(rows){
+    const T = computeTotals(rows);
+    const items = [
+      {label:'LinkedIn organic', v:T.n_li},
+      {label:'GA4', v:T.n_ga4},
+      {label:'Meta organic', v:T.n_mo},
+      {label:'Google Ads', v:T.n_google},
+      {label:'Meta Ads', v:T.n_meta_ads},
+      {label:'LinkedIn Ads', v:T.n_li_ads},
+    ].sort((a,b)=>b.v-a.v);
+    renderBars('coverageChart', items, {fmt: v=>v+' brands'});
+    const hintEl = document.getElementById('coverageHint');
+    if(hintEl) hintEl.textContent = `Brands with an active, connected account per channel (of ${rows.length} in view)`;
+  }
+  function renderImpressionsChart(rows){
+    const items = rows.filter(b=>b.google || b.meta || b.li || b.li_ads).map(b=>({label:b.key, v: totalImpressions(b,'cur')}))
+      .sort((a,b)=>b.v-a.v).slice(0,8);
+    if(!items.length){ resetToggleBtn('impressionsChart'); document.getElementById('impressionsChart').innerHTML = '<div class="hint">No impressions data in the current filter.</div>'; return; }
+    renderBars('impressionsChart', items, {fmt: fmtNum});
+  }
 
-  const covRows = [
-    {label:'LinkedIn organic', v:T.n_li},
-    {label:'GA4', v:T.n_ga4},
-    {label:'Meta organic', v:T.n_mo},
-    {label:'Google Ads', v:T.n_google},
-    {label:'Meta Ads', v:T.n_meta_ads},
-    {label:'LinkedIn Ads', v:T.n_li_ads},
-  ].sort((a,b)=>b.v-a.v);
-  renderBars('coverageChart', covRows, {fmt: v=>v+' brands'});
-
-  // ---------------- line chart: Titan Secure SA sessions ----------------
-  (function(){
-    const titan = DATA.brands.find(b=>b.key==='Titan Secure SA');
-    const series = (titan && titan.sessions_2026) || [];
-    const el = document.getElementById('sessionsChart');
-    if(!series.length){ el.innerHTML = '<div class="hint">No trend on file.</div>'; return; }
-    const W=560,H=160,PAD=28;
-    const max = Math.max(...series.map(d=>d[1]))*1.12;
-    const min = 0;
-    const x = i => PAD + i*((W-PAD*2)/(series.length-1));
-    const y = v => H-24 - (v-min)/(max-min||1)*(H-44);
-    const pts = series.map((d,i)=>[x(i), y(d[1])]);
-    const path = pts.map((p,i)=> (i===0?'M':'L')+p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
-    const gridY = [0,0.25,0.5,0.75,1].map(f=> H-24-f*(H-44));
-    let svg = `<svg class="linechart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">`;
-    gridY.forEach(gy=> svg += `<line x1="${PAD}" x2="${W-6}" y1="${gy}" y2="${gy}" stroke="var(--grid)" stroke-width="1"/>`);
-    svg += `<path d="${path}" fill="none" stroke="var(--series-1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
-    pts.forEach((p,i)=> svg += `<circle class="dot" cx="${p[0]}" cy="${p[1]}" r="4" data-i="${i}"/>`);
-    series.forEach((d,i)=> svg += `<text x="${x(i)}" y="${H-6}" font-size="9" fill="var(--text-3)" text-anchor="middle">${d[0]}</text>`);
-    svg += `</svg>`;
-    el.innerHTML = svg;
-    el.dataset.tableHtml = '<table class="chart-table">' + series.map(d=>`<tr><td>${d[0]} 2026</td><td style="text-align:right">${fmtNum(d[1])}</td></tr>`).join('') + '</table>';
-    el.querySelectorAll('.dot').forEach(dot=>{
-      dot.addEventListener('mousemove', e=>{
-        const i = +dot.dataset.i;
-        showTip(e, `<b>${series[i][0]} 2026</b><br>${fmtNum(series[i][1])} sessions`);
-      });
-      dot.addEventListener('mouseleave', hideTip);
-    });
-  })();
+  function refreshAll(){
+    const rows = filteredRows();
+    renderTiles(rows);
+    renderSpendChart(rows);
+    renderGrowthChart(rows);
+    renderCoverageChart(rows);
+    renderImpressionsChart(rows);
+    renderTable();
+    syncURL();
+  }
 
   document.body.addEventListener('mousemove', e=>{ if(tooltip.classList.contains('show')) moveTip(e); });
 
@@ -743,7 +783,7 @@
     activeManagers = new Set(managers); renderManagerChips();
     activeBrands = new Set(allBrandKeys); renderBrandList(); renderBrandLabel();
     searchTerm = ''; document.getElementById('searchBox').value = '';
-    renderTable(); syncURL();
+    refreshAll();
   }
 
   function filteredRows(){
@@ -880,6 +920,6 @@
     });
   })();
 
-  renderTable();
+  refreshAll();
 })();
 </script>
