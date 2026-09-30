@@ -598,7 +598,7 @@
   document.body.addEventListener('mousemove', e=>{ if(tooltip.classList.contains('show')) moveTip(e); });
 
   // table-view toggles for chart cards
-  document.querySelectorAll('.toggle-table').forEach(btn=>{
+  document.querySelectorAll('.toggle-table[data-target]').forEach(btn=>{
     btn.addEventListener('click', ()=>{
       const el = document.getElementById(btn.dataset.target);
       const asTable = btn.textContent==='Table view';
@@ -774,7 +774,15 @@
     const s = v==null ? '' : String(v);
     return /[",\n]/.test(s) ? '"' + s.replace(/"/g,'""') + '"' : s;
   }
-  document.getElementById('exportCsvBtn').addEventListener('click', ()=>{
+  let downloadsCap; // resolved lazily; null means "use the direct <a download> path"
+  const downloadsCapReady = (async ()=>{
+    try{
+      if(window.claude && typeof window.claude.use === 'function'){
+        downloadsCap = await window.claude.use('downloads');
+      }
+    }catch(e){ downloadsCap = null; }
+  })();
+  document.getElementById('exportCsvBtn').addEventListener('click', async ()=>{
     let rows = filteredRows();
     if(!rows.length) return; // empty-state is already visible with its own "Clear all filters" — nothing to export
     rows = sortedRows(rows);
@@ -793,11 +801,23 @@
         m.ga4_sess==null ? '' : m.ga4_sess,
       ].map(toCSVField).join(','));
     });
-    const blob = new Blob([lines.join('\r\n')], {type:'text/csv;charset=utf-8;'});
+    const csvText = lines.join('\r\n');
+    const filename = `VEA-Group-Dashboard-${DATA.period.replace(/\s+/g,'-')}.csv`;
+    await downloadsCapReady;
+    if(downloadsCap){
+      try{
+        await downloadsCap.save({ filename, data: csvText });
+        return;
+      }catch(e){
+        if(e && e.code === 'declined') return; // viewer said no — don't fall back
+        // any other failure: fall through to the direct-download path below
+      }
+    }
+    const blob = new Blob([csvText], {type:'text/csv;charset=utf-8;'});
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `VEA-Group-Dashboard-${DATA.period.replace(/\s+/g,'-')}.csv`;
+    a.download = filename;
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     setTimeout(()=>URL.revokeObjectURL(url), 1000);
   });
